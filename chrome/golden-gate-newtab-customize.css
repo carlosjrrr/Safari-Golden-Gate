@@ -1,0 +1,123 @@
+/* Firefox Home's pencil panel only. No selectors escape onto websites. */
+@-moz-document url("about:newtab"), url("about:home") {
+	:root {
+		--gg-home-menu-background: #fff;
+		--gg-home-menu-text: #1c1c1e;
+		--gg-home-menu-secondary: #3a3a3c;
+		--gg-home-menu-border: #e5e5ea;
+		--gg-home-menu-button: #f4f4f4;
+		--gg-home-menu-hover: #e5e5ea;
+		--gg-home-menu-active: #d7d7dc;
+		--gg-home-menu-field: #fff;
+		--gg-home-menu-muted: #8e8e93;
+		--gg-home-menu-link: #007aff;
+		--gg-home-menu-shadow: 0 8px 28px rgb(0 0 0 / .16);
+	}
+	:root .customize-menu {
+		--customize-menu-bg: var(--gg-home-menu-background) !important;
+		--newtab-background-color-secondary: var(--gg-home-menu-background) !important;
+		--newtab-text-primary-color: var(--gg-home-menu-text) !important;
+		--newtab-text-secondary-color: var(--gg-home-menu-secondary) !important;
+		--newtab-element-secondary-color: var(--gg-home-menu-button) !important;
+		--newtab-primary-action-background: #007aff !important;
+		--background-color-canvas: var(--gg-home-menu-background) !important;
+		--background-color-box: var(--gg-home-menu-background) !important;
+		--background-color-subtle: var(--gg-home-menu-button) !important;
+		--text-color: var(--gg-home-menu-text) !important;
+		--text-color-deemphasized: var(--gg-home-menu-secondary) !important;
+		--text-color-disabled: var(--gg-home-menu-muted) !important;
+		--border-color: var(--gg-home-menu-border) !important;
+		--border-color-deemphasized: var(--gg-home-menu-border) !important;
+		--color-accent-primary: #007aff !important;
+		--color-accent-primary-hover: #1687ff !important;
+		--color-accent-primary-active: #0066d6 !important;
+		--focus-outline-color: #007aff !important;
+		--link-color: var(--gg-home-menu-link) !important;
+		--link-color-hover: #1687ff !important;
+		--button-border-radius: 10px !important;
+		--button-background-color: var(--gg-home-menu-button) !important;
+		--button-background-color-hover: var(--gg-home-menu-hover) !important;
+		--button-background-color-active: var(--gg-home-menu-active) !important;
+		--button-border-color: var(--gg-home-menu-border) !important;
+		--button-border-color-hover: var(--gg-home-menu-border) !important;
+		--button-border-color-active: var(--gg-home-menu-border) !important;
+		--button-text-color: var(--gg-home-menu-text) !important;
+		--button-text-color-hover: var(--gg-home-menu-text) !important;
+		--button-text-color-active: var(--gg-home-menu-text) !important;
+		--button-background-color-disabled: var(--gg-home-menu-button) !important;
+		--button-text-color-disabled: var(--gg-home-menu-muted) !important;
+		--button-background-color-ghost: transparent !important;
+		--button-background-color-ghost-hover: var(--gg-home-menu-hover) !important;
+		--button-background-color-ghost-active: var(--gg-home-menu-active) !important;
+		--button-text-color-ghost: var(--gg-home-menu-text) !important;
+		--button-text-color-ghost-hover: var(--gg-home-menu-text) !important;
+		--button-text-color-ghost-active: var(--gg-home-menu-text) !important;
+		--button-background-color-primary: #007aff !important;
+		--button-background-color-primary-hover: #1687ff !important;
+		--button-background-color-primary-active: #0066d6 !important;
+		--button-border-color-primary: #007aff !important;
+		--button-text-color-primary: #fff !important;
+		--button-text-color-primary-hover: #fff !important;
+		--button-text-color-primary-active: #fff !important;
+		--button-background-color-primary-disabled: var(--gg-home-menu-button) !important;
+		--button-text-color-primary-disabled: var(--gg-home-menu-muted) !important;
+		--input-bgcolor: var(--gg-home-menu-field) !important;
+		--input-color: var(--gg-home-menu-text) !important;
+		--input-border-color: var(--gg-home-menu-border) !important;
+		--toggle-background-color: var(--gg-home-menu-border) !important;
+		--toggle-background-color-hover: var(--gg-home-menu-muted) !important;
+		--toggle-background-color-pressed: #007aff !important;
+		--toggle-background-color-pressed-hover: #1687ff !important;
+		--toggle-background-color-pressed-active: #0066d6 !important;
+		--toggle-dot-background-color: #fff !important;
+		background: var(--gg-home-menu-background) !important;
+		color: var(--gg-home-menu-text) !important;
+		border: 1px solid var(--gg-home-menu-border) !important;
+		border-radius: 20px !important;
+		box-shadow: var(--gg-home-menu-shadow) !important;
+	}
+	:root .customize-menu :is(.close-button-wrapper, .wallpaper-list.category,
+		.sections-mgmt-panel, .widgets-mgmt-panel, .themes-mgmt-panel) {
+		background-color: var(--gg-home-menu-background) !important;
+		color: var(--gg-home-menu-text) !important;
+	}
+	:root .customize-menu :is(moz-button, moz-box-button)::part(button) {
+		border-radius: 10px !important;
+		box-shadow: none !important;
+	}
+	/* Legacy HTML controls coexist with the native Web Components. Leave
+	 * wallpaper radio previews and their selection rings untouched. */
+	:root .customize-menu :is(button:not(.arrow-button), select) {
+		background-color: var(--gg-home-menu-button) !important;
+		color: var(--gg-home-menu-text) !important;
+		border: 1px solid var(--gg-home-menu-border) !important;
+		border-radius: 10px !important;
+		box-shadow: none !important;
+	}
+	:root .customize-menu :is(button:not(.arrow-button), select):not(:disabled):hover {
+		background-color: var(--gg-home-menu-hover) !important;
+	}
+	:root .customize-menu :is(button:not(.arrow-button), select):not(:disabled):active {
+		background-color: var(--gg-home-menu-active) !important;
+	}
+	:root .customize-menu button.primary {
+		background-color: #007aff !important;
+		color: #fff !important;
+		border-color: #007aff !important;
+	}
+	:root .customize-menu button.primary:not(:disabled):hover {
+		background-color: #1687ff !important;
+	}
+	:root .customize-menu button.primary:not(:disabled):active {
+		background-color: #0066d6 !important;
+	}
+	:root .customize-menu select { padding: 6px 10px !important; }
+	:root .customize-menu button.arrow-button {
+		color: var(--gg-home-menu-text) !important;
+		fill: currentColor !important;
+	}
+	:root .customize-menu .external-link {
+		color: var(--gg-home-menu-link) !important;
+		fill: currentColor !important;
+	}
+}

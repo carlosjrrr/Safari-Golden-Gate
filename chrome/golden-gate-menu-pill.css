@@ -1,0 +1,74 @@
+/* Optional override only: original hamburger assets and rules remain untouched.
+ * Position after the compact action group with the shared 6 px surface gap.
+ */
+:root[data-golden-gate-menu-pill="true"]:not([customizing]) #nav-bar #PanelUI-button {
+	position: fixed !important;
+	top: calc(var(--golden-gate-control-center-y, 23px) - var(--gg-pill-height) / 2) !important;
+	right: calc(var(--personal-compact-fixed-right) - var(--gg-pill-group-gap) - var(--gg-pill-slot)) !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	height: var(--gg-pill-height) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	z-index: 20 !important;
+}
+:root[data-golden-gate-menu-pill="true"]:not([customizing])
+#nav-bar #PanelUI-menu-button:not(#golden-gate-override):not(#golden-gate-size-override) {
+	position: relative !important;
+	isolation: isolate !important;
+	box-sizing: border-box !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	height: var(--gg-pill-height) !important;
+	min-height: var(--gg-pill-height) !important;
+	max-height: var(--gg-pill-height) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+:root[data-golden-gate-menu-pill="true"]:not([customizing]) #nav-bar #PanelUI-menu-button::before {
+	content: "" !important;
+	position: absolute !important;
+	inset: 0 !important;
+	box-sizing: border-box !important;
+	border: 1px solid var(--gg-pill-border) !important;
+	border-radius: var(--gg-pill-radius) !important;
+	background: var(--gg-pill-background) !important;
+	box-shadow: var(--gg-pill-shadow) !important;
+	z-index: -1 !important;
+	pointer-events: none !important;
+}
+:root[data-golden-gate-menu-pill="true"]:not([customizing]) #nav-bar #PanelUI-menu-button:hover::before {
+	background: #f6f6f6 !important;
+}
+:root[data-golden-gate-menu-pill="true"]:not([customizing]) #nav-bar #PanelUI-menu-button:is(:active, [open="true"])::before {
+	background: #ededed !important;
+}
+:root[data-golden-gate-menu-pill="true"]:not([customizing])
+#nav-bar #PanelUI-menu-button:not(#golden-gate-override) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+	box-sizing: border-box !important;
+	width: var(--gg-pill-icon) !important;
+	height: var(--gg-pill-icon) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	transform: none !important;
+	scale: 1 !important;
+}
+:root[data-golden-gate-menu-pill="true"]:not([customizing])
+#nav-bar #PanelUI-menu-button:not(#golden-gate-override) .toolbarbutton-icon {
+	list-style-image: url("assets/icons/menu-ellipsis.svg") !important;
+	-moz-context-properties: fill !important;
+	fill: #3a3a3c !important;
+	width: var(--gg-pill-icon) !important;
+	height: var(--gg-pill-icon) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}

@@ -4,3 +4,20 @@
 @import "ThemeCore/theme.css"; /**/
 
 @import "customChrome.css"; /**/
+
+@import "golden-gate-controls.css";
+@import "golden-gate-navigation.css";
+@import "golden-gate-action-pills.css";
+@import "golden-gate-menu-pill.css";
+@import "golden-gate-menu-chevrons.css";
+@import "golden-gate-selection-translation.css";
+
+/* Typography is enabled by the per-profile Golden Gate settings controller. */
+@import "typography-sf-pro.css";
+@import "golden-gate-dark.css";
+@import "golden-gate-urlbar.css";
+@import "golden-gate-tab-groups.css";
+@import "golden-gate-bookmarks.css";
+@import "golden-gate-downloads.css";
+@import "golden-gate-menu-fixes.css";
+@import "golden-gate-accesskeys.css";

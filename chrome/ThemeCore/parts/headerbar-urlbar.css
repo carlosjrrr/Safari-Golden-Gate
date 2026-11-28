@@ -88,9 +88,8 @@ toolbarspring {
 /* ...and the colours Firefox paints the results from, which the rule above
  * cannot reach. The row highlight, the separator and the chip inside the bar
  * all come from --urlbarview-* / --urlbar-box-* on :root, every one of them a
- * light-dark() pair. The palettes in custom/ are unconditional, so on a light
- * desktop a dark palette got the light branch: a #e0e0e6 row and a white
- * "Search with Google" chip sitting on a dark dropdown.
+ * light-dark() pair. Explicit palette tokens keep a dark appearance from
+ * inheriting a light result-row or search-chip background.
  *
  * Note the spelling. The colour tokens are --urlbarview-* with a lowercase v,
  * while the metrics beside them are --urlbarView-* with a capital one. Custom

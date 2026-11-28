@@ -246,6 +246,15 @@
 	filter: none !important;
 	text-shadow: none !important;
 	opacity: 1 !important;
+	/* Displayed URLs and typed addresses use the requested light weight. */
+	font-weight: 300 !important;
+	font-synthesis: none !important;
+}
+
+/* Page titles retain the same light weight in selected and inactive tabs. */
+#tabbrowser-tabs .tabbrowser-tab .tab-label {
+	font-weight: 300 !important;
+	font-synthesis: none !important;
 }
 
 /* The navigation target owns the configurable right-side action group. */
@@ -335,7 +344,8 @@
 #navigator-toolbox > #TabsToolbar {
 	position: absolute !important;
 	top: 5px !important;
-	left: var(--personal-compact-tabs-left) !important;
+	/* The controller measures the real URL edge; legacy arithmetic is fallback only. */
+	left: var(--golden-gate-measured-tabs-left, var(--personal-compact-tabs-left)) !important;
 	right: var(--personal-compact-tabs-right) !important;
 	width: auto !important;
 	height: 36px !important;
@@ -413,14 +423,14 @@
 	box-shadow: none !important;
 }
 
-/* Keep Downloads, Account, and Extensions on one stable neutral icon colour. */
+/* Keep Downloads and Extensions on one stable neutral icon colour.
+ * Account/Profile keeps Firefox's native artwork and coloring. */
 :root {
 	--toolbarbutton-icon-fill-attention: var(--personal-toolbar-icon-color) !important;
 }
 
 :is(
 	#downloads-button,
-	#fxa-toolbar-menu-button,
 	#unified-extensions-button
 ) {
 	--toolbarbutton-icon-fill: var(--personal-toolbar-icon-color) !important;
@@ -432,9 +442,6 @@
 :is(
 	#downloads-button .toolbarbutton-icon,
 	#downloads-button .toolbarbutton-badge-stack,
-	#fxa-toolbar-menu-button .toolbarbutton-icon,
-	#fxa-toolbar-menu-button .toolbarbutton-badge-stack,
-	#fxa-avatar-image,
 	#unified-extensions-button .toolbarbutton-icon,
 	#unified-extensions-button .toolbarbutton-badge-stack
 ) {
@@ -822,16 +829,30 @@
 	padding: 10px 16px 14px !important;
 }
 
-#full-page-translations-panel #full-page-translations-panel-cancel:not(#hack) {
+#full-page-translations-panel :is(#full-page-translations-panel-cancel, #full-page-translations-panel-restore-button):not(#hack) {
 	background: var(--personal-action-secondary-background) !important;
 	color: var(--personal-action-secondary-text) !important;
 	border: 1px solid var(--personal-action-secondary-border) !important;
 	border-radius: var(--personal-action-radius) !important;
 	box-shadow: none !important;
+	min-height: 32px !important;
+	max-height: none !important;
+	height: auto !important;
+	padding: 6px 12px !important;
 }
 
-#full-page-translations-panel #full-page-translations-panel-cancel:not(#hack):hover {
+#full-page-translations-panel :is(#full-page-translations-panel-cancel, #full-page-translations-panel-restore-button):not(#hack):not([disabled]):hover {
 	background: var(--personal-action-secondary-hover) !important;
+}
+
+#full-page-translations-panel :is(#full-page-translations-panel-cancel, #full-page-translations-panel-restore-button):not(#hack):not([disabled]):active {
+	background: var(--personal-action-secondary-active) !important;
+}
+
+#full-page-translations-panel :is(#full-page-translations-panel-cancel, #full-page-translations-panel-restore-button) > .button-box {
+	background: transparent !important;
+	color: inherit !important;
+	box-shadow: none !important;
 }
 
 #full-page-translations-panel #full-page-translations-panel-translate:not(#hack) {

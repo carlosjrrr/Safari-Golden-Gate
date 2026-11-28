@@ -1,0 +1,142 @@
+/* Registered only while Golden Gate dark mode is enabled. Never style web URLs. */
+/* Library chrome must be dark before its load handler applies theme attributes.
+ * This pre-registered sheet matches from the first style calculation. */
+@-moz-document url-prefix("chrome://browser/content/places/") {
+	:root:not(#gg-library-initial) {
+		--gnome-toolbar-background: #1c1c1e !important;
+		--gnome-toolbar-color: #f5f5f7 !important;
+		--personal-control-background-hover: #48484a !important;
+		background-color: #1c1c1e !important;
+		color: #f5f5f7 !important;
+	}
+	:root:not(#gg-library-initial) :is(#placesToolbar, #placesView, #placesContent, #placesList, #downloadsListBox) {
+		background-color: #1c1c1e !important;
+		color: #f5f5f7 !important;
+	}
+}
+@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/"), url-prefix("chrome://mozapps/content/") {
+	:root {
+		color-scheme: dark !important;
+		--new-tab-background: #1c1c1e !important;
+		--gnome-toolbar-color: #f5f5f7 !important;
+		--gnome-popover-button-hover-background: #48484a !important;
+		--gnome-popover-button-active-background: #555558 !important;
+		--in-content-page-background: #1c1c1e !important;
+		--in-content-page-color: #f5f5f7 !important;
+		--in-content-text-color: #f5f5f7 !important;
+		--in-content-deemphasized-text: #e5e5ea !important;
+		--in-content-box-background: #3a3a3c !important;
+		--in-content-box-border-color: #555558 !important;
+		--in-content-button-background: #3a3a3c !important;
+		--in-content-button-background-hover: #48484a !important;
+		--in-content-button-text-color: #f5f5f7 !important;
+		--in-content-primary-button-background: #007aff !important;
+		--in-content-primary-button-background-hover: #1687ff !important;
+		--in-content-primary-button-text-color: #fff !important;
+		--in-content-item-selected: #007aff !important;
+		--in-content-item-selected-text: #fff !important;
+		--in-content-link-color: #58a6ff !important;
+		--in-content-focus-outline-color: #007aff !important;
+		--background-color-canvas: #1c1c1e !important;
+		--background-color-box: #3a3a3c !important;
+		--background-color-subtle: #29292b !important;
+		--text-color: #f5f5f7 !important;
+		--text-color-deemphasized: #e5e5ea !important;
+		--text-color-disabled: #8e8e93 !important;
+		--border-color: #555558 !important;
+		--border-color-deemphasized: #555558 !important;
+		--color-accent-primary: #007aff !important;
+		--button-background-color: #3a3a3c !important;
+		--button-background-color-hover: #48484a !important;
+		--button-text-color: #f5f5f7 !important;
+		--input-bgcolor: #29292b !important;
+		--input-color: #f5f5f7 !important;
+		--input-border-color: #555558 !important;
+		--newtab-background-color: #1c1c1e !important;
+		--newtab-background-color-secondary: #3a3a3c !important;
+		--newtab-text-primary-color: #f5f5f7 !important;
+		--newtab-text-secondary-color: #e5e5ea !important;
+		--newtab-element-hover-color: #48484a !important;
+		--newtab-primary-action-background: #007aff !important;
+		--newtab-card-background-color: #3a3a3c !important;
+		--newtab-contextmenu-background-color: #3a3a3c !important;
+		--newtab-contextmenu-text-color: #f5f5f7 !important;
+		background-color: #1c1c1e !important;
+		color: #f5f5f7 !important;
+	}
+	body { background-color: #1c1c1e !important; color: #f5f5f7 !important; }
+}
+@-moz-document url("about:newtab"), url("about:home") {
+	:root, body {
+		--gg-home-menu-background: #3a3a3c !important;
+		--gg-home-menu-text: #f5f5f7 !important;
+		--gg-home-menu-secondary: #e5e5ea !important;
+		--gg-home-menu-border: #555558 !important;
+		--gg-home-menu-button: #29292b !important;
+		--gg-home-menu-hover: #48484a !important;
+		--gg-home-menu-active: #555558 !important;
+		--gg-home-menu-field: #29292b !important;
+		--gg-home-menu-muted: #8e8e93 !important;
+		--gg-home-menu-link: #58a6ff !important;
+		--gg-home-menu-shadow: 0 8px 28px rgb(0 0 0 / .32) !important;
+		--personal-liquid-glass: rgb(28 28 30 / .62) !important;
+		--personal-liquid-glass-hover: rgb(58 58 60 / .72) !important;
+		--personal-liquid-glass-filter: blur(20px) saturate(145%) !important;
+		--personal-liquid-glass-shadow: 0 8px 26px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .08) !important;
+		--personal-liquid-glass-shadow-hover: 0 10px 30px rgb(0 0 0 / .36), inset 0 1px 0 rgb(255 255 255 / .12) !important;
+	}
+	body { background-color: transparent !important; }
+
+	/* Actual card surfaces only: one layer of glass, no solid card underneath. */
+	:root :is(.search-wrapper content-search-handoff-ui, .search-wrapper .search-handoff-button,
+		.top-site-outer .tile, .weather-forecast-widget, .weatherCard,
+		.nova-enabled .lists, .nova-enabled .focus-timer, .nova-enabled .weather-widget, .nova-enabled .clocks-widget,
+		.widgets-container .widget, .card-outer, .ds-card.sections-card-ui, .ad-banner-wrapper .ad-banner-inner) {
+		background: var(--personal-liquid-glass) !important;
+		border: 0 !important;
+		box-shadow: var(--personal-liquid-glass-shadow) !important;
+		backdrop-filter: var(--personal-liquid-glass-filter) !important;
+		color: #f5f5f7 !important;
+	}
+	:root :is(.search-wrapper content-search-handoff-ui, .search-wrapper .search-handoff-button,
+		.top-site-outer .tile, .weather-forecast-widget, .weatherCard,
+		.nova-enabled .lists, .nova-enabled .focus-timer, .nova-enabled .weather-widget, .nova-enabled .clocks-widget,
+		.widgets-container .widget, .card-outer, .ds-card.sections-card-ui, .ad-banner-wrapper .ad-banner-inner):is(:hover, :focus-within) {
+		background: var(--personal-liquid-glass-hover) !important;
+		box-shadow: var(--personal-liquid-glass-shadow-hover) !important;
+	}
+	:root .search-wrapper content-search-handoff-ui {
+		--content-search-handoff-ui-background-color: transparent !important;
+		--content-search-handoff-ui-color: #f5f5f7 !important;
+		--content-search-handoff-ui-fill: #e5e5ea !important;
+		--content-search-handoff-ui-caret-color: #fff !important;
+	}
+	:root .search-wrapper .search-inner-wrapper moz-urlbar {
+		--toolbar-field-background-color: var(--personal-liquid-glass) !important;
+		--toolbar-field-color: #f5f5f7 !important;
+		--toolbar-field-border-color: transparent !important;
+		--urlbar-box-text-color: #f5f5f7 !important;
+		background: var(--personal-liquid-glass) !important;
+		backdrop-filter: var(--personal-liquid-glass-filter) !important;
+		border-radius: 18px !important;
+	}
+	:root .card-outer .card,
+	:root .ds-card.sections-card-ui :is(.ds-card-link, .meta) {
+		background-color: transparent !important;
+	}
+	:root :is(.top-site-outer .title, .top-site-outer .sponsored-label,
+		.weather-forecast-widget, .weatherCard, .widgets-container .widget,
+		.nova-enabled .lists, .nova-enabled .focus-timer, .nova-enabled .weather-widget, .nova-enabled .clocks-widget,
+		.card-outer, .ds-card.sections-card-ui, .ad-banner-wrapper .ad-banner-inner) {
+		--newtab-text-primary-color: #f5f5f7 !important;
+		--newtab-text-secondary-color: #e5e5ea !important;
+		--newtab-contextual-text-primary-color: #f5f5f7 !important;
+		--newtab-contextual-text-secondary-color: #e5e5ea !important;
+		color: #f5f5f7 !important;
+		text-shadow: 0 1px 3px rgb(0 0 0 / .35) !important;
+	}
+	:root .nova-enabled .weather-widget .forecast-row .forecast-row-items li {
+		background: rgb(255 255 255 / .06) !important;
+		color: #f5f5f7 !important;
+	}
+}

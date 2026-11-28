@@ -1,0 +1,213 @@
+:root {
+	/* Shared geometry for all Golden Gate toolbar pills. */
+	--gg-pill-height: 30px;
+	--gg-pill-slot: 28px;
+	--gg-pill-icon: 16px;
+	--gg-pill-group-gap: 6px;
+	--gg-pill-radius: 999px;
+	--gg-pill-border: #e5e5ea;
+	--gg-pill-background: #fff;
+	--gg-pill-shadow: 0 1px 3px rgb(0 0 0 / .08);
+}
+
+/* Individual circular surfaces; the reload/stop controls keep their native behavior.
+ * Match Back/Forward: a 28 x 30 px slot and a centered 16 px icon.
+ */
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button):not(#golden-gate-override) {
+	position: relative !important;
+	isolation: isolate !important;
+	box-sizing: border-box !important;
+	align-self: center !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button)::before {
+	content: "" !important;
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	width: var(--gg-pill-slot) !important;
+	height: 30px !important;
+	box-sizing: border-box !important;
+	border: 1px solid #e5e5ea !important;
+	border-radius: var(--gg-pill-radius) !important;
+	background: #fff !important;
+	box-shadow: 0 1px 3px rgb(0 0 0 / .08) !important;
+	z-index: -1 !important;
+	pointer-events: none !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button):not([disabled]):hover::before {
+	background: #f6f6f6 !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button):is(:active, [checked="true"])::before {
+	background: #ededed !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button) > .toolbarbutton-icon {
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar :is(#reload-button, #stop-button) > .toolbarbutton-icon {
+	width: 16px !important;
+	height: 16px !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar #sidebar-button:not(#golden-gate-override) > .toolbarbutton-icon {
+	width: var(--gg-pill-icon) !important;
+	height: var(--gg-pill-icon) !important;
+}
+
+/* A single Safari navigation surface, painted behind the two native controls.
+ * Keep both buttons in Firefox's customization target: native history menus,
+ * keyboard behavior and toolbar customization remain owned by Firefox.
+ * Activate only while the controls are adjacent and outside customization mode.
+ * Two 28 px halves leave 12 px between the 16 px icon boxes (40% less).
+ */
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > :is(#back-button, #forward-button):not(#golden-gate-override) {
+	position: relative !important;
+	box-sizing: border-box !important;
+	isolation: isolate !important;
+	align-self: center !important;
+	flex: 0 0 var(--gg-pill-slot) !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	margin-block: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	opacity: 1 !important;
+	-moz-window-dragging: no-drag !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button {
+	margin-inline: 0 !important;
+	border-radius: 999px 0 0 999px !important;
+	z-index: 1 !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #forward-button {
+	margin-inline: 0 !important;
+	border-radius: 0 999px 999px 0 !important;
+	z-index: 2 !important;
+}
+/* One continuous white card and one outer shadow, never two separate cards. */
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button::before {
+	content: "" !important;
+	position: absolute !important;
+	inset-block: 0 !important;
+	inset-inline-start: 0 !important;
+	width: calc(2 * var(--gg-pill-slot)) !important;
+	box-sizing: border-box !important;
+	border: 1px solid #e5e5ea !important;
+	border-radius: 999px !important;
+	background: #fff !important;
+	box-shadow: 0 1px 3px rgb(0 0 0 / .08) !important;
+	z-index: -2 !important;
+	pointer-events: none !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #forward-button::before {
+	content: "" !important;
+	position: absolute !important;
+	inset-inline-start: 0 !important;
+	top: calc(50% - 7px) !important;
+	width: 1px !important;
+	height: 14px !important;
+	background: #e5e5ea !important;
+	pointer-events: none !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > :is(#back-button, #forward-button)::after {
+	content: "" !important;
+	position: absolute !important;
+	inset: 1px !important;
+	border-radius: inherit !important;
+	background: transparent !important;
+	z-index: -1 !important;
+	pointer-events: none !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > :is(#back-button, #forward-button):not([disabled]):hover::after {
+	background: rgb(58 58 60 / .045) !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > :is(#back-button, #forward-button):not([disabled]):active::after {
+	background: rgb(58 58 60 / .09) !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > :is(#back-button, #forward-button) > .toolbarbutton-icon {
+	-moz-context-properties: fill !important;
+	fill: #3a3a3c !important;
+	width: 16px !important;
+	height: 16px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	transform: none !important;
+	scale: 1 !important;
+	transition: none !important;
+	opacity: 1 !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button > .toolbarbutton-icon {
+	list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m10 2.5-5.5 5.5L10 13.5' fill='none' stroke='%233a3a3c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #forward-button > .toolbarbutton-icon {
+	list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m6 2.5 5.5 5.5L6 13.5' fill='none' stroke='%233a3a3c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > :is(#back-button, #forward-button)[disabled] > .toolbarbutton-icon {
+	opacity: .32 !important;
+}
+
+/* Equal edge-to-edge spacing between the three separate left-hand surfaces.
+ * Keep Back/Forward touching inside their shared pill; add the gap only AFTER
+ * Sidebar and AFTER Forward. The native reload wrapper must not add a gap.
+ */
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar #sidebar-button:not(#golden-gate-override) {
+	margin-inline: 0 var(--gg-pill-group-gap) !important;
+}
+:root[data-golden-gate-navigation="pill"]:not([customizing])
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #forward-button {
+	margin-inline-end: var(--gg-pill-group-gap) !important;
+}
+:root[data-golden-gate-round-buttons="true"]:not([customizing])
+#nav-bar #stop-reload-button:not(#golden-gate-override) {
+	box-sizing: border-box !important;
+	align-self: center !important;
+	flex: 0 0 var(--gg-pill-slot) !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	gap: 0 !important;
+}

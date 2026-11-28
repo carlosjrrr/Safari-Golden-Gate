@@ -1,0 +1,6 @@
+<!-- Apple SF Symbols 27: sidebar.left.color, Regular.
+     Outline extracted from SF-Pro-Text-Regular.otf in the supplied DMG.
+     Only this symbol is included; no font or icon collection is embedded. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path fill="context-fill #3a3a3c" transform="matrix(.011320755 0 0 -.011320755 -.764151 20.165095)" d="M545-8H1734C1939-8 2055 116 2055 338V1104C2055 1326 1939 1450 1734 1450H545C324 1450 200 1326 200 1104V338C200 116 324-8 545-8ZM545 137C417 137 344 209 344 338V1104C344 1233 417 1305 545 1305H805V137ZM1710 1305C1839 1305 1911 1233 1911 1104V338C1911 209 1839 137 1710 137H946V1305Z"/>
+</svg>

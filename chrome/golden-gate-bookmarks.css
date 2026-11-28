@@ -1,0 +1,113 @@
+/* Match the spacing of regular horizontal tabs; never resize pinned targets. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[pinned] {
+	margin-inline: 1.5px !important;
+}
+
+/* The Remove button doubles as Cancel for a newly-created bookmark. */
+#editBookmarkPanel :is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton, #editBMPanel_newFolderButton, #editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander) {
+	appearance: none !important;
+	box-sizing: border-box !important;
+	min-height: 32px !important;
+	max-height: none !important;
+	height: auto !important;
+	padding: 6px 12px !important;
+	border: 1px solid var(--personal-action-secondary-border) !important;
+	border-radius: var(--personal-action-radius, 10px) !important;
+	background: var(--personal-action-secondary-background) !important;
+	color: var(--personal-action-secondary-text) !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+#editBookmarkPanel :is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton, #editBMPanel_newFolderButton, #editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander):not([disabled]):hover {
+	background: var(--personal-action-secondary-hover) !important;
+}
+#editBookmarkPanel :is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton, #editBMPanel_newFolderButton, #editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander):not([disabled]):active {
+	background: var(--personal-action-secondary-active) !important;
+}
+#editBookmarkPanel #editBookmarkPanelDoneButton {
+	background: var(--personal-action-primary-background) !important;
+	color: var(--personal-action-primary-text) !important;
+	border-color: transparent !important;
+}
+#editBookmarkPanel #editBookmarkPanelDoneButton:not([disabled]):hover {
+	background: var(--personal-action-primary-hover) !important;
+}
+#editBookmarkPanel #editBookmarkPanelDoneButton:not([disabled]):active {
+	background: var(--personal-action-primary-active) !important;
+}
+#editBookmarkPanel :is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton, #editBMPanel_newFolderButton, #editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander) > .button-box {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	color: inherit !important;
+}
+#editBookmarkPanel :is(#editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander) {
+	width: 32px !important;
+	min-width: 32px !important;
+	max-width: 32px !important;
+	height: 32px !important;
+	padding: 0 !important;
+}
+
+/* Standard macOS-style up/down chevrons for disclosure buttons. Only the
+ * artwork changes; native expander-up/down classes still control direction.
+ */
+:root:not(#gg-chevron-override) .expander-up,
+:root:not(#gg-chevron-override) .expander-up > .button-box {
+	list-style-image: url("assets/icons/macos-chevron-up.svg") !important;
+}
+:root:not(#gg-chevron-override) .expander-down,
+:root:not(#gg-chevron-override) .expander-down > .button-box {
+	list-style-image: url("assets/icons/macos-chevron-down.svg") !important;
+}
+:root:not(#gg-chevron-override) :is(.expander-up, .expander-down),
+:root:not(#gg-chevron-override) :is(.expander-up, .expander-down) :is(.button-box, .button-icon) {
+	-moz-context-properties: fill, stroke !important;
+	fill: currentColor !important;
+	color: var(--gnome-toolbar-color) !important;
+	filter: none !important;
+}
+
+/* The folder dropdown has a separate pseudo-arrow besides the tree expander. */
+#editBookmarkPanel .menulist-label-box::after {
+	content: "" !important;
+	width: 16px !important;
+	height: 16px !important;
+	top: 50% !important;
+	margin-top: -8px !important;
+	background: currentColor !important;
+	color: var(--gnome-toolbar-color) !important;
+	mask: url("assets/icons/macos-chevron-down.svg") center / 16px 16px no-repeat !important;
+	filter: none !important;
+}
+#editBookmarkPanel menulist[open="true"] .menulist-label-box::after {
+	mask-image: url("assets/icons/macos-chevron-up.svg") !important;
+}
+
+/* Folder disclosure triangles become chevrons; context-fill follows the theme,
+ * including a white glyph on a selected blue row. Favicons/folder art stay intact.
+ */
+:root:not(#gg-chevron-override) treechildren::-moz-tree-twisty {
+	list-style-image: url("assets/icons/macos-chevron-right.svg") !important;
+	-moz-context-properties: fill !important;
+	fill: var(--gnome-toolbar-color) !important;
+	color: var(--gnome-toolbar-color) !important;
+	width: 16px !important;
+	height: 16px !important;
+}
+:root:not(#gg-chevron-override) treechildren::-moz-tree-twisty(open) {
+	list-style-image: url("assets/icons/macos-chevron-down.svg") !important;
+}
+:root:not(#gg-chevron-override) treechildren::-moz-tree-twisty(selected, focus) {
+	fill: #fff !important;
+	color: #fff !important;
+}
+:root:not(#gg-chevron-override) :is(#PlacesToolbar, #bookmarksMenuPopup, #BMB_bookmarksPopup, menupopup[placespopup="true"]) .menu-right {
+	list-style-image: url("assets/icons/macos-chevron-right.svg") !important;
+	-moz-context-properties: fill !important;
+	fill: var(--gnome-toolbar-color) !important;
+	color: var(--gnome-toolbar-color) !important;
+	filter: none !important;
+	width: 16px !important;
+	height: 16px !important;
+}

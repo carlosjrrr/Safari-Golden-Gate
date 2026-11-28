@@ -16,9 +16,8 @@
  *  - The blocked and insecure states, which are light-dark() pairs
  *    (--text-color-error, --icon-color-critical, and hardcoded light-dark()
  *    fills on ESR). light-dark() resolves against the *system* colour scheme,
- *    while the twenty palettes in custom/ are unconditional -- theme-nord.css
- *    is dark whatever macOS is set to. A dark palette on a light desktop
- *    therefore got the light-mode red, on a dark popover.
+ *    while the selected theme appearance can differ from the desktop.
+ *    Define warning colors from the active palette instead.
  *
  *  - The summary strip along the bottom, which is a dimmed panel surface
  *    (--panel-background-color-dimmed, --arrowpanel-dimmed on ESR).

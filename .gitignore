@@ -1,6 +1,10 @@
 # Local development notes and generated release packages
 CUSTOMIZATION_PROGRESS.md
+.golden-gate-session.json
 dist/
+
+# Local design source archives are not runtime theme assets.
+design-resources/
 
 # Editor and operating-system files
 .vscode/

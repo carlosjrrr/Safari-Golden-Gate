@@ -1,0 +1,5 @@
+/* Text-content labels use a span instead of the native XUL text-frame painter.
+ * Hide only mnemonic decoration, never ordinary links or keyboard focus rings. */
+:root .accesskey {
+	text-decoration: none !important;
+}

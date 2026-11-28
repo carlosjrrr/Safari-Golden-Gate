@@ -67,7 +67,6 @@ panelview {
 	font:inherit !important;
 	border-color: var(--gnome-popover-border-color) !important;
 	border-radius: 9px !important;
-	/* box-shadow: var(--gnome-popover-shadow) !important; */
 	padding: 12px !important;
 	color: var(--gnome-toolbar-color) !important;
 }

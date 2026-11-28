@@ -3,6 +3,11 @@
 # Theme source files use LF across platforms.
 *.css text eol=lf
 *.js text eol=lf
+*.mjs text eol=lf
+*.ps1 text eol=lf
+*.cfg text eol=lf
+*.manifest text eol=lf
+*.xhtml text eol=lf
 *.json text eol=lf
 *.md text eol=lf
 *.sh text eol=lf
@@ -14,5 +19,11 @@
 *.jpg binary
 *.jpeg binary
 *.png binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.otf binary
+*.ttf binary
+*.rtf binary
 *.thumb binary
 

@@ -1,0 +1,16 @@
+/* Optional Safari Golden Gate interface typography.
+ * The settings controller updates the root attribute when SF Pro is enabled.
+ * The system fallback also keeps the interface usable if SF Pro is missing.
+ * This stylesheet does not change website fonts or install fonts into Windows.
+ */
+@import "golden-gate/content/sf-pro-faces.css";
+
+:root[data-golden-gate-font="sf-pro"] {
+	--golden-gate-interface-font: "Golden Gate SF Pro", "SF Pro Text", "SF Pro", "SF Pro Display", system-ui, sans-serif;
+	font-weight: 300;
+}
+
+:root[data-golden-gate-font="sf-pro"],
+:root[data-golden-gate-font="sf-pro"] * {
+	font-family: var(--golden-gate-interface-font) !important;
+}

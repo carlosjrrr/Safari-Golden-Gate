@@ -1,10 +1,6 @@
-/* Scrollbars hack */
+/* All-tabs indicator. The obsolete XBL scrollbar loader has been removed. */
 
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
-
-toolbarbutton#alltabs-button {
-	-moz-binding: url("scrollbars.xml#js");
-}
 
 #alltabs-button:not(#hack) {
 	list-style-image: none !important;

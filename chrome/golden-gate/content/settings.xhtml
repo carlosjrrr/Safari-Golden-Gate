@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src chrome:; script-src chrome:; img-src chrome: data:" />
+    <title>Safari Golden Gate — Configurações</title>
+    <link rel="stylesheet" href="settings.css" />
+    <script src="settings.js" defer="defer"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="title-row">
+          <h1>Safari Golden Gate</h1>
+          <nav class="author-links" aria-label="Links do autor">
+            <a class="author-link" aria-label="Portfólio — link em breve" aria-disabled="true" title="Portfólio — link em breve">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>
+            </a>
+            <a class="author-link github-link" aria-label="GitHub — link em breve" aria-disabled="true" title="GitHub — link em breve">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+            </a>
+          </nav>
+        </div>
+        <p class="intro">Os detalhes fazem a diferença. Escolha como o seu tema deve ser.</p>
+      </header>
+      <section aria-labelledby="appearance-title">
+        <div class="section-heading">
+          <h2 id="appearance-title">Aparência</h2>
+        </div>
+        <div id="appearance-settings" class="settings-card"></div>
+      </section>
+      <section class="updates-section" aria-labelledby="updates-title">
+        <div class="section-heading">
+          <h2 id="updates-title">Atualizações</h2>
+          <p id="installed-version" class="update-version"></p>
+        </div>
+        <div id="updates-settings" class="settings-card"></div>
+        <div class="update-actions">
+          <button id="check-updates" type="button">Verificar atualizações</button>
+          <button id="open-update" type="button" hidden="hidden">Ver nova versão</button>
+        </div>
+        <p id="update-status" class="update-status" role="status" aria-live="polite">Pronto para verificar.</p>
+      </section>
+      <p id="status" role="status" aria-live="polite">Carregando configurações…</p>
+      <footer>Suas escolhas ficam salvas neste perfil. Novas funções do tema aparecerão aqui.</footer>
+    </main>
+  </body>
+</html>

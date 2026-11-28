@@ -1,0 +1,56 @@
+/* Rounded macOS-style disclosure chevron. Original theme assets stay intact.
+ * Only menu/panel controls: no changes to navigation toolbar or page content.
+ */
+:root[data-golden-gate-menu-chevrons="macos"] #appMenu-popup .subviewbutton-nav::after {
+	content: "" !important;
+	width: 16px !important;
+	height: 16px !important;
+	min-width: 16px !important;
+	flex: 0 0 16px !important;
+	align-self: center !important;
+	margin-block: 0 !important;
+	background: currentColor !important;
+	mask: url("assets/icons/macos-chevron-right.svg") center / 16px 16px no-repeat !important;
+	opacity: .65;
+	filter: none !important;
+	transform: none !important;
+}
+:root[data-golden-gate-menu-chevrons="macos"] #appMenu-popup .menu-right {
+	-moz-context-properties: stroke, fill !important;
+	list-style-image: url("assets/icons/macos-chevron-right.svg") !important;
+	fill: currentColor !important;
+	width: 16px !important;
+	height: 16px !important;
+	filter: none !important;
+}
+:root[data-golden-gate-menu-chevrons="macos"] #appMenu-popup .subviewbutton-nav:dir(rtl)::after,
+:root[data-golden-gate-menu-chevrons="macos"] #appMenu-popup .menu-right:dir(rtl) {
+	transform: scaleX(-1) !important;
+}
+
+/* Back buttons in panel headers and Back/Forward in the right-click menu.
+ * Set both the control and its image, since native panels inherit differently.
+ * Preserve Firefox's click targets, disabled states and history commands.
+ */
+:root[data-golden-gate-menu-chevrons="macos"] :is(.subviewbutton-back, #context-back),
+:root[data-golden-gate-menu-chevrons="macos"] .subviewbutton-back .toolbarbutton-icon,
+:root[data-golden-gate-menu-chevrons="macos"] #context-back .menu-iconic-icon {
+	list-style-image: url("assets/icons/macos-chevron-left.svg") !important;
+}
+:root[data-golden-gate-menu-chevrons="macos"] #context-forward,
+:root[data-golden-gate-menu-chevrons="macos"] #context-forward .menu-iconic-icon {
+	list-style-image: url("assets/icons/macos-chevron-right.svg") !important;
+}
+:root[data-golden-gate-menu-chevrons="macos"] .subviewbutton-back .toolbarbutton-icon,
+:root[data-golden-gate-menu-chevrons="macos"] :is(#context-back, #context-forward) .menu-iconic-icon {
+	-moz-context-properties: fill, stroke !important;
+	fill: currentColor !important;
+	width: 16px !important;
+	height: 16px !important;
+	filter: none !important;
+	transform: none !important;
+}
+:root[data-golden-gate-menu-chevrons="macos"] .subviewbutton-back:dir(rtl) .toolbarbutton-icon,
+:root[data-golden-gate-menu-chevrons="macos"] :is(#context-back, #context-forward):dir(rtl) .menu-iconic-icon {
+	transform: scaleX(-1) !important;
+}

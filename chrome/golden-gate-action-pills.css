@@ -1,0 +1,144 @@
+/* Paint behind the native controls without wrapping or reparenting widgets.
+ * Use the same 28 px slots and 16 px glyphs as Back/Forward.
+ * Recalculate both the tab reservation and surface width from visible members.
+ */
+:root[data-golden-gate-action-pills="true"] {
+	--personal-compact-newtab-slot: 0px !important;
+	--personal-compact-downloads-slot: 0px !important;
+	--personal-compact-account-slot: 0px !important;
+	--personal-compact-extensions-slot: 0px !important;
+}
+:root[data-golden-gate-action-pills="true"]:has(#nav-bar-customization-target #new-tab-button:not([hidden]):not([collapsed="true"]):not([overflowedItem="true"])) {
+	--personal-compact-newtab-slot: calc(var(--gg-pill-slot) + var(--gg-pill-group-gap)) !important;
+}
+:root[data-golden-gate-action-pills="true"]:has(#nav-bar-customization-target #downloads-button:not([hidden]):not([data-golden-gate-idle-hidden]):not([collapsed="true"]):not([overflowedItem="true"])) {
+	--personal-compact-downloads-slot: var(--gg-pill-slot) !important;
+}
+:root[data-golden-gate-action-pills="true"]:has(#nav-bar-customization-target #fxa-toolbar-menu-button:not([hidden]):not([collapsed="true"]):not([overflowedItem="true"])) {
+	--personal-compact-account-slot: var(--gg-pill-slot) !important;
+}
+:root[data-golden-gate-action-pills="true"]:has(#nav-bar-customization-target #unified-extensions-button:not([hidden]):not([collapsed="true"]):not([overflowedItem="true"])) {
+	--personal-compact-extensions-slot: var(--gg-pill-slot) !important;
+}
+
+/* Keep hidden controls genuinely absent, despite the base theme's display:flex. */
+:root[data-golden-gate-action-pills="true"] #nav-bar-customization-target
+:is(#new-tab-button, #downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):is([hidden], [collapsed="true"], [overflowedItem="true"]) {
+	display: none !important;
+}
+
+/* One continuous 30 px-high surface, no dividers or nested backgrounds.
+ * A one-member group has the same outline as any individual pill.
+ */
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#nav-bar-customization-target:has(:is(#downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):not([hidden]):not([data-golden-gate-idle-hidden]):not([collapsed="true"]):not([overflowedItem="true"]))::after {
+	content: "" !important;
+	position: fixed !important;
+	top: 8px !important;
+	right: var(--personal-compact-fixed-right) !important;
+	width: calc(var(--personal-compact-downloads-slot) + var(--personal-compact-account-slot) + var(--personal-compact-extensions-slot)) !important;
+	height: var(--gg-pill-height) !important;
+	box-sizing: border-box !important;
+	border: 1px solid var(--gg-pill-border) !important;
+	border-radius: var(--gg-pill-radius) !important;
+	background: var(--gg-pill-background) !important;
+	box-shadow: var(--gg-pill-shadow) !important;
+	z-index: 19 !important;
+	pointer-events: none !important;
+}
+
+/* Cover BOTH native New Tab buttons, whether placed in tabs or navigation.
+ * Paint on the button itself: no dependency on its customization area.
+ */
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override):not(#golden-gate-size-override) {
+	box-sizing: border-box !important;
+	align-self: center !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	height: var(--gg-pill-height) !important;
+	min-height: var(--gg-pill-height) !important;
+	max-height: var(--gg-pill-height) !important;
+	padding: 0 !important;
+	border: 1px solid var(--gg-pill-border) !important;
+	border-radius: var(--gg-pill-radius) !important;
+	background: var(--gg-pill-background) !important;
+	box-shadow: var(--gg-pill-shadow) !important;
+}
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#nav-bar-customization-target #new-tab-button:not(#golden-gate-override) {
+	top: 8px !important;
+	right: calc(var(--personal-compact-fixed-right) + var(--personal-compact-downloads-slot) + var(--personal-compact-account-slot) + var(--personal-compact-extensions-slot) + var(--gg-pill-group-gap)) !important;
+}
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override):hover {
+	background: #f6f6f6 !important;
+}
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override):active {
+	background: #ededed !important;
+}
+
+/* Equal 28 px center spacing, including after removing any member.
+ * Leave download progress animations and account badges owned by Firefox.
+ */
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#nav-bar-customization-target :is(#new-tab-button, #downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):not(#golden-gate-override) {
+	top: 8px !important;
+	width: var(--gg-pill-slot) !important;
+	min-width: var(--gg-pill-slot) !important;
+	max-width: var(--gg-pill-slot) !important;
+	height: var(--gg-pill-height) !important;
+	min-height: var(--gg-pill-height) !important;
+	max-height: var(--gg-pill-height) !important;
+	flex: 0 0 var(--gg-pill-slot) !important;
+	box-sizing: border-box !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#nav-bar-customization-target :is(#new-tab-button, #downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):not(#golden-gate-override) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	width: var(--gg-pill-icon) !important;
+	height: var(--gg-pill-icon) !important;
+	min-width: var(--gg-pill-icon) !important;
+	max-width: var(--gg-pill-icon) !important;
+	min-height: var(--gg-pill-icon) !important;
+	max-height: var(--gg-pill-icon) !important;
+	flex: 0 0 var(--gg-pill-icon) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	transform: none !important;
+	scale: 1 !important;
+}
+
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#navigator-toolbox :is(#new-tab-button, #tabs-newtab-button, #downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):not(#golden-gate-override) .toolbarbutton-icon,
+:root[data-golden-gate-action-pills="true"]:not([customizing]) #fxa-avatar-image {
+	box-sizing: border-box !important;
+	width: var(--gg-pill-icon) !important;
+	height: var(--gg-pill-icon) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background-color: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	transform: none !important;
+	scale: 1 !important;
+}
+
+/* The tab-strip plus is outside the fixed right-hand group, but needs the same
+ * separation from its neighbours. Do not alter the reserved navigation slot.
+ */
+:root[data-golden-gate-action-pills="true"]:not([customizing])
+#TabsToolbar :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override) {
+	margin-inline: var(--gg-pill-group-gap) !important;
+	align-items: center !important;
+	justify-content: center !important;
+}

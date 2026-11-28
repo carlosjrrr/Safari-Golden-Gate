@@ -4,9 +4,8 @@
  * These are content documents, so they are reached from userContent.css, not
  * from theme.css. Firefox paints them from its design-system tokens
  * (toolkit/themes/shared/design-system/dist/tokens-shared.css), which nothing
- * in colors/ or custom/theme-*.css touched: install a colour theme and the
- * chrome changed while about:preferences stayed Firefox-default. This maps the
- * tokens onto the palette, so every -t theme reaches content for free.
+ * in colors/ directly targets. Map those tokens onto the base palette so
+ * internal pages follow the interface.
  *
  * Two things make the !important on every line load-bearing:
  *  - Firefox declares the tokens inside @layer tokens-foundation, but layers

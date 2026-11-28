@@ -89,9 +89,7 @@ tab>stack {
  * --tab-selected-textcolor. An element's own declaration beats an inherited
  * value whatever its origin or importance, so the !important here never
  * applied to the selected tab's label. The token is a light-dark() pair
- * (rgb(21, 20, 26) / #ffffff), and the palettes in custom/ are unconditional,
- * so a dark palette on a light desktop rendered the selected tab's title
- * near-black on a dark tab: measured at 1.1:1 on Firefox 153.
+ * (rgb(21, 20, 26) / #ffffff), which may not match the selected theme palette.
  *
  * Setting the token is what actually reaches the label. */
 :root {
@@ -100,7 +98,7 @@ tab>stack {
 
 tab {
 	color: var(--gnome-tabbar-tab-color) !important;
-	font-family: SF Pro, inherit;
+	font-family: inherit;
 	font-size: 1em;
 }
 

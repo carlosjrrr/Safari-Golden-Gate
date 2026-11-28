@@ -1,19 +1,13 @@
 /* Increase contrast: the rules themselves.
  *
- * Nothing imports this file directly. It is pulled in twice:
- *  - parts/contrast.css, behind (prefers-contrast: more), so macOS System
- *    Settings > Accessibility > Display > Increase contrast (and the Windows
- *    and GNOME equivalents) turn it on by itself;
- *  - custom/increase-contrast.css, unconditionally, which install.sh -i copies
- *    into the profile for people who want it regardless of the OS setting.
+ * Loaded by parts/contrast.css when the system requests increased contrast.
  *
  * It works on top of any palette because it never redefines a variable in
  * terms of itself -- that would be a cycle, and the whole declaration would be
  * dropped. Everything is derived from the seed each palette declares,
  * --themecore-ink (the direction text moves in: white on a dark palette, black
  * on a light one). The seed is computed from the palette's own toolbar colour,
- * so a palette with weak text -- Solarized Dark's #93a1a1, One Dark's #abb2bf
- * -- gains the most.
+ * so the result follows the current light/dark palette.
  *
  * Content pages need no separate treatment: parts/in-content.css maps the
  * design tokens onto these same variables, so about:preferences follows. */

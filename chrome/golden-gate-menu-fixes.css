@@ -1,0 +1,116 @@
+/* Paint only the rounded native content slot, never the rectangular popup host.
+ * Keep its transparent shadow margin and the native popup positioning intact. */
+:root:not(#gg-popup-host):not(#gg-popup-priority):not(#gg-popup-surface)
+:is(#editBookmarkPanel, #select-translations-panel) {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+/* One shared pill, with real native menuitems as the full click targets.
+ * No overlay or command substitution: history/disabled states belong to Firefox. */
+:root[data-golden-gate-navigation="pill"] #contentAreaContextMenu #context-navigation:not([hidden]) {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0 !important;
+	margin: 4px 8px 6px !important;
+	padding: 0 6px !important;
+	height: var(--gg-pill-height) !important;
+	min-height: var(--gg-pill-height) !important;
+	background: var(--gg-pill-background) !important;
+	border: 1px solid var(--gg-pill-border) !important;
+	border-radius: var(--gg-pill-radius) !important;
+	box-shadow: var(--gg-pill-shadow) !important;
+}
+:root[data-golden-gate-navigation="pill"] #contentAreaContextMenu #context-navigation > menuitem:not(#gg-context-item) {
+	flex: 1 1 0 !important;
+	position: relative !important;
+	min-width: var(--gg-pill-slot) !important;
+	height: var(--gg-pill-height) !important;
+	min-height: var(--gg-pill-height) !important;
+	max-height: var(--gg-pill-height) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: var(--gg-pill-radius) !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+:root[data-golden-gate-navigation="pill"] #context-navigation > menuitem :is(.menu-iconic-left, .menu-iconic-icon) {
+	pointer-events: none !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+:root[data-golden-gate-navigation="pill"] #context-navigation .menu-iconic-icon {
+	width: var(--gg-pill-icon) !important;
+	height: var(--gg-pill-icon) !important;
+	-moz-context-properties: fill, stroke !important;
+	fill: currentColor !important;
+	filter: none !important;
+}
+:root[data-golden-gate-navigation="pill"] #contentAreaContextMenu #context-navigation > menuitem:not(#gg-context-item):not([disabled]):is(:hover, [_moz-menuactive="true"]) {
+	background: var(--personal-control-background-hover) !important;
+}
+:root[data-golden-gate-navigation="pill"] #context-navigation > menuitem[disabled] {
+	opacity: .4 !important;
+}
+
+/* Keep native profile artwork; the create action is text-only in both menus. */
+:root #appMenu-popup :is(#appMenu-create-profile-button, #profiles-create-profile-button) > .toolbarbutton-icon {
+	display: none !important;
+}
+
+/* Preserve Firefox's profile artwork, but use black ink in both palettes.
+ * Do not filter the avatar: a user's actual profile photo must keep its colors. */
+:root #fxa-toolbar-menu-button {
+	--toolbarbutton-icon-fill: #000 !important;
+	--toolbarbutton-icon-fill-attention: #000 !important;
+	--button-icon-fill: #000 !important;
+	color: #000 !important;
+}
+:root
+#fxa-toolbar-menu-button :is(.toolbarbutton-icon, #fxa-avatar-image) {
+	-moz-context-properties: fill, fill-opacity !important;
+	color: #000 !important;
+	fill: #000 !important;
+	stroke: none !important;
+}
+
+/* Native site-permission controls are XUL buttons, not the old identity-popup
+ * controls. Theme their actual surface and their nested state label together. */
+:root:not(#gg-permission-control):not(#gg-permission-priority)
+#permission-popup :is(.permission-popup-permission-remove-button, #permission-popup-menulist) {
+	appearance: none !important;
+	background: var(--personal-action-secondary-background) !important;
+	color: var(--personal-action-secondary-text) !important;
+	border: 1px solid var(--personal-action-secondary-border) !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	min-height: 28px !important;
+	padding: 4px 10px !important;
+}
+:root:not(#gg-permission-control):not(#gg-permission-priority)
+#permission-popup :is(.permission-popup-permission-remove-button, #permission-popup-menulist):not([disabled]):hover {
+	background: var(--personal-action-secondary-hover) !important;
+}
+:root:not(#gg-permission-control):not(#gg-permission-priority)
+#permission-popup :is(.permission-popup-permission-remove-button, #permission-popup-menulist):not([disabled]):active {
+	background: var(--personal-action-secondary-active) !important;
+}
+:root #permission-popup .permission-popup-permission-remove-button :is(.button-box, .permission-popup-permission-state-label) {
+	background: transparent !important;
+	color: inherit !important;
+	box-shadow: none !important;
+}
+
+/* These legacy SVGs have hard-coded dark fills: context-fill alone cannot
+ * recolor them. Filter only the glyph, never its surrounding URL/button surface. */
+:root[data-golden-gate-color-scheme="dark"] #permissions-granted-icon,
+:root[data-golden-gate-color-scheme="dark"] #PersonalToolbar .bookmark-item[container] > .toolbarbutton-icon {
+	color: #fff !important;
+	fill: #fff !important;
+	filter: brightness(0) invert(1) !important;
+}

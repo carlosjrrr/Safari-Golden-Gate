@@ -4,43 +4,11 @@
  * ThemeCore contains the shared palette and interface modules. */
 @import "ThemeCore/colors/light.css";
 @import "ThemeCore/colors/dark.css";
-/* Colour themes. install.sh -t copies exactly one of these into the profile;
- * the others are absent and their @import is ignored, which is how theme.css
- * lists them too. Without this the palette reached the chrome and stopped at
- * the content edge, so about:preferences kept the base theme's colours.
- *
- * A palette is variables plus one chrome-only rule -- #urlbar, opting out of
- * the idle desaturation in parts/headerbar-urlbar.css -- which from here also
- * reaches a web page that happens to use that id. It only unsets a filter and
- * an opacity, and colors/light.css has always pushed rather more than that at
- * every page (--focus-outline-color, --in-content-*), so this is not new
- * ground; worth knowing about all the same. */
-@import "ThemeCore/custom/theme-ayu-mirage.css";
-@import "ThemeCore/custom/theme-catppuccin-frappe.css";
-@import "ThemeCore/custom/theme-catppuccin-latte.css";
-@import "ThemeCore/custom/theme-catppuccin-macchiato.css";
-@import "ThemeCore/custom/theme-catppuccin-mocha.css";
-@import "ThemeCore/custom/theme-dracula.css";
-@import "ThemeCore/custom/theme-everforest-dark.css";
-@import "ThemeCore/custom/theme-github-dark.css";
-@import "ThemeCore/custom/theme-gruvbox-dark.css";
-@import "ThemeCore/custom/theme-gruvbox-light.css";
-@import "ThemeCore/custom/theme-material-ocean.css";
-@import "ThemeCore/custom/theme-material-palenight.css";
-@import "ThemeCore/custom/theme-monokai-pro.css";
-@import "ThemeCore/custom/theme-night-owl.css";
-@import "ThemeCore/custom/theme-nord.css";
-@import "ThemeCore/custom/theme-one-dark.css";
-@import "ThemeCore/custom/theme-rose-pine.css";
-@import "ThemeCore/custom/theme-solarized-dark.css";
-@import "ThemeCore/custom/theme-solarized-light.css";
-@import "ThemeCore/custom/theme-tokyonight.css";
 /* Maps the palette onto Firefox's in-content design tokens. */
 @import "ThemeCore/parts/in-content.css";
-/* Increase contrast: automatic under the OS setting, and unconditional when
- * install.sh -i put the opt-in sheet in the profile. */
+/* Follow the system's increased-contrast preference. */
 @import "ThemeCore/parts/contrast.css";
-@import "ThemeCore/custom/increase-contrast.css";
+@import "golden-gate-newtab-customize.css";
 
 /* test to change the session restore page */
 #main-window[sessionrestored="true"] browser>#document>html{

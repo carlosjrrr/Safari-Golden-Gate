@@ -1,0 +1,53 @@
+/* Local SF Pro faces only; no font files are bundled or downloaded.
+ * Native Firefox widgets sometimes request 400 explicitly. Map non-bold
+ * weights to SF Pro Light so they remain light without flattening semantic
+ * headings, strong text, or bold UI states into a universal weight override.
+ */
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Light"), local("SFProText-Light");
+  font-weight: 100 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Light Italic"), local("SFProText-LightItalic");
+  font-weight: 100 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Semibold"), local("SFProText-Semibold");
+  font-weight: 600 650;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Semibold Italic"), local("SFProText-SemiboldItalic");
+  font-weight: 600 650;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Bold"), local("SFProText-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Bold Italic"), local("SFProText-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Heavy"), local("SFProText-Heavy");
+  font-weight: 800 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Golden Gate SF Pro";
+  src: local("SF Pro Text Heavy Italic"), local("SFProText-HeavyItalic");
+  font-weight: 800 900;
+  font-style: italic;
+}

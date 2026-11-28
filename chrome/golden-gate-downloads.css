@@ -1,0 +1,21 @@
+/* Independent of palette. Preserve download progress and native auto-show. */
+:root #nav-bar #downloads-button[data-golden-gate-idle-hidden]:not(#gg-idle-override) {
+	display: none !important;
+}
+/* The folder action exists in both the panel and the Library. Do not repaint
+ * its image/progress contents; remove only the old white button surfaces.
+ */
+:root:not(#gg-download-override) :is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton,
+:root:not(#gg-download-override) :is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton:is(:hover, :active, [open]),
+:root:not(#gg-download-override) :is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton :is(.button-box, .toolbarbutton-icon, .button-icon) {
+	appearance: none !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	color: var(--gnome-toolbar-color) !important;
+	fill: currentColor !important;
+}
+:root:not(#gg-download-override) :is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton:hover {
+	background-color: var(--personal-control-background-hover) !important;
+	border-radius: 8px !important;
+}

@@ -1,0 +1,21 @@
+/* One rounded suggestions card in both palettes. The former background on
+ * the whole expanded URL bar filled the view's upper corners back in.
+ * Do not clip the URL bar itself: that would cut off the suggestions/focus ring.
+ */
+:root:not(#golden-gate-urlbar-override) #urlbar[open] {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+:root:not(#golden-gate-urlbar-override) #urlbar[open] .urlbar-background {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+:root:not(#golden-gate-urlbar-override) .urlbarView {
+	background: var(--gnome-popover-background) !important;
+	color: var(--gnome-toolbar-color) !important;
+	border-radius: 8px !important;
+	background-clip: padding-box !important;
+	overflow: clip !important;
+	/* Round the painted surface, while the inner results keep their own scroll. */
+	clip-path: inset(0 round 8px) !important;
+}

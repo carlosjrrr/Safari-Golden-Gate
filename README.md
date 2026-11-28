@@ -1,5 +1,9 @@
-<!-- ==================== INTRODUCTION: THEME NAME ==================== -->
+<!-- ==================== INTRODUCTION: OFFICIAL LOGO ==================== -->
+<p align="center">
+  <img src="assets/branding/safari-golden-gate-fox-v1.png" width="128" alt="Golden Gate fox logo with sunglasses and a laptop">
+</p>
 
+<!-- ==================== INTRODUCTION: THEME NAME ==================== -->
 <h3 align="center">Safari Golden Gate</h3>
 
 <!-- ==================== INTRODUCTION: MAIN TAGLINES ==================== -->
@@ -11,12 +15,13 @@
 
 <br>
 
-<!-- ==================== IMAGE 01: MAIN THEME PREVIEW ==================== -->
+<!-- ==================== IMAGE 01: ANIMATED THEME DEMONSTRATION ==================== -->
+<!-- 20px rounded corners are embedded in every GIF frame for GitHub compatibility. -->
 
 <p align="center">
   <img
-    src="assets/images/safari-golden-gate-home.png"
-    alt="Safari Golden Gate displaying the customized Firefox home page"
+    src="assets/images/safari-golden-gate-home-demo-rounded-20.gif"
+    alt="Animated demonstration of Safari Golden Gate in Firefox"
     width="100%">
 </p>
 
@@ -30,12 +35,12 @@
 
 <br>
 
-<!-- ==================== IMAGE 02: START RESET AND LIQUID GLASS ==================== -->
+<!-- ==================== IMAGE 02: LIQUID GLASS, NAVIGATION AND THEME SETTINGS ==================== -->
 
 <p align="center">
   <img
-    src="assets/images/safari-golden-gate-start-reset.png"
-    alt="Safari Golden Gate home page with Liquid Glass, widgets, shortcuts, and dynamic wallpapers"
+    src="assets/images/safari-golden-gate-features-v2.png"
+    alt="Safari Golden Gate features: Liquid Glass, compact navigation, SF Pro, Firefox appearance, and macOS or Windows window controls"
     width="100%">
 </p>
 
@@ -46,50 +51,6 @@
 <p align="left">
   This project was created to improve the look and feel of the Firefox interface.<br>
   It was inspired by the <a href="https://github.com/vinceliuice/WhiteSur-firefox-theme">WhiteSur Firefox Theme</a>.
-</p>
-
-<br>
-
-<!-- ==================== SECTION: WHY SAFARI? ==================== -->
-
-<h1 align="left">Why Safari?</h1>
-
-<!-- ==================== TEXT: WHY SAFARI? ==================== -->
-
-<p align="left">
-  Your browser is probably one of the tools you use the most.<br>
-  Whether for work or play, <strong>looks matter</strong>—and that is why we decided to bring Safari's elegance to Firefox.
-</p>
-
-<p align="left">
-  We set out to make the most of its visual language and thoughtful approach to design.<br>
-  After all, Steve left a legacy.
-</p>
-
-<br>
-
-<!-- ==================== IMAGE 03: NAVIGATION BAR ==================== -->
-
-<p align="center">
-  <img
-    src="assets/images/safari-golden-gate-navigation-bar.png"
-    alt="Safari Golden Gate's compact and adaptive navigation bar"
-    width="100%">
-</p>
-
-<br>
-
-<!-- ==================== SECTION: NEW WAYS TO CLICK ==================== -->
-
-<h3 align="left">New ways to click</h3>
-
-<!-- ==================== IMAGE 04: MENUS, SEARCH, AND DOWNLOADS ==================== -->
-
-<p align="center">
-  <img
-    src="assets/images/safari-golden-gate-menus-and-panels.png"
-    alt="Redesigned menus, search, extensions, and download panel in Safari Golden Gate"
-    width="100%">
 </p>
 
 <br>
@@ -111,200 +72,94 @@
 
 <h1 align="left">Compatibility</h1>
 
-<!-- ==================== TABLE: SUPPORTED ENVIRONMENT ==================== -->
+<!-- ==================== CARD: COMPATIBILITY AT A GLANCE ==================== -->
 
-| Component | Current compatibility |
-|---|---|
-| Browser | Firefox 158 or newer |
-| Operating system | Windows 10 and Windows 11 |
-| Appearance | Light theme |
-| Project version | First public release |
+| Firefox | Windows | Appearance |
+|---|---|---|
+| 161 and later | 10 and 11 | Light and dark |
 
-<!-- ==================== NOTICE: FIRST RELEASE ==================== -->
-
-> [!IMPORTANT]
-> This is the first release of Safari Golden Gate. The project currently supports only Firefox's light theme. Other operating systems and appearance modes have not yet been officially tested.
+Have a feature in mind? [Share your suggestion](../../issues/new). More improvements are on the way.
 
 <br>
 
 <!-- ==================== SECTION: INSTALLATION ==================== -->
 <h1 align="left">Installation</h1>
 
-<!-- TEXT: MANUAL INSTALLATION NOTICE -->
-> [!NOTE]
-> This first release uses a manual installation process designed for Windows. A dedicated installer is planned for a future release, making the entire process faster and automatic.
+<!-- ==================== OPTION 01: AUTOMATIC INSTALLER ==================== -->
+<h2 align="left">Your new Firefox. One installer.</h2>
 
-<!-- SUBHEADING: BEFORE YOU BEGIN -->
-<h2 align="left">Before you begin</h2>
+[Download the Windows installer](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-Setup.exe) and let it install Safari Golden Gate automatically.
 
-You will need:
+Close Firefox, open `Safari-Golden-Gate-Setup.exe`, click **Continuar**, choose your profile, and click **Instalar**. Approve the administrator prompt, then reopen Firefox. Your previous theme is backed up automatically.
 
-- Firefox 158 or newer;
-- Safari Golden Gate downloaded and extracted to a folder;
-- A few minutes to configure your active Firefox profile.
+<!-- ==================== OPTION 02: MANUAL INSTALLATION ==================== -->
+<h2 align="left">Prefer to install manually?</h2>
 
-> [!WARNING]
-> Close Firefox completely before copying, replacing, or removing profile files. Never delete your entire profile folder: it also contains your bookmarks, history, extensions, and other personal data.
+1. Download and extract the [manual installation ZIP](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v1.1.0-chrome.zip). In Firefox, open `about:support` → **Profile Folder** → **Open Folder**, then close Firefox.
+2. Back up any existing `chrome` folder and `user.js`. Drag the project's `chrome` folder into your profile; the final path must be `chrome/userChrome.css`.
+3. Copy `configuration/user.js` into the profile. If `user.js` already exists, merge the supplied preferences instead of replacing it.
+4. For the theme menu and scripted features, run this command as administrator from the extracted project folder, then reopen Firefox:
 
-<!-- SUBHEADING: STEP 1 -->
-<h2 align="left">1. Download Safari Golden Gate</h2>
-
-Download the latest version from this repository's **Releases** section and extract the ZIP file. Inside the extracted folder, you will find the theme files, recommended settings, and optional wallpapers.
-
-<!-- SUBHEADING: STEP 2 -->
-<h2 align="left">2. Enable CSS theme support</h2>
-
-1. Open Firefox and enter `about:config` in the address bar.
-2. Accept the warning to continue.
-3. Search for `toolkit.legacyUserProfileCustomizations.stylesheets`.
-4. Set the preference to `true`.
-
-This option allows Firefox to load the `userChrome.css` and `userContent.css` files used by the theme.
-
-<!-- SUBHEADING: STEP 3 -->
-<h2 align="left">3. Find the correct Firefox profile</h2>
-
-1. Enter `about:support` in the address bar.
-2. Locate **Profile Folder**.
-3. Click **Open Folder**.
-4. Once the folder is open, close Firefox completely.
-
-If you use more than one profile, this method ensures that the theme is installed in the exact profile that was open.
-
-<!-- SUBHEADING: STEP 4 -->
-<h2 align="left">4. Create a backup</h2>
-
-Before installing:
-
-- If a folder named `chrome` already exists, rename it to `chrome.backup`.
-- If a file named `user.js` already exists, create a copy named `user.js.backup`.
-
-This makes it easy to restore any previous customization.
-
-<!-- SUBHEADING: STEP 5 -->
-<h2 align="left">5. Install the interface</h2>
-
-Copy Safari Golden Gate's `chrome` folder into the root of the Firefox profile folder you opened earlier.
-
-When finished, the structure should look like this:
-
-```text
-your-firefox-profile/
-└── chrome/
-    ├── userChrome.css
-    ├── userContent.css
-    └── ThemeCore/
-        └── theme.css
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\configuration\install-settings-windows.ps1
 ```
 
-> [!IMPORTANT]
-> Avoid creating a duplicated path such as `chrome/chrome`. The `userChrome.css` file must be located directly inside the first `chrome` folder.
+For manual installs, SF Pro is optional and must already be installed on your computer.
 
-<!-- SUBHEADING: STEP 6 -->
-<h2 align="left">6. Apply the recommended settings</h2>
+<!-- ==================== MANUAL SETUP: FIREFOX PREFERENCES ==================== -->
+<h3 align="left">Enable theme support</h3>
 
-The project's `configuration` folder contains a `user.js` file prepared for the theme.
+For manual setup, open `about:config`, accept the warning, and set these values. The installer and supplied `user.js` already apply them.
 
-- If your profile **does not have** a `user.js` file, copy `configuration/user.js` to the root of the profile.
-- If your profile **already has** a `user.js` file, do not replace it. Add only the preferences below to your existing file:
+| Preference | Value |
+|---|---|
+| `toolkit.legacyUserProfileCustomizations.stylesheets` | `true` |
+| `browser.tabs.drawInTitlebar` | `true` |
+| `browser.uidensity` | `0` |
+| `browser.newtabpage.activity-stream.newtabWallpapers.enabled` | `true` |
+| `browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.enabled` | `true` |
+| `browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.library.enabled` | `true` |
 
-```javascript
-user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
-user_pref("browser.tabs.drawInTitlebar", true);
-user_pref("browser.uidensity", 0);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.enabled", true);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.enabled", true);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.library.enabled", true);
-```
+The last three enable wallpaper options. Restart Firefox after changing preferences. Use `about:support` only to locate your profile folder.
 
-The file must be placed in the root of the profile, alongside folders such as `chrome`, `extensions`, and `storage`.
+<br>
 
-<!-- SUBHEADING: STEP 7 -->
-<h2 align="left">7. Install the optional wallpapers</h2>
+<!-- ==================== SECTION: THEME MENU ==================== -->
+<h1 align="left">Make it yours.</h1>
 
-The wallpapers included with the project are not enabled by default.
+Open **Firefox menu → Safari Golden Gate** to customize your theme:
 
-1. In the root of your profile, create a folder named `wallpaper` if it does not already exist.
-2. Copy the project's `wallpapers/library` folder into it.
-3. Confirm that the final path is `your-firefox-profile/wallpaper/library/`.
-4. Open a new tab in Firefox, click **Customize**, and select the image you want.
+- **Use SF Pro:** switch between SF Pro and your original interface font.
+- **Follow Firefox appearance:** match Firefox's light, dark, or automatic appearance.
+- **Window controls:** choose macOS or Windows minimize, maximize, and close buttons.
+- **Update notifications:** enable daily GitHub release checks and get notified when a new theme version is available. Off by default; you can also check manually.
 
-<!-- SUBHEADING: STEP 8 -->
-<h2 align="left">8. Restart and enjoy</h2>
+Settings apply immediately and are saved for your profile. Updates are never installed automatically; **Check for updates** lets you open the new release and choose when to install it.
 
-Open Firefox again. Safari Golden Gate will load automatically in the configured profile.
-
-On the first launch, you can still use Firefox's own **Customize Toolbar** option to choose which buttons you want to display. The theme automatically reorganizes the available controls while preserving its compact layout.
-
-<!-- SUBHEADING: UPDATING -->
-<h2 align="left">How to update</h2>
-
-1. Download and extract the latest version of the theme.
-2. Close Firefox completely.
-3. Create a backup of the currently installed `chrome` folder.
-4. Replace the old `chrome` folder with the new one.
-5. Compare the preferences in the new `configuration/user.js` file with your current file, adding only what is missing.
-6. Open Firefox again.
-
-If you have customized the theme manually, save those changes before replacing the folder so they are not lost during the update.
+<br>
 
 <!-- SUBHEADING: UNINSTALLING -->
 <h2 align="left">How to uninstall</h2>
 
-1. Close Firefox completely.
-2. Open the profile folder again.
-3. Remove or rename the `chrome` folder installed by Safari Golden Gate.
-4. If you created a backup, rename `chrome.backup` back to `chrome`.
-5. Restore your `user.js.backup` file if the previous file was changed.
-6. Remove the `wallpaper/library` folder only if you also want to delete the theme's wallpapers.
-7. Open Firefox.
-
-You do not need to delete or recreate your profile to remove the theme.
-
-<!-- SUBHEADING: TROUBLESHOOTING -->
-<h2 align="left">Troubleshooting</h2>
-
-**The theme did not appear**
-
-- Confirm that `toolkit.legacyUserProfileCustomizations.stylesheets` is set to `true`.
-- Make sure you installed the files in the active profile shown in `about:support`.
-- Confirm that the path is `chrome/userChrome.css`, with no second `chrome` folder in between.
-- Close every Firefox window and process before opening it again.
-
-**The wallpapers do not appear**
-
-- Confirm that all three `newtabWallpapers` preferences are set to `true`.
-- Make sure the images are inside `wallpaper/library` in the root of the profile.
-
-**The interface looks different from the screenshots**
-
-- Use Firefox's light theme; this first release does not yet officially support dark mode.
-- Keep the default density by setting `browser.uidensity` to `0`.
-- Firefox updates may change internal interface elements. Check Releases and Issues for recent fixes.
+Close Firefox, remove the theme's `chrome` folder, and restore your previous `chrome` and `user.js` backups. Never delete your profile. For installer backups, follow `RESTORE.txt`; keep the shared loader if another profile uses Golden Gate. Reopen Firefox.
 
 <br>
 
 <!-- ==================== SECTION: SUGGESTIONS AND BUGS ==================== -->
 <h1 align="left">Suggestions and bug reports</h1>
 
-Found a problem or have an idea for improving Safari Golden Gate? [Open an Issue on GitHub](../../issues/new) or email [junior_martins15@icloud.com](mailto:junior_martins15@icloud.com).
+Found a bug or have an idea? [Open an Issue](../../issues/new). Your feedback helps shape our next updates.
 
-When reporting a bug, please include whenever possible:
+<!-- ==================== ROADMAP: PLANNED IMPROVEMENTS ==================== -->
+<h3 align="left">More to look forward to.</h3>
 
-- Your Firefox version;
-- Your Windows version;
-- A screenshot;
-- The steps required to reproduce the issue.
-
-This information helps us understand and fix every detail more quickly.
+- A redesigned sidebar for those who browse with it.
+- A refreshed private browsing experience.
+- More macOS-inspired features for Firefox.
 
 <br>
 
 <!-- ==================== SECTION: SUPPORT THE PROJECT ==================== -->
 <h1 align="left">Support the project</h1>
 
-If Safari Golden Gate has made your Firefox more beautiful and enjoyable to use, support its development by clicking **Star** at the top of this repository.
-
-Your star helps more people discover the project and encourages new releases, improvements, and broader compatibility.
-
-**Enjoying the theme? Give it a star and share Safari Golden Gate.**
+Enjoying Golden Gate? Give this repository a <img src="assets/icons/star.svg" width="18" height="18" alt=""> **Star**. A little support goes a long way.

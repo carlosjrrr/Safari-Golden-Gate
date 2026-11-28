@@ -1,0 +1,292 @@
+/* Tab-close artwork follows the THEME, not the operating-system media query.
+ * Reuse the existing light/dark assets; leave visibility and hit targets native.
+ */
+:root[data-golden-gate-color-scheme="dark"] #tabbrowser-tabs .tab-close-button {
+	list-style-image: url("ThemeCore/icons/window-close-symbolic-light.svg") !important;
+	color: #f5f5f7 !important;
+	fill: #f5f5f7 !important;
+	filter: none !important;
+}
+:root:not([data-golden-gate-color-scheme="dark"]) #tabbrowser-tabs .tab-close-button {
+	list-style-image: url("ThemeCore/icons/window-close-symbolic.svg") !important;
+	color: #3a3a3c !important;
+	fill: #3a3a3c !important;
+	filter: none !important;
+}
+
+/* Apple palette. Optional and chrome-only; website documents are untouched. */
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority) {
+	color-scheme: dark !important;
+	--gg-dark-base: #1c1c1e;
+	--gg-dark-surface: #3a3a3c;
+	--gg-dark-line: #555558;
+	--gg-dark-ink: #f5f5f7;
+	--gg-dark-muted: #8e8e93;
+	--gg-pill-background: #3a3a3c !important;
+	--gg-pill-border: #555558 !important;
+	--gg-pill-shadow: 0 1px 3px rgb(0 0 0 / .3) !important;
+	--personal-navigation-background: #1c1c1e !important;
+	--personal-control-background: #3a3a3c !important;
+	--personal-inactive-tab-background: #29292b !important;
+	--personal-inactive-tab-background-hover: #343436 !important;
+	--personal-control-background-hover: #48484a !important;
+	--personal-control-background-active: #555558 !important;
+	--personal-control-border: #555558 !important;
+	--personal-toolbar-icon-color: #e5e5ea !important;
+	--personal-action-primary-background: #007aff !important;
+	--personal-action-primary-hover: #1687ff !important;
+	--personal-action-primary-active: #0062cc !important;
+	--personal-action-primary-text: #fff !important;
+	--personal-action-secondary-background: #3a3a3c !important;
+	--personal-action-secondary-hover: #48484a !important;
+	--personal-action-secondary-active: #555558 !important;
+	--personal-action-secondary-text: #f5f5f7 !important;
+	--personal-action-secondary-border: #555558 !important;
+	--personal-action-disabled-background: #29292b !important;
+	--personal-action-disabled-text: #8e8e93 !important;
+	--gnome-browser-before-load-background: #1c1c1e !important;
+	--gnome-toolbar-background: #1c1c1e !important;
+	--gnome-tabstoolbar-background: #1c1c1e !important;
+	--gnome-toolbar-color: #f5f5f7 !important;
+	--gnome-inactive-toolbar-color: #8e8e93 !important;
+	--gnome-toolbar-border-color: #555558 !important;
+	--gnome-inactive-toolbar-background: #1c1c1e !important;
+	--gnome-headerbar-background: #1c1c1e !important;
+	--gnome-inactive-headerbar-background: #1c1c1e !important;
+	--gnome-headerbar-box-shadow: none !important;
+	--gnome-inactive-headerbar-box-shadow: none !important;
+	--gnome-sidebar-background: #1c1c1e !important;
+	--gnome-sidebar-color: #f5f5f7 !important;
+	--gnome-findbar-background: #3a3a3c !important;
+	--gnome-menu-background: #3a3a3c !important;
+	--gnome-menu-border-color: #555558 !important;
+	--gnome-popover-background: #3a3a3c !important;
+	--gnome-popover-border-color: #555558 !important;
+	--gnome-popover-button-hover-background: #48484a !important;
+	--gnome-popover-button-active-background: #555558 !important;
+	--gnome-popover-separator-color: #555558 !important;
+	--gnome-button-background: #3a3a3c !important;
+	--gnome-button-hover-background: #48484a !important;
+	--gnome-button-active-background: #555558 !important;
+	--gnome-button-border-color: #555558 !important;
+	--gnome-button-border-accent-color: #555558 !important;
+	--gnome-button-active-border-color: #555558 !important;
+	--gnome-button-disabled-background: #29292b !important;
+	--gnome-button-disabled-border-color: #3a3a3c !important;
+	--gnome-button-menulist-color: #f5f5f7 !important;
+	--gnome-button-box-shadow: none !important;
+	--gnome-button-suggested-action-background: #007aff !important;
+	--gnome-button-suggested-action-hover-background: #1687ff !important;
+	--gnome-button-suggested-action-active-background: #0062cc !important;
+	--gnome-button-destructive-action-background: #ff3b30 !important;
+	--gnome-switch-active-background: #007aff !important;
+	--gnome-urlbar-background: #29292b !important;
+	--gnome-urlbar-color: #f5f5f7 !important;
+	--gnome-urlbar-border-color: #555558 !important;
+	--gnome-hover-urlbar-border-color: #555558 !important;
+	--gnome-inactive-urlbar-background: #29292b !important;
+	--gnome-inactive-urlbar-color: #e5e5ea !important;
+	--gnome-focused-urlbar-border-color: #007aff !important;
+	--gnome-focused-urlbar-highlight-color: #007aff !important;
+	--gnome-tabbar-tab-color: #e5e5ea !important;
+	--gnome-tabbar-tab-active-color: #fff !important;
+	--gnome-tabbar-tab-hover-color: #fff !important;
+	--gnome-tabbar-tab-background: #29292b !important;
+	--gnome-tabbar-tab-active-background: #3a3a3c !important;
+	--gnome-tabbar-tab-hover-background: #48484a !important;
+	--gnome-inactive-tabbar-tab-active-color: #e5e5ea !important;
+	--theme-primary-color: #007aff !important;
+	--theme-primary-color-hover: #1687ff !important;
+	--theme-alt-color: #fff !important;
+	--lwt-text-color: #f5f5f7 !important;
+	--toolbar-color: #f5f5f7 !important;
+	--toolbar-bgcolor: #1c1c1e !important;
+	--toolbar-field-background-color: #29292b !important;
+	--toolbar-field-color: #f5f5f7 !important;
+	--toolbar-field-focus-color: #fff !important;
+	--toolbar-field-focus-background-color: #29292b !important;
+	--arrowpanel-background: #3a3a3c !important;
+	--arrowpanel-color: #f5f5f7 !important;
+	--arrowpanel-border-color: #555558 !important;
+	--panel-background-color: #3a3a3c !important;
+	--panel-text-color: #f5f5f7 !important;
+	--panel-border-color: #555558 !important;
+	--input-bgcolor: #29292b !important;
+	--input-color: #f5f5f7 !important;
+	--input-border-color: #555558 !important;
+	--button-background-color: #3a3a3c !important;
+	--button-background-color-hover: #48484a !important;
+	--button-text-color: #f5f5f7 !important;
+	--text-color: #f5f5f7 !important;
+	--text-color-deemphasized: #e5e5ea !important;
+	--text-color-disabled: #8e8e93 !important;
+	--color-accent-primary: #007aff !important;
+	--focus-outline-color: #007aff !important;
+	--safari-warning-security: #ff3b30 !important;
+	--safari-safe-color: #34c759 !important;
+	background-color: #1c1c1e !important;
+	color: #f5f5f7 !important;
+}
+
+/* Locally defined popup tokens otherwise override the inherited palette. */
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(panel, menupopup, .searchmode-switcher-panel) {
+	color-scheme: dark !important;
+	--panel-background-color: #3a3a3c !important;
+	--panel-text-color: #f5f5f7 !important;
+	--panel-border-color: #555558 !important;
+	--themecore-panel-secondary-text: #e5e5ea !important;
+	--button-text-color: #f5f5f7 !important;
+	--button-text-color-hover: #f5f5f7 !important;
+	--button-text-color-active: #f5f5f7 !important;
+	color: #f5f5f7 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(menupopup, #contentAreaContextMenu, #sidebarMenu-popup, #PlacesToolbar menupopup) {
+	background-color: #3a3a3c !important;
+	border-color: #555558 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(panel, menupopup)::part(content) {
+	background-color: #3a3a3c !important;
+	color: #f5f5f7 !important;
+	border-color: #555558 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#context-navigation > menuitem, .subviewbutton):not([disabled]):hover {
+	background-color: #48484a !important;
+}
+
+/* Every pill shares the existing geometry; change only its paint. */
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button)::before,
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button::before {
+	background: var(--gg-pill-background) !important;
+	border-color: var(--gg-pill-border) !important;
+	box-shadow: var(--gg-pill-shadow) !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar-customization-target:has(> #back-button + #forward-button) > #forward-button::before {
+	background: var(--gg-pill-border) !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):hover,
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button, #PanelUI-menu-button):hover::before {
+	background: #48484a !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar :is(#sidebar-button, #reload-button, #stop-button, #PanelUI-menu-button):is(:active, [open="true"], [checked="true"])::before {
+	background: #555558 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar :is(#back-button, #forward-button) > .toolbarbutton-icon {
+	filter: brightness(0) invert(1) !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#nav-bar #PanelUI-menu-button .toolbarbutton-icon {
+	fill: #e5e5ea !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#navigator-toolbox :is(#sidebar-button, #reload-button, #stop-button, #new-tab-button, #tabs-newtab-button, #PanelUI-menu-button) .toolbarbutton-icon {
+	/* Legacy SVGs use a hard-coded dark fill rather than context-fill. */
+	filter: brightness(0) invert(1) !important;
+}
+
+/* Sidebar, library, bookmark editor, notifications and text fields. */
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#sidebar-box, #sidebar-main, #sidebar-header, #PersonalToolbar, #placesToolbar, #placesView, #placesContent, #downloadsListBox, #editBookmarkPanel, .notification-popup) {
+	background-color: #1c1c1e !important;
+	color: #f5f5f7 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(input, textarea, textbox, menulist, tree) {
+	background-color: #29292b !important;
+	color: #f5f5f7 !important;
+	border-color: #555558 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#downloadsHistory, #select-translations-panel-settings-button):hover {
+	background-color: #48484a !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#full-page-translations-panel :is(.translations-panel-header, .translations-panel-header-wrapper, .translations-panel-header > h1, .translations-panel-content, #full-page-translations-panel-intro, #full-page-translations-panel-from, #full-page-translations-panel-to) {
+	color: #f5f5f7 !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#appMenu-popup #appMenu-zoomReset-button2,
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#appMenu-popup #appMenu-zoom-controls :is(.toolbarbutton-icon, .toolbarbutton-text) {
+	color: #f5f5f7 !important;
+	fill: currentColor !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#context-navigation .menu-iconic-icon,
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+#appMenu-popup #appMenu-zoom-controls .toolbarbutton-icon {
+	filter: brightness(0) invert(1) !important;
+}
+
+/* One outline ABOVE the input. The general dark input rule must not paint a
+ * rectangle over the middle of the top/bottom edges of the URL container.
+ */
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority) #urlbar {
+	opacity: 1 !important;
+	filter: none !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority) #urlbar .urlbar-input-container {
+	position: relative !important;
+	background-color: #29292b !important;
+	outline: none !important;
+	box-shadow: none !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority) #urlbar :is(#urlbar-input, .urlbar-input-box) {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority) #urlbar .urlbar-input-container::after {
+	content: "" !important;
+	position: absolute !important;
+	inset: 0 !important;
+	box-sizing: border-box !important;
+	border: 1px solid #555558 !important;
+	border-radius: inherit !important;
+	background: transparent !important;
+	z-index: 100 !important;
+	pointer-events: none !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority) #urlbar[focused] .urlbar-input-container::after {
+	border-color: #007aff !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#star-button, #star-button-box > .urlbar-icon) {
+	-moz-context-properties: fill, stroke !important;
+	fill: #f5f5f7 !important;
+	color: #f5f5f7 !important;
+	filter: brightness(0) invert(1) !important;
+}
+
+/* Sign-in is a native Web Component, whose shadow button has its own colors. */
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#appMenu-nova-fxa-label, #appMenu-fxa-signed-out-sign-in-button, #PanelUI-fxa-menu-signed-out-sign-in-button, #PanelUI-fxa-menu-sign-in-promo-button) {
+	--button-background-color: #3a3a3c !important;
+	--button-background-color-hover: #48484a !important;
+	--button-background-color-active: #555558 !important;
+	--button-text-color: #f5f5f7 !important;
+	--button-text-color-hover: #f5f5f7 !important;
+	--button-text-color-active: #f5f5f7 !important;
+	color-scheme: dark !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#appMenu-nova-fxa-label, #appMenu-fxa-signed-out-sign-in-button, #PanelUI-fxa-menu-signed-out-sign-in-button, #PanelUI-fxa-menu-sign-in-promo-button)::part(button) {
+	background: #3a3a3c !important;
+	color: #f5f5f7 !important;
+	border: 1px solid #555558 !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+}
+:root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
+:is(#appMenu-nova-fxa-label, #appMenu-fxa-signed-out-sign-in-button, #PanelUI-fxa-menu-signed-out-sign-in-button, #PanelUI-fxa-menu-sign-in-promo-button):hover::part(button) {
+	background: #48484a !important;
+}

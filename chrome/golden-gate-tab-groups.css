@@ -1,0 +1,103 @@
+/* ThemeCore's max-width:100% !important overrides Firefox's collapsed widths.
+ * A collapsed group keeps its label and, natively, its active tab/+N counter.
+ * Never hide the active tab, multi-selected tabs or a group during a drag.
+ */
+#tabbrowser-tabs:not([movingtab]) tab-group[collapsed]:not([movingtabgroup]) > .tabbrowser-tab:not([visuallyselected], [selected], [multiselected]) {
+	display: none !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* Horizontal tabs have a 32 px background inside a 36 px strip. Native group
+ * label/counter containers filled all 36 px, placing their underline 4 px low.
+ * Keep the group color and native collapse behavior; match the tab silhouette.
+ */
+#tabbrowser-tabs[orient="horizontal"] {
+	--gg-group-tab-height: 32px;
+	--gg-group-tab-radius: 12px;
+}
+#tabbrowser-tabs[orient="horizontal"] tab-group > :is(.tab-group-label-container, .tab-group-overflow-count-container) {
+	box-sizing: border-box !important;
+	align-self: flex-start !important;
+	height: var(--gg-group-tab-height) !important;
+	min-height: var(--gg-group-tab-height) !important;
+	max-height: var(--gg-group-tab-height) !important;
+	margin-block: 0 !important;
+	padding-block: 0 !important;
+	justify-content: center !important;
+}
+#tabbrowser-tabs[orient="horizontal"] tab-group .tab-group-label-hover-highlight {
+	box-sizing: border-box !important;
+	height: var(--gg-group-tab-height) !important;
+	min-height: var(--gg-group-tab-height) !important;
+	max-height: var(--gg-group-tab-height) !important;
+	margin-block: 0 !important;
+	padding-block: 0 !important;
+	border-radius: var(--gg-group-tab-radius) !important;
+	box-shadow: none !important;
+}
+#tabbrowser-tabs[orient="horizontal"] tab-group :is(.tab-group-label, .tab-group-overflow-count) {
+	box-sizing: border-box !important;
+	height: var(--gg-group-tab-height) !important;
+	min-height: var(--gg-group-tab-height) !important;
+	max-height: var(--gg-group-tab-height) !important;
+	min-width: var(--gg-group-tab-height) !important;
+	border-radius: var(--gg-group-tab-radius) !important;
+	line-height: var(--gg-group-tab-height) !important;
+	margin-block: 0 !important;
+	padding-block: 0 !important;
+	padding-inline: 8px !important;
+}
+#tabbrowser-tabs[orient="horizontal"] tab-group > :is(.tab-group-label-container, .tab-group-overflow-count-container)::after {
+	inset-block-start: auto !important;
+	inset-block-end: 0 !important;
+	inset-inline: 0 !important;
+	height: 2px !important;
+}
+#tabbrowser-tabs[orient="horizontal"] tab-group .tab-group-line {
+	inset-block-end: 0 !important;
+	height: 2px !important;
+}
+
+/* Create-group buttons are moz-button Web Components, not the XUL buttons
+ * styled by the old panel-footer rules. Style their real painted part.
+ * Shared tokens automatically follow the light/dark theme.
+ */
+.tab-group-editor-panel .panel-footer moz-button {
+	--button-border-radius: var(--personal-action-radius, 10px) !important;
+	--button-background-color: var(--personal-action-secondary-background) !important;
+	--button-text-color: var(--personal-action-secondary-text) !important;
+	--button-background-color-primary: var(--personal-action-primary-background) !important;
+	--button-text-color-primary: var(--personal-action-primary-text) !important;
+}
+.tab-group-editor-panel .panel-footer moz-button::part(button) {
+	background: var(--personal-action-secondary-background) !important;
+	color: var(--personal-action-secondary-text) !important;
+	border: 1px solid var(--personal-action-secondary-border) !important;
+	border-radius: var(--personal-action-radius, 10px) !important;
+	box-shadow: none !important;
+}
+.tab-group-editor-panel .panel-footer moz-button:hover::part(button) {
+	background: var(--personal-action-secondary-hover) !important;
+}
+.tab-group-editor-panel .panel-footer moz-button:active::part(button) {
+	background: var(--personal-action-secondary-active) !important;
+}
+.tab-group-editor-panel .panel-footer moz-button[type="primary"]::part(button) {
+	background: var(--personal-action-primary-background) !important;
+	color: var(--personal-action-primary-text) !important;
+	border-color: transparent !important;
+}
+.tab-group-editor-panel .panel-footer moz-button[type="primary"]:hover::part(button) {
+	background: var(--personal-action-primary-hover) !important;
+}
+.tab-group-editor-panel .panel-footer moz-button[type="primary"]:active::part(button) {
+	background: var(--personal-action-primary-active) !important;
+}
+.tab-group-editor-panel .panel-footer moz-button[disabled]::part(button) {
+	background: var(--personal-action-disabled-background) !important;
+	color: var(--personal-action-disabled-text) !important;
+	border-color: transparent !important;
+}
