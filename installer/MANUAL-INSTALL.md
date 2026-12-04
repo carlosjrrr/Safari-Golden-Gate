@@ -1,4 +1,4 @@
-# Safari Golden Gate 1.1.0 — manual installation
+# Safari Golden Gate 2.0.0 — manual installation
 
 This package contains the theme's `chrome` folder, required loader configuration, and project license. It does not include profiles, passwords, wallpapers, or SF Pro font files.
 
@@ -11,7 +11,7 @@ This package contains the theme's `chrome` folder, required loader configuration
 powershell -NoProfile -ExecutionPolicy Bypass -File .\configuration\install-settings-windows.ps1
 ```
 
-For a custom desktop Firefox installation, append `-FirefoxRoot "D:\Apps\Mozilla Firefox"`, replacing that example with your actual directory. The helper stops if another application's AutoConfig is present.
+For a custom desktop Firefox installation, append `-FirefoxRoot "D:\Apps\Mozilla Firefox"`, replacing that example with your actual directory. The helper requires Firefox to be closed, rejects links/junctions and foreign AutoConfig loaders, and backs up existing loader files before applying changes. A failed write triggers rollback.
 
 5. Reopen Firefox. Open **Firefox menu > Safari Golden Gate** for appearance, window controls, fonts, and optional update notifications. Manual SF Pro support uses fonts already installed on your computer.
 

@@ -10,6 +10,16 @@
 	--gg-pill-shadow: 0 1px 3px rgb(0 0 0 / .08);
 }
 
+/* Join the toolbar and page without Firefox Nova's content-edge rule.
+ * Only the outer horizontal seam is removed: sidebar edges, split-view
+ * outlines, tab indicators and individual pill borders remain untouched. */
+#navigator-toolbox {
+	border-block-end-width: 0 !important;
+}
+#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+	border-block-start-width: 0 !important;
+}
+
 /* Individual circular surfaces; the reload/stop controls keep their native behavior.
  * Match Back/Forward: a 28 x 30 px slot and a centered 16 px icon.
  */

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const relative = file => path.relative(root, file).split(path.sep).join("/");
@@ -81,6 +82,11 @@ for (const file of walk(root)) {
     try { new vm.Script(fs.readFileSync(file, "utf8"), { filename: name }); }
     catch (error) { problems.add(`JavaScript syntax: ${name}: ${error.message}`); }
   }
+  if (/\.mjs$/i.test(name)) {
+    // Parse Firefox ES modules without executing their privileged imports.
+    try { execFileSync(process.execPath, ["--check", file], { stdio: "pipe", windowsHide: true }); }
+    catch (error) { problems.add(`Module syntax: ${name}: ${error.stderr?.toString() || error.message}`); }
+  }
   if (/\.(?:css|js|mjs|xhtml|cfg|ps1)$/i.test(name)) {
     const source = fs.readFileSync(file, "utf8");
     if (/[A-Z]:[\\/]Users[\\/][^\\/\s"']+[\\/]/i.test(source)) problems.add(`Personal machine path in distributable: ${name}`);
@@ -89,6 +95,15 @@ for (const file of walk(root)) {
 const settings = fs.readFileSync(path.join(root, "chrome/golden-gate/content/settings.js"), "utf8");
 for (const id of ["sf-pro", "follow-firefox-appearance", "controls-27"]) if (!settings.includes(`"${id}"`)) problems.add(`Settings control missing: ${id}`);
 for (const entry of ["LICENSE", "README.md"]) if (!fs.statSync(path.join(root, entry)).size) problems.add(`Empty required file: ${entry}`);
+const version = /version:\s*"(\d+\.\d+\.\d+)"/.exec(fs.readFileSync(path.join(root, "chrome/golden-gate/content/release.js"), "utf8"))?.[1];
+if (!version) problems.add("Missing runtime release version");
+else {
+  const installer = fs.readFileSync(path.join(root, "installer/Installer.cs"), "utf8");
+  const windowsManifest = fs.readFileSync(path.join(root, "installer/app.manifest"), "utf8");
+  if (!installer.includes(`AssemblyVersion("${version}.0")`)) problems.add("Installer assembly version differs from theme");
+  if (!windowsManifest.includes(`assemblyIdentity version="${version}.0"`)) problems.add("Windows manifest version differs from theme");
+  if (!fs.readFileSync(path.join(root, "installer/MANUAL-INSTALL.md"), "utf8").startsWith(`# Safari Golden Gate ${version}`)) problems.add("Manual package version differs from theme");
+}
 
 console.log(`Checked ${visited.size} reachable files (${chromeFiles.length} chrome files).`);
 for (const file of unused) console.log(`UNREACHABLE ${relative(file)}`);

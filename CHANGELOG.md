@@ -2,6 +2,20 @@
 
 All notable changes to Safari Golden Gate are documented in this file.
 
+## 2.0.0 — 2026-12-04
+
+- New installation defaults: Lock Screen with small bold serif time, profile and one shortcut row; SF Pro, Firefox appearance matching, macOS controls and menus, all Liquid Glass options, and update notifications enabled. The URL bar remains 218 px.
+- Connected Firefox account identity takes priority; signed-out users see their local Firefox profile name and avatar. Missing identity or photos use a neutral fallback.
+- Three native Home layouts, configurable Lock Screen sizes and clock faces, and a glass sidebar for theme settings with the author's portfolio link.
+- Media and editable context-menu arrangements are now always part of macOS mode, without redundant per-content switches.
+- Uniform lining numerals for both serif clocks, hidden shortcut scrollbar, and a seamless toolbar/content edge.
+- Saved user choices remain unchanged when updating. Automatic update checks notify only; they never install code.
+- Release review: removed obsolete presentation images/packages and a dead content selector. All remaining runtime files are reachable; optional wallpapers and development tests remain outside installer payloads.
+- Reduced idle clock work: calendar labels are cached by local day/locale, glyph masks update only when displayed text or geometry changes, and Home ignores its own section mutations.
+- Account-avatar streams are bounded even without a Content-Length header. The master Liquid Glass opt-out now also covers native/default Home.
+- Manual loader installation now checks for running Firefox, links/junctions and differently named AutoConfig conflicts; atomic writes, unique backups and rollback protect existing configuration.
+- Aligned the Windows manifest with 2.0.0 and strengthened module/version validation and reproducible manual packaging.
+
 ## 1.1.0 — 2026-11-28
 
 - Added manual GitHub release checks and optional daily update notifications in the theme menu. Checks are anonymous, skip prereleases, and never execute or install remote code.

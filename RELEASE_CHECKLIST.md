@@ -2,11 +2,35 @@
 
 The project tree has been cleaned for the next release. This is a publication checklist, not a claim that every target platform has been tested.
 
-## Before publishing
+## Version 2.0.0 — before publishing
+
+- [x] Align runtime and installer source version metadata to 2.0.0; document the new defaults and signed-out profile fallback.
+- [x] Test fresh-profile defaults, saved-choice preservation, native settings navigation, local identity fallback and clock behavior using isolated fixtures.
+- [x] Rebuild the final 2.0.0 EXE; all 130 isolated installer transaction/UI checks passed, including upgrade, font opt-out, conflicts and failure recovery.
+- [x] Generate the matching 2.0.0 manual ZIP and SHA-256 checksums; confirm embedded EXE runtime sources match the project.
+- [x] Recheck native Home/Lock Screen, all clock faces and responsive modes, settings, toolbar, context menus, bookmarks, translation, native panels/Library/PiP and close confirmations in light/dark Firefox 161.0.1 on Windows 11.
+- [x] Test the manual loader helper in temporary browser folders: fresh/repeat installs, foreign AutoConfig, running-browser rejection and partial-write rollback.
+- [x] Validate references, JS/ES-module syntax, version consistency, update core (61 checks), optional font metadata, identity privacy and bounded idle-clock/avatar work.
+- [x] Exercise the native update UI and newer-release notification with offline fixtures. The live GitHub request returned a rate-limit/error response; it is not counted as a successful live check.
+- [ ] Repeat a successful live GitHub release check when the anonymous API limit permits it.
+- [ ] Review final README previews, installer/UAC behavior and Windows compatibility before publication.
+- [x] Owner authorized publishing version 2.0.0 to the official GitHub repository on 2026-12-04.
+- [ ] Verify the stable v2.0.0 GitHub release, latest endpoint and downloadable EXE/ZIP/checksums after publication.
+- [ ] Submit the updated store entry separately after approval; it is not part of this GitHub-only publication request.
+
+### Cleanup and remaining release cautions
+
+Six unreferenced presentation images and three obsolete 1.1.0 release artifacts were removed from the project (8,996,978 bytes), with recovery copies kept outside it. All 182 remaining chrome files are reachable. Optional wallpapers, tests, licenses and source files are intentional; screenshots, wallpaper libraries and test fixtures are not included in the EXE or manual ZIP. A dead cross-document CSS selector was also removed.
+
+Calendar labels no longer create an Intl formatter every second; unchanged clock text no longer forces glyph geometry reads. Home skips its own content mutations, avatar streaming stops at 8 MiB, and native/default Home now honors the master glass switch. No personal Firefox theme files were modified during review, and no global Windows fonts, services, telemetry/debloat settings or personal browsing data were changed.
+
+The EXE is unsigned. SF Pro is the main contributor to its download size and remains an optional extraction into the chosen profile, not a Windows font installation. Verify font redistribution authorization before public release. Windows 10, a clean-machine UAC run (including alternate-admin credentials), the full Home customizer, and future Firefox private-API compatibility are not proven by these automated checks. The Bold/Rounded clock presets prefer locally installed SF Pro Display/Rounded; the installer bundles Text only, so missing families use system fallbacks. The default serif clock uses Windows Georgia.
+
+## Previous 1.1.0 release checks
 
 - [x] Prepare v1.1.0 dated 2026-11-28 and align the changelog and version metadata.
-- [ ] Refresh the four README previews if they no longer represent the current interface. Existing preview images were preserved.
-- [ ] Add the author's portfolio and GitHub URLs when provided. The settings header currently contains intentionally disabled placeholders.
+- [ ] Refresh the current README GIF/feature image if they no longer represent the 2.0 interface. Unreferenced older previews were retired during the 2.0 review.
+- [x] Add the supplied portfolio URL to the settings sidebar footer. No placeholder links remain in the settings header.
 - [ ] Verify a clean manual installation following the README, including the elevated settings-loader helper. Never use a personal profile for installer tests.
 - [x] Build a single-file offline Windows installer and test installation, upgrades, conflicts, and rollback using isolated temporary profiles and browser directories.
 - [x] Test optional profile-local SF Pro installation, opt-out, font backups, font-component rollback, and one-time preference initialization. Validate all eight original font faces and render them in an isolated Firefox profile without installing Windows fonts.
@@ -23,13 +47,18 @@ The project tree has been cleaned for the next release. This is a publication ch
 ```powershell
 node .\scripts\validate-project.mjs
 node .\scripts\test-updates.mjs
+node .\scripts\test-home-profile.mjs
+node .\scripts\test-lock-clock.mjs
 node .\scripts\test-installer-font-choice.mjs
 node .\scripts\test-font-assets.mjs
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-manual-loader.ps1
 ```
 
 The validator reads the project only. It checks dependencies and source syntax; it cannot prove that Firefox's private interface remains compatible after a browser update.
 
 Optional native updater QA: `node scripts/test-updates-firefox.mjs "<Firefox installation>/firefox.exe"`. This creates a disposable profile outside the project, makes one anonymous request to the official GitHub releases endpoint, and tests the real settings UI and a simulated newer-release notification. It needs the Golden Gate AutoConfig loader already installed and a free localhost port 2831. All screenshots and profile files remain in the printed QA directory; no personal profile is changed.
+
+Append `--offline-fixture` to test that native UI without a live GitHub query. This does not prove API availability. Native interface regression modes are available in `test-toolbar-glass-firefox.mjs`; run them sequentially because they share localhost port 2832.
 
 ## Manual smoke test
 
@@ -39,7 +68,7 @@ Cleanup did not change the personal Firefox profile. Local cleanup backups are s
 
 ## Next feature requested by the owner
 
-- [x] Implement manual update checks and optional daily GitHub release notifications in the Golden Gate menu. Automatic checks are opt-in, do not run in private-only sessions, and never install code.
+- [x] Implement manual update checks and daily GitHub release notifications in the Golden Gate menu. Version 2.0 enables checks by default; users can opt out. Checks do not run in private-only sessions and never install code.
 - [x] Align `chrome/golden-gate/content/release.js`, the installer version and changelog for the v1.1.0 GitHub Release.
 - [ ] Redesign the Firefox sidebar experience.
 - [ ] Refresh the private browsing interface.

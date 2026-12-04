@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="288" viewBox="0 0 536 288">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#568bb3"/><stop offset=".5" stop-color="#204864"/><stop offset="1" stop-color="#152935"/></linearGradient>
+    <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".65"/><stop offset="1" stop-color="#eaf3ff" stop-opacity=".94"/></linearGradient>
+  </defs>
+  <rect width="536" height="288" fill="url(#bg)"/>
+  <path d="M0 210Q140 150 268 215T536 175V288H0" fill="#326d7d" opacity=".45"/>
+  <g text-anchor="middle" font-family="SF Pro Display, system-ui, sans-serif" fill="url(#ink)">
+    <text x="268" y="40" font-size="6" font-weight="500">sexta-feira, 4 de dezembro</text>
+    <text x="268" y="76" font-family="Georgia, serif" font-size="34" font-weight="700" font-variant-numeric="lining-nums tabular-nums" letter-spacing="-1">09:41</text>
+  </g>
+  <g fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".25">
+    <rect x="158" y="130" width="34" height="34" rx="10"/>
+    <rect x="204" y="130" width="34" height="34" rx="10"/>
+    <rect x="250" y="130" width="34" height="34" rx="10"/>
+    <rect x="296" y="130" width="34" height="34" rx="10"/>
+    <rect x="342" y="130" width="34" height="34" rx="10"/>
+  </g>
+  <g fill="#f5f5f7" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="500">
+    <text x="175" y="153">G</text><text x="221" y="153">W</text><text x="267" y="153">Y</text><text x="313" y="153">M</text><text x="359" y="153">F</text>
+  </g>
+  <circle cx="268" cy="222" r="20" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".35"/>
+  <circle cx="268" cy="216" r="6" fill="#ffffff" fill-opacity=".8"/>
+  <path d="M256 233c0-12 24-12 24 0" fill="#ffffff" fill-opacity=".8"/>
+  <text x="268" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#f5f5f7">Seu Firefox</text>
+  <path d="m265 272 3 3 3-3" fill="none" stroke="#f5f5f7" stroke-width="1.2"/>
+</svg>

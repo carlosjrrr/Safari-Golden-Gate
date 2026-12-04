@@ -19,3 +19,42 @@
 	background-color: var(--personal-control-background-hover) !important;
 	border-radius: 8px !important;
 }
+
+/* Icon-only actions must not inherit the text-button padding from dialogs.
+ * Keep the native folder/pause/retry artwork and command on a centered target. */
+:root:not(#gg-download-align):not(#gg-download-geometry):not(#gg-download-padding):not(#gg-download-native)
+:is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton {
+	box-sizing: border-box !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 32px !important;
+	width: 32px !important;
+	min-width: 32px !important;
+	max-width: 32px !important;
+	height: 32px !important;
+	min-height: 32px !important;
+	max-height: 32px !important;
+	margin-block: 0 !important;
+	padding: 0 !important;
+	border-radius: 999px !important;
+}
+:root:not(#gg-download-align):not(#gg-download-geometry):not(#gg-download-padding):not(#gg-download-native)
+:is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton .button-box {
+	box-sizing: border-box !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+:root:not(#gg-download-align):not(#gg-download-geometry):not(#gg-download-padding):not(#gg-download-native)
+:is(#downloadsPanel, #downloadsListBox, #downloadsRichListBox, #placesContent) .downloadButton :is(.button-icon, .toolbarbutton-icon) {
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	transform: none !important;
+}

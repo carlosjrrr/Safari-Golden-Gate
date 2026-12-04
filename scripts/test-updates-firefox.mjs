@@ -8,6 +8,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 const firefox = process.argv[2];
+const offlineFixture = process.argv.includes("--offline-fixture");
 if (!firefox || !fs.existsSync(firefox)) throw new Error("Pass the desktop firefox.exe path as the first argument.");
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const qa = fs.mkdtempSync(path.join(os.tmpdir(), "golden-gate-updates-qa-"));
@@ -69,18 +70,29 @@ try {
     if (await execute("return !!window.SafariGoldenGate;")) break;
     await sleep(250);
   }
-  assert.equal(await execute('return window.SafariGoldenGate.read("update-notifications");'), false);
+  assert.equal(await execute('return window.SafariGoldenGate.read("update-notifications");'), true);
   await execute("window.SafariGoldenGate.open(window); return true;");
   for (let attempt = 0; attempt < 40; attempt++) {
     if (await execute('return !!window.gBrowser.selectedBrowser.contentDocument?.getElementById("setting-update-notifications");')) break;
     await sleep(250);
   }
-  assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.querySelectorAll(".setting-row").length;'),4);
+  assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.querySelectorAll(".setting-row").length;'),17);
   assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("check-updates").textContent;'),"Verificar atualizações");
+  await execute('window.gBrowser.selectedBrowser.contentDocument.getElementById("nav-updates").click();return true;');
+  if (offlineFixture) await execute(`
+    window.__goldenGateOriginalXHR = window.XMLHttpRequest;
+    window.XMLHttpRequest = class {
+      constructor(options) { window.__goldenGateRequestOptions = options; this.channel = { loadFlags: 0 }; }
+      open(method,url) { this.responseURL = url; }
+      setRequestHeader() {}
+      send() { window.setTimeout(() => { this.status = 200; this.responseText = JSON.stringify({tag_name:"v2.0.0",draft:false,prerelease:false}); this.onload(); },0); }
+    };
+    return true;
+  `);
   const result = await command("WebDriver:ExecuteAsyncScript", {
     script: "const done=arguments[arguments.length-1]; window.SafariGoldenGate.updates.check().then(done);", args: [], newSandbox: true,
   });
-  console.log("Live release check:", JSON.stringify(result.value));
+  console.log(offlineFixture ? "Fixture release check:" : "Live release check:", JSON.stringify(result.value));
   assert.ok(["current","available","no-release"].includes(result.value.phase),result.value.error);
   assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("check-updates").disabled;'),false);
   const handles = await command("WebDriver:GetWindowHandles");
@@ -99,7 +111,7 @@ try {
   // Simulate a newer release only in this disposable browser process, to
   // exercise the real opt-in notification and UI without publishing anything.
   await execute(`
-    window.__goldenGateOriginalXHR = window.XMLHttpRequest;
+    window.__goldenGateOriginalXHR ||= window.XMLHttpRequest;
     window.XMLHttpRequest = class {
       constructor(options) { window.__goldenGateRequestOptions = options; this.channel = { loadFlags: 0 }; }
       open(method,url) { this.responseURL = url; }
@@ -119,7 +131,9 @@ try {
   assert.equal(await execute('return Services.prefs.getStringPref("safari-golden-gate.updates.last-notified","");'),"v9.0.0");
   assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("open-update").hidden;'),false);
   await execute('window.XMLHttpRequest=window.__goldenGateOriginalXHR; window.SafariGoldenGate.write("update-notifications",false); window.PopupNotifications.getNotification("golden-gate-update",window.gBrowser.selectedBrowser).remove(); return true;');
-  console.log("PASS: real Firefox UI, opt-in default, anonymous live query, both appearances, and simulated newer-release popup.");
+  console.log(offlineFixture
+    ? "PASS: real Firefox update UI, enabled default, anonymous request options, both appearances and simulated current/newer releases; no live release query."
+    : "PASS: real Firefox UI, enabled default, anonymous live query, both appearances, and simulated newer-release popup.");
 } finally {
   if (socket && owned) {
     try { await command("Marionette:Quit", { flags: ["eAttemptQuit"] }); } catch (_) { /* Firefox may close the socket before its reply. */ }

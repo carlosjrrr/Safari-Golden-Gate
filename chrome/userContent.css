@@ -9,11 +9,7 @@
 /* Follow the system's increased-contrast preference. */
 @import "ThemeCore/parts/contrast.css";
 @import "golden-gate-newtab-customize.css";
-
-/* test to change the session restore page */
-#main-window[sessionrestored="true"] browser>#document>html{
-	background-color: var(--new-tab-background) !important;
-}
+@import "golden-gate-safari-home.css";
 
 @-moz-document url(about:session-restore), url-prefix(about:sessionrestore), url(about:addons), url(about:preferences){
 	body {
@@ -251,4 +247,23 @@
 			transition: none !important;
 		}
 	}
+}
+
+/* Master opt-out also covers Firefox's unchanged/default Home layout.
+ * Use existing palette tokens; no extra surface, filter or rendering runtime. */
+@-moz-document url("about:newtab"), url("about:home") {
+  :root[data-gg-home-glass="false"] { --gg-home-no-glass-bg: #f5f5f7; }
+  :root[data-gg-home-glass="false"]:is(.darkWallpaper, [data-gg-home-scheme="dark"]:not(.lightWallpaper)) {
+    --gg-home-no-glass-bg: #3a3a3c;
+  }
+  :root[data-gg-home-glass="false"], :root[data-gg-home-glass="false"] body {
+    --personal-liquid-glass: var(--gg-home-solid, var(--gg-home-no-glass-bg)) !important;
+    --personal-liquid-glass-hover: var(--gg-home-solid-hover, var(--gg-home-no-glass-bg)) !important;
+    --personal-liquid-glass-filter: none !important;
+    --personal-liquid-glass-shadow: none !important;
+    --personal-liquid-glass-shadow-hover: none !important;
+  }
+  :root[data-gg-home-glass="false"] .nova-enabled .weather-widget .forecast-row .forecast-row-items li {
+    backdrop-filter: none !important;
+  }
 }

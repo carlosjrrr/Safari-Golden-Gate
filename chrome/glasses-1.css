@@ -1,0 +1,29 @@
+/* Glasses 1: approved Glisse field/button adaptation.
+ * Glisse (MIT), Copyright (c) 2026 Kelvin Zhang. See LICENSE.
+ * https://github.com/0kzh/glisse/tree/91ea5e93786588b57c952ba28add1a4192caecc0
+ */
+@media (forced-colors: none) {
+  :root[data-golden-gate-liquid-glass="true"]:not([data-golden-gate-color-scheme="dark"]):not([customizing]):not([data-golden-gate-home-layout]):not(#gg-toolbar-glass),
+  :root[data-golden-gate-home-layout="lock-screen"][data-gg-home-glass="true"]:is(.lightWallpaper, [data-gg-home-scheme="light"]:not(.darkWallpaper)):not(#gg-toolbar-glass) {
+    --gg-toolbar-glass-rim: linear-gradient(to bottom,
+      rgb(255 255 255 / .50), rgb(255 255 255 / .12) 1.2px,
+      transparent 7px, transparent calc(100% - 7px),
+      rgb(255 255 255 / .12) calc(100% - 1.2px), rgb(255 255 255 / .50));
+    --gg-toolbar-glass: var(--gg-toolbar-glass-rim) rgb(252 252 252 / .50);
+    --gg-toolbar-glass-hover: var(--gg-toolbar-glass-rim) rgb(236 236 240 / .80);
+    --gg-toolbar-glass-pressed: var(--gg-toolbar-glass-hover);
+    --gg-toolbar-glass-filter: blur(3px) brightness(1) saturate(1.95);
+    --gg-toolbar-glass-shadow:
+      inset 0 4px 10px rgb(0 0 0 / .018),
+      0 0 0 .5px rgb(0 0 0 / .06),
+      1.5px 0 0 -.5px rgb(0 0 0 / .07),
+      -1.5px 0 0 -.5px rgb(0 0 0 / .07),
+      0 1px 3px rgb(0 0 0 / .06);
+    --gg-toolbar-glass-shadow-hover: var(--gg-toolbar-glass-shadow);
+    --gg-toolbar-glass-border: transparent;
+    /* Tab hierarchy is independent of the button hover tint. */
+    --gg-toolbar-glass-tab-inactive: var(--gg-toolbar-glass-rim) rgb(225 225 230 / .55);
+    --gg-toolbar-glass-tab-hover: var(--gg-toolbar-glass-rim) rgb(238 238 242 / .65);
+    --gg-toolbar-glass-tab-selected: var(--gg-toolbar-glass-rim) rgb(255 255 255 / .82);
+  }
+}

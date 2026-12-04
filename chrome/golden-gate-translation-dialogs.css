@@ -1,0 +1,227 @@
+/* Glisse-inspired translation controls, using the approved bookmark-dialog
+ * tokens. Native translation state, commands, popup width/radius and text-area
+ * height stay with Firefox. MIT, Copyright (c) 2026 Kelvin Zhang; see LICENSE.
+ */
+@media (forced-colors: none) {
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) {
+    --panel-background-color: var(--gg-dialog-surface) !important;
+    --panel-text-color: var(--gg-dialog-ink) !important;
+    --panel-border-radius: revert !important;
+    --panel-border-color: var(--gg-dialog-edge) !important;
+    --panel-box-shadow: none !important;
+    --gg-dialog-frost: none;
+    background: transparent !important;
+    color: var(--gg-dialog-ink) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark)
+  :is(panelview, panelmultiview, .panel-header, .panel-footer, .translations-panel-content, .select-translations-panel-content, .panel-viewcontainer, .panel-viewstack) {
+    background: transparent !important;
+    color: inherit !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark)
+  :is(toolbarseparator, menuseparator) { display: none !important; }
+
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) .panel-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 12px 16px 8px !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark)
+  :is(.translations-panel-header-wrapper, .panel-header > h1) {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: inherit !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark)
+  .translations-panel-settings-gear-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--personal-action-secondary-background) !important;
+    color: var(--gg-dialog-ink) !important;
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark)
+  .translations-panel-settings-gear-icon:hover { background: var(--personal-action-secondary-hover) !important; }
+  :is(#full-page-translations-panel, #select-translations-panel) .translations-panel-settings-gear-icon > image {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -moz-context-properties: fill !important;
+    fill: currentColor !important;
+    color: inherit !important;
+    filter: none !important;
+  }
+
+  /* Same clear, sharp actions as Favorites. Disabled/loading states remain
+   * native: no command overlays, extra glass pane or scale animation. */
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--personal-action-secondary-background) !important;
+    color: var(--gg-dialog-ink) !important;
+    font-size: inherit !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+    scale: none !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button:not([disabled]):hover {
+    background: var(--personal-action-secondary-hover) !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button:not([disabled]):active {
+    background: var(--personal-action-secondary-active) !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button[default="true"] {
+    background: var(--gg-dialog-accent) !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button[default="true"]:not([disabled]):hover {
+    background: var(--personal-action-primary-hover) !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button[default="true"]:not([disabled]):active {
+    background: var(--personal-action-primary-active) !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button[disabled] { opacity: .35 !important; }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) button > .button-box {
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    color: inherit !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) menulist {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--gg-dialog-field-edge) !important;
+    border-radius: 16px !important;
+    background: var(--gg-dialog-field) !important;
+    color: var(--gg-dialog-ink) !important;
+    font-size: inherit !important;
+    box-shadow: none !important;
+    backdrop-filter: var(--gg-dialog-field-frost) !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel) menulist .menulist-label-box {
+    position: relative !important;
+    align-items: center !important;
+    padding: 0 !important;
+    padding-inline-end: 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel) menulist .menulist-label-box::after {
+    content: "" !important;
+    position: absolute !important;
+    width: 16px !important;
+    height: 16px !important;
+    inset-inline-end: 0 !important;
+    top: 50% !important;
+    margin-top: -8px !important;
+    background: currentColor !important;
+    mask: url("assets/icons/macos-chevron-down.svg") center / 16px 16px no-repeat !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel) menulist[open="true"] .menulist-label-box::after {
+    mask-image: url("assets/icons/macos-chevron-up.svg") !important;
+  }
+  #select-translations-panel:not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) textarea {
+    /* Preserve the native translating spinner and its text indentation. */
+    background-color: var(--gg-dialog-field) !important;
+    color: var(--gg-dialog-ink) !important;
+    border: 1px solid var(--gg-dialog-field-edge) !important;
+    border-radius: 16px !important;
+    font: inherit !important;
+    box-shadow: none !important;
+    backdrop-filter: var(--gg-dialog-field-frost) !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark)
+  :is(button, toolbarbutton, menulist, textarea):focus-visible {
+    outline: 2px solid var(--gg-dialog-accent) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Language/settings lists: one native surface, no alternating row fills. */
+  :is(#full-page-translations-panel, #select-translations-panel):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) menupopup,
+  :is(#full-page-translations-panel-settings-menupopup, #select-translations-panel-settings-menupopup):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) {
+    --panel-background-color: var(--gg-dialog-surface) !important;
+    --panel-text-color: var(--gg-dialog-ink) !important;
+    --panel-border-radius: revert !important;
+    --panel-border-color: var(--gg-dialog-edge) !important;
+    --gg-context-card-background: var(--gg-dialog-surface);
+    --gg-context-card-shadow: none;
+    --gg-context-card-padding: 6px;
+    --gg-context-card-filter: none;
+    background: transparent !important;
+    color: var(--gg-dialog-ink) !important;
+    border: 0 !important;
+    border-radius: var(--panel-border-radius) !important;
+    box-shadow: none !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel, #full-page-translations-panel-settings-menupopup, #select-translations-panel-settings-menupopup):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) menuitem {
+    min-height: 32px !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+  }
+  :is(#full-page-translations-panel, #select-translations-panel, #full-page-translations-panel-settings-menupopup, #select-translations-panel-settings-menupopup):not(#gg-translation):not(#gg-translation-priority):not(#gg-translation-dark) menuitem:not([disabled]):is(:hover, [_moz-menuactive="true"]) {
+    background: var(--gg-dialog-hover) !important;
+  }
+  :is(#full-page-translations-panel-settings-menupopup, #select-translations-panel-settings-menupopup) menuseparator { display: none !important; }
+
+  /* Keep the existing URL artwork and translation/progress indicators intact. */
+  #translations-button {
+    color: var(--gg-dialog-ink) !important;
+    -moz-context-properties: fill !important;
+    fill: currentColor !important;
+  }
+  #translations-button .urlbar-icon { fill: currentColor !important; filter: none !important; }
+}

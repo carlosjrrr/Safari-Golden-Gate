@@ -25,13 +25,206 @@
   // Every optional feature belongs here and is rendered by the same settings UI.
   const features = Object.freeze([
     Object.freeze({
+      id: "home-layout",
+      preference: PREFIX + "home.layout",
+      category: "home",
+      type: "choice",
+      title: "Tipo de tela inicial",
+      description: "Escolha o visual da sua tela inicial.",
+      defaultValue: "lock-screen",
+      options: Object.freeze([
+        Object.freeze({
+          value: "default",
+          label: "Padrão",
+          description: "A tela atual do Firefox, com o visual do Golden Gate.",
+          preview: "chrome://golden-gate/content/previews/home-default.png",
+        }),
+        Object.freeze({
+          value: "safari",
+          label: "Safari",
+          description: "Atalhos no topo, sites vistos recentemente e widgets do Firefox abaixo.",
+          preview: "chrome://golden-gate/content/previews/home-safari.svg",
+        }),
+        Object.freeze({
+          value: "lock-screen",
+          label: "Lock Screen",
+          description: "Data e hora do computador, perfil do Firefox e seus sites ao rolar.",
+          preview: "chrome://golden-gate/content/previews/home-lock-screen.svg",
+        }),
+      ]),
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "lock-clock-size",
+      preference: PREFIX + "home.lock-screen.clock-size",
+      category: "lock",
+      type: "choice",
+      title: "Tamanho da hora e da data",
+      defaultValue: "small",
+      options: Object.freeze([
+        Object.freeze({ value: "small", label: "Pequeno" }),
+        Object.freeze({ value: "medium", label: "Médio" }),
+        Object.freeze({ value: "large", label: "Grande" }),
+      ]),
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "lock-clock-style",
+      preference: PREFIX + "home.lock-screen.clock-style",
+      category: "lock",
+      type: "choice",
+      title: "Fonte do relógio",
+      defaultValue: "serif-bold",
+      options: Object.freeze([
+        Object.freeze({ value: "light", label: "Leve" }),
+        Object.freeze({ value: "bold", label: "SF Pro Bold" }),
+        Object.freeze({ value: "rounded", label: "Arredondada" }),
+        Object.freeze({ value: "serif", label: "Serifada" }),
+        Object.freeze({ value: "serif-bold", label: "Serifada Bold" }),
+      ]),
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "lock-show-profile",
+      preference: PREFIX + "home.lock-screen.show-profile",
+      category: "lock",
+      type: "toggle",
+      title: "Mostrar perfil",
+      description: "Sem o perfil, os atalhos e os recentes ficam logo abaixo do relógio.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "lock-profile-shortcuts",
+      preference: PREFIX + "home.lock-screen.profile-shortcuts",
+      category: "lock",
+      type: "toggle",
+      title: "Mostrar perfil e atalhos",
+      description: "Uma linha de atalhos entre o relógio e o perfil. Recentes e widgets ficam abaixo.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "urlbar-width",
+      preference: PREFIX + "appearance.urlbar-width",
+      category: "appearance",
+      type: "range",
+      title: "Largura da barra de URL",
+      description: "Ajuste o espaço da pesquisa. Padrão: 218 px.",
+      defaultValue: 218,
+      min: 160,
+      max: 420,
+      step: 2,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "liquid-glass",
+      preference: PREFIX + "appearance.liquid-glass",
+      category: "glass",
+      type: "toggle",
+      title: "Usar Liquid Glass",
+      description: "Ativa o vidro nas áreas escolhidas abaixo, nos modos claro e escuro.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "liquid-glass-url",
+      preference: PREFIX + "appearance.liquid-glass.url",
+      category: "glass",
+      type: "toggle",
+      title: "Barra de pesquisa e URL",
+      description: "Aplica o vidro ao campo de endereço e pesquisa.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "liquid-glass-buttons",
+      preference: PREFIX + "appearance.liquid-glass.buttons",
+      category: "glass",
+      type: "toggle",
+      title: "Botões da barra",
+      description: "Aplica o vidro aos botões de navegação, nova aba, atalhos e menu.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "liquid-glass-tabs",
+      preference: PREFIX + "appearance.liquid-glass.tabs",
+      category: "glass",
+      type: "toggle",
+      title: "Barras das janelas e abas",
+      description: "Aplica o vidro aos cards das abas abertas na barra superior.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "liquid-glass-context-menu",
+      preference: PREFIX + "appearance.liquid-glass.context-menu",
+      category: "context",
+      type: "toggle",
+      title: "Liquid Glass no clique direito",
+      description: "Vidro e transparência no menu e nos atalhos. Desativar mantém o estilo macOS.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "context-macos",
+      preference: PREFIX + "context.macos",
+      category: "context",
+      type: "toggle",
+      title: "Estilo do clique direito",
+      description: "Tradicional mantém as opções originais. macOS permite personalizar abaixo.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "context-pill",
+      preference: PREFIX + "context.page.pill",
+      category: "context-page",
+      type: "toggle",
+      title: "Pílula de opções",
+      description: "Mostra os atalhos de voltar, avançar, recarregar e favoritar.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "context-hide-accessibility",
+      preference: PREFIX + "context.page.hide-accessibility",
+      category: "context-page",
+      type: "toggle",
+      title: "Ocultar inspeção de acessibilidade",
+      description: "Remove “Inspecionar propriedades de acessibilidade” da área vazia.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "context-selection",
+      preference: PREFIX + "context.selection.simplify",
+      category: "context-selection",
+      type: "toggle",
+      title: "Simplificar o menu de texto selecionado",
+      description: "Agrupa ações de links e mantém copiar, selecionar tudo, pesquisar e traduzir, quando disponíveis.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "menu-animation",
+      preference: PREFIX + "navigation.menu-animation",
+      category: "context",
+      type: "toggle",
+      title: "Animação do menu de três pontinhos",
+      description: "Expande o menu a partir do botão, no estilo Glisse. Respeita movimento reduzido.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
       id: "update-notifications",
       preference: PREFIX + "updates.check-automatically",
       category: "updates",
       type: "toggle",
       title: "Avisar sobre atualizações",
       description: "Consulta o GitHub no máximo uma vez por dia e avisa quando há uma versão nova. Não instala automaticamente.",
-      defaultValue: false,
+      defaultValue: true,
       restartRequired: false,
     }),
     Object.freeze({
@@ -160,14 +353,52 @@
   // access-key indicator before browser windows load; keep commands/ARIA intact.
   // This is a theme-scoped default, not a locked or persistent user preference.
   defaults.setIntPref("ui.key.menuAccessKey", 0);
+  // Firefox owns URL trimming/copy semantics: hide the protocol visually,
+  // without rewriting the address or its canonical value.
+  defaults.setBoolPref("browser.urlbar.trimURLs", true);
+  defaults.setBoolPref("browser.urlbar.trimHttps", true);
   for (const feature of features) {
-    defaults.setBoolPref(feature.preference, feature.defaultValue);
+    if (feature.type === "range") defaults.setIntPref(feature.preference, feature.defaultValue);
+    else if (feature.type === "choice") defaults.setStringPref(feature.preference, feature.defaultValue);
+    else defaults.setBoolPref(feature.preference, feature.defaultValue);
   }
 
   function read(id) {
     const feature = features.find(item => item.id === id);
     if (!feature) throw new Error("Unknown Golden Gate feature: " + id);
+    if (feature.type === "choice") {
+      try {
+        const value = Services.prefs.getStringPref(feature.preference, feature.defaultValue);
+        return feature.options.some(option => option.value === value) ? value : feature.defaultValue;
+      } catch (_) { return feature.defaultValue; }
+    }
+    if (feature.type === "range") {
+      try { return rangeValue(feature, Services.prefs.getIntPref(feature.preference, feature.defaultValue)); }
+      catch (_) { return feature.defaultValue; }
+    }
     return Services.prefs.getBoolPref(feature.preference, feature.defaultValue);
+  }
+
+  function rangeValue(feature, value) {
+    if (typeof value !== "number" || !Number.isFinite(value)) throw new Error("Invalid Golden Gate range value");
+    const stepped = feature.min + Math.round((value - feature.min) / feature.step) * feature.step;
+    return Math.max(feature.min, Math.min(feature.max, stepped));
+  }
+
+  function setSetting(id, value, persist) {
+    const feature = features.find(item => item.id === id);
+    if (!feature) throw new Error("Invalid Golden Gate setting");
+    if (feature.type === "range") Services.prefs.setIntPref(feature.preference, rangeValue(feature, value));
+    else if (feature.type === "choice") {
+      if (typeof value !== "string" || !feature.options.some(option => option.value === value))
+        throw new Error("Invalid Golden Gate choice");
+      Services.prefs.setStringPref(feature.preference, value);
+    }
+    else {
+      if (typeof value !== "boolean") throw new Error("Invalid Golden Gate setting");
+      Services.prefs.setBoolPref(feature.preference, value);
+    }
+    if (persist) Services.prefs.savePrefFile(null);
   }
 
   const updateScope = {};
@@ -266,6 +497,17 @@
   function applyAppearance(window) {
     if (!window || window.closed || !window.document?.documentElement) return;
     const root = window.document.documentElement;
+    if (!root.style) return; // Non-UI XML documents can also notify window load.
+    root.style.setProperty("--personal-compact-urlbar-width", read("urlbar-width") + "px");
+    if (read("liquid-glass")) root.setAttribute("data-golden-gate-liquid-glass", "true");
+    else root.removeAttribute("data-golden-gate-liquid-glass");
+    for (const area of ["url", "buttons", "tabs", "context-menu"]) {
+      const attribute = "data-golden-gate-glass-" + area;
+      if (read("liquid-glass") && read("liquid-glass-" + area) && (area !== "context-menu" || read("context-macos"))) root.setAttribute(attribute, "true");
+      else root.removeAttribute(attribute);
+    }
+    root.setAttribute("data-golden-gate-context-style", read("context-macos") ? "macos" : "traditional");
+    root.setAttribute("data-golden-gate-context-pill", read("context-pill") ? "true" : "false");
     if (read("sf-pro")) root.setAttribute("data-golden-gate-font", "sf-pro");
     else root.removeAttribute("data-golden-gate-font");
     if (read("sf-sidebar")) root.setAttribute("data-golden-gate-sidebar", "sf-symbols");
@@ -298,9 +540,69 @@
     else if (!isDark() && registered) sheets.unregisterSheet(uri, sheets.USER_SHEET);
   }
 
+  // Internal close confirmations need theme attributes in their own document.
+  // Keep their native prompt, labels, warning preferences and actions intact.
+  const closeDialogs = new Map();
+  function applyCloseDialogAppearance(window, owner) {
+    applyAppearance(window);
+    if (!owner || owner.closed) return;
+    const style = owner.getComputedStyle(owner.document.documentElement);
+    for (const name of ["surface", "ink", "muted", "edge", "field", "hover", "check", "accent"]) {
+      const property = "--gg-dialog-" + name;
+      window.document.documentElement.style.setProperty(property, style.getPropertyValue(property));
+    }
+  }
+  const closeDialogObserver = {
+    observe(window) {
+      try {
+        const document = window.document;
+        const root = document.documentElement;
+        if (document.documentURI !== "chrome://global/content/commonDialog.xhtml" ||
+            window.args?.promptType !== "confirmEx" || window.args.text ||
+            root.hasAttribute("neediconheader")) return;
+        const owner = window.frameElement?.ownerGlobal || window.opener;
+        if (!owner?.gBrowser) return;
+        // Compare Firefox's own localized close labels, never English/Portuguese
+        // strings. Other native confirmations and website prompts stay untouched.
+        const labels = owner.gBrowser.tabLocalization.formatMessagesSync([
+          "tabbrowser-confirm-close-tabs-button",
+          "tabbrowser-confirm-close-windows-button",
+          "tabbrowser-confirm-close-tabs-with-key-button",
+          "tabbrowser-confirm-close-windows-warn-shortcut-button",
+        ]);
+        if (!labels.some(label => label?.value === window.args.button0Label)) return;
+        root.setAttribute("data-golden-gate-close-dialog", "true");
+        // Firefox exposes dialog buttons through shadow parts. Load this same
+        // narrowly scoped sheet as an author sheet so those parts are styled.
+        const file = Services.dirsvc.get("ProfD", Ci.nsIFile);
+        file.append("chrome");
+        file.append("golden-gate-close-dialog.css");
+        const link = document.createElementNS("http://www.w3.org/1999/xhtml", "link");
+        link.setAttribute("rel", "stylesheet");
+        link.setAttribute("href", Services.io.newFileURI(file).spec);
+        root.appendChild(link);
+        const button = document.getElementById("commonDialog").getButton("accept");
+        button.part.add("golden-gate-close-primary");
+        const box = window.frameElement?.closest(".dialogBox");
+        box?.setAttribute("data-golden-gate-close-dialog", "true");
+        closeDialogs.set(window, owner);
+        applyCloseDialogAppearance(window, owner);
+        window.addEventListener("unload", () => {
+          closeDialogs.delete(window);
+          box?.removeAttribute("data-golden-gate-close-dialog");
+        }, { once: true });
+      } catch (error) { Components.utils.reportError(error); }
+    },
+  };
+  Services.obs.addObserver(closeDialogObserver, "common-dialog-loaded");
   function updateWindows() {
     try { syncDarkContent(); } catch (error) { Components.utils.reportError(error); }
+    try { homeActor.GoldenGateHomeParent.refreshAll(); } catch (error) { Components.utils.reportError(error); }
     for (const window of Services.wm.getEnumerator(null)) applyAppearance(window);
+    for (const [window, owner] of closeDialogs) {
+      if (window.closed) closeDialogs.delete(window);
+      else applyCloseDialogAppearance(window, owner);
+    }
   }
 
   const controller = Object.freeze({
@@ -310,10 +612,11 @@
     updates,
     openUpdateRelease,
     write(id, value) {
-      const feature = features.find(item => item.id === id);
-      if (!feature || typeof value !== "boolean") throw new Error("Invalid Golden Gate setting");
-      Services.prefs.setBoolPref(feature.preference, value);
-      Services.prefs.savePrefFile(null);
+      setSetting(id, value, true);
+    },
+    preview(id, value) {
+      if (features.find(item => item.id === id)?.type !== "range") throw new Error("Only numeric settings support preview");
+      setSetting(id, value, false);
     },
     open(window) {
       const existing = Array.from(window.gBrowser.tabs).find(tab => tab.linkedBrowser.currentURI.spec === URL);
@@ -322,6 +625,40 @@
       });
     },
   });
+
+  function setupUrlOrigin(window) {
+    const bar = window.gURLBar;
+    const input = bar?.inputField;
+    if (!input) return;
+    let frame = 0;
+    function schedule() {
+      if (frame || window.closed) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        // Leave editing, selection and native RTL-domain handling untouched.
+        if (bar.focused || window.document.activeElement === input ||
+            bar.getAttribute("pageproxystate") !== "valid" ||
+            bar.getAttribute("domaindir") === "rtl" ||
+            !/^https?:\/\//i.test(bar.untrimmedValue || "")) return;
+        if (input.scrollLeft !== 0) input.scrollLeft = 0;
+      });
+    }
+    input.addEventListener("scroll", schedule);
+    input.addEventListener("blur", schedule);
+    bar.addEventListener("tabswitch", schedule);
+    window.gBrowser.tabContainer.addEventListener("TabSelect", schedule);
+    window.addEventListener("golden-gate-appearance-changed", schedule);
+    const resize = new window.ResizeObserver(schedule);
+    resize.observe(input);
+    const progress = { onLocationChange: schedule };
+    window.gBrowser.addProgressListener(progress);
+    window.addEventListener("unload", () => {
+      resize.disconnect();
+      window.gBrowser.removeProgressListener(progress);
+      if (frame) window.cancelAnimationFrame(frame);
+    }, { once: true });
+    schedule();
+  }
 
   function setupTranslationDragging(window) {
     const document = window.document;
@@ -489,6 +826,13 @@
     if (!attachedWindows.has(window)) {
       attachedWindows.add(window);
       scheduleUpdateChecks();
+      setupUrlOrigin(window);
+      const contextScope = {};
+      Services.scriptloader.loadSubScript("chrome://golden-gate/content/context-menus.js", contextScope, "UTF-8");
+      contextScope.GoldenGateContextMenus.setup(window, read);
+      const motionScope = {};
+      Services.scriptloader.loadSubScript("chrome://golden-gate/content/menu-motion.js", motionScope, "UTF-8");
+      motionScope.GoldenGateMenuMotion.setup(window, read);
       setupTranslationDragging(window);
       setupCompactTabGroups(window);
       setupIdleDownloads(window).catch(error => Components.utils.reportError(error));
@@ -566,6 +910,20 @@
     });
     settings.before(button);
   }
+
+  // Native Home stays in its existing process; never redirect the homepage or
+  // install a New Tab extension. The actor only runs in these two internal URLs.
+  const homeActor = ChromeUtils.importESModule("chrome://golden-gate/content/GoldenGateHomeParent.sys.mjs");
+  ChromeUtils.registerWindowActor("GoldenGateHome", {
+    parent: { esModuleURI: "chrome://golden-gate/content/GoldenGateHomeParent.sys.mjs" },
+    child: {
+      esModuleURI: "chrome://golden-gate/content/GoldenGateHomeChild.sys.mjs",
+      events: { DOMContentLoaded: {}, pageshow: {}, pagehide: {}, visibilitychange: {}, focus: { capture: true } },
+    },
+    matches: ["about:newtab", "about:home"],
+    remoteTypes: ["privilegedabout", "parent"],
+    allFrames: false,
+  });
 
   const preferenceObserver = {
     observe(subject, topic, name) {

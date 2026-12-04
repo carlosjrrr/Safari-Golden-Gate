@@ -7,10 +7,22 @@ if ($metadata -notmatch 'version:\s*"(\d+\.\d+\.\d+)"') { throw 'Release version
 $releaseVersion = $Matches[1]
 $releaseDist = Join-Path $releaseRoot 'dist'
 $setup = Join-Path $releaseDist 'Safari-Golden-Gate-Setup.exe'
+$zipPath = Join-Path $releaseDist ('Safari-Golden-Gate-v' + $releaseVersion + '-chrome.zip')
+$checksumPath = Join-Path $releaseDist 'SHA256SUMS.txt'
+foreach ($existing in @($zipPath, $checksumPath)) {
+    if (Test-Path -LiteralPath $existing) { throw "Release output already exists; preserve it before packaging again: $existing" }
+}
 if (!(Test-Path -LiteralPath $setup)) { throw 'Build and test the installer first.' }
 if ([Diagnostics.FileVersionInfo]::GetVersionInfo($setup).FileVersion -ne ($releaseVersion + '.0')) { throw 'Installer version does not match the theme.' }
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+function Add-ReleaseFile($Archive, [string]$Source, [string]$Name) {
+    $entry = $Archive.CreateEntry($Name, [IO.Compression.CompressionLevel]::Optimal)
+    # Create-mode ZIP entries must receive timestamps before their first write.
+    $entry.LastWriteTime = [DateTimeOffset]::new(2020,1,1,0,0,0,[TimeSpan]::Zero)
+    $input = [IO.File]::OpenRead($Source); $output = $entry.Open()
+    try { $input.CopyTo($output) } finally { $output.Dispose(); $input.Dispose() }
+}
 # Confirm that the shipped EXE contains the exact current runtime sources.
 $assembly = [Reflection.Assembly]::LoadFile($setup)
 $embedded = $assembly.GetManifestResourceStream('GoldenGate.Payload.zip')
@@ -30,23 +42,25 @@ try {
         } finally { $input.Dispose(); $source.Dispose() }
     }
 } finally { $sha.Dispose(); $payload.Dispose(); $embedded.Dispose() }
-$zipPath = Join-Path $releaseDist ('Safari-Golden-Gate-v' + $releaseVersion + '-chrome.zip')
-if (Test-Path -LiteralPath $zipPath) { throw 'Release ZIP already exists; preserve it or move it before packaging again.' }
-$archive = [IO.Compression.ZipFile]::Open($zipPath,[IO.Compression.ZipArchiveMode]::Create)
+$pendingZip = Join-Path $releaseDist ('golden-gate-package-' + [Guid]::NewGuid().ToString('N') + '.pending')
+try {
+$archive = [IO.Compression.ZipFile]::Open($pendingZip,[IO.Compression.ZipArchiveMode]::Create)
 try {
     $files = @(Get-ChildItem -LiteralPath (Join-Path $releaseRoot 'chrome') -File -Recurse)
     $files += Get-ChildItem -LiteralPath (Join-Path $releaseRoot 'configuration') -File
     foreach ($file in ($files | Sort-Object FullName)) {
         $name = $file.FullName.Substring($releaseRoot.Length+1).Replace('\','/')
-        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$file.FullName,$name,[IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        Add-ReleaseFile $archive $file.FullName $name
     }
     foreach ($pair in @(@('LICENSE','LICENSE'),@('installer\MANUAL-INSTALL.md','INSTALL.md'))) {
-        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,(Join-Path $releaseRoot $pair[0]),$pair[1],[IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        Add-ReleaseFile $archive (Join-Path $releaseRoot $pair[0]) $pair[1]
     }
 } finally { $archive.Dispose() }
+Move-Item -LiteralPath $pendingZip -Destination $zipPath
+} finally {
+    if ([IO.File]::Exists($pendingZip)) { Remove-Item -LiteralPath $pendingZip }
+}
 $checksums = @($setup,$zipPath) | ForEach-Object { (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + [IO.Path]::GetFileName($_) }
-$checksumPath = Join-Path $releaseDist 'SHA256SUMS.txt'
-if (Test-Path -LiteralPath $checksumPath) { throw 'Checksum manifest already exists; preserve the previous manifest first.' }
 [IO.File]::WriteAllLines($checksumPath,$checksums,[Text.UTF8Encoding]::new($false))
 Write-Output 'PASS: installer payload matches source; manual ZIP contains runtime files only.'
 Get-Item -LiteralPath $setup,$zipPath,$checksumPath | Select-Object Name,Length

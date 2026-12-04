@@ -1,0 +1,379 @@
+/* Glisse-inspired native surfaces. Reuse the approved Favorites/translation
+ * dialog tokens, native geometry, commands, warning colors and popup widgets.
+ * MIT, Copyright (c) 2026 Kelvin Zhang; see LICENSE.
+ * No web-content selectors, wrappers, permission grants or credential access.
+ */
+@media (forced-colors: none) {
+  :is(#downloadsPanel, #unified-extensions-panel, .tab-group-editor-panel,
+      #identity-popup, #permission-popup, #protections-popup, #notification-popup,
+      #PopupAutoComplete, #PopupSearchAutoComplete, #PictureInPicturePanel,
+      #sidebar-tools-overflow, #tabgroup-preview-panel):not(#gg-native):not(#gg-native-priority):not(#gg-native-dark):not(#gg-native-surface) {
+    --panel-background-color: var(--gg-dialog-surface) !important;
+    --panel-text-color: var(--gg-dialog-ink) !important;
+    --panel-border-radius: revert !important;
+    --panel-border-color: var(--gg-dialog-edge) !important;
+    --panel-box-shadow: none !important;
+    --gg-dialog-frost: none;
+    background: transparent !important;
+    color: var(--gg-dialog-ink) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+    /* Only the native rounded content slot paints the outer surface. Never
+     * resize the popup, device preview, extension artwork or permission text. */
+    & :is(panelview, panelmultiview, .panel-viewcontainer, .panel-viewstack,
+        .panel-header, .panel-subview-body, .panel-footer, popupnotification,
+        .popup-notification-body, .popup-notification-footer) {
+      background: transparent !important;
+      color: inherit !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    & :is(toolbarseparator, menuseparator) { display: none !important; }
+    & .panel-header {
+      align-items: center !important;
+      padding-block: 10px !important;
+      border: 0 !important;
+    }
+    & .panel-header :is(h1, h2) {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      color: inherit !important;
+    }
+
+    /* Menu-style rows: keep semantic icons, warning badges and native sizes.
+     * background-color (not background) preserves extension attention dots. */
+    & :is(.subviewbutton, .protections-popup-category, .unified-extensions-item,
+        .download-state:not(menupopup), .autocomplete-richlistitem) {
+      border-radius: 14px !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      color: inherit !important;
+    }
+    & :is(.subviewbutton, .protections-popup-category, .download-state:not(menupopup),
+        .autocomplete-richlistitem):not([disabled="true"]):is(:hover, [_moz-menuactive="true"], [selected="true"]) {
+      background-color: var(--gg-dialog-hover) !important;
+    }
+    & .subviewbutton {
+      min-height: 32px !important;
+      padding-block: 6px !important;
+      padding-inline: 12px !important;
+    }
+    & :is(.unified-extensions-item-menu-button, .permission-popup-permission-remove-button) {
+      border-radius: 999px !important;
+    }
+    /* The native extension menu button also paints its icon's hover. Keep
+     * one surface on the button, with a transparent, centered glyph inside. */
+    & .unified-extensions-item-menu-button {
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 32px !important;
+      width: 32px !important;
+      min-width: 32px !important;
+      max-width: 32px !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      max-height: 32px !important;
+      padding: 0 !important;
+      align-self: center !important;
+    }
+    & .unified-extensions-item-menu-button > .toolbarbutton-icon {
+      box-sizing: border-box !important;
+      width: 16px !important;
+      height: 16px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: inherit !important;
+    }
+
+    /* Crisp capsule actions, with native disabled, split and primary states. */
+    & button {
+      appearance: none !important;
+      height: auto !important;
+      min-height: 32px !important;
+      max-height: none !important;
+      padding: 5px 12px !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: var(--personal-action-secondary-background) !important;
+      color: var(--gg-dialog-ink) !important;
+      font-size: inherit !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      transform: none !important;
+      scale: none !important;
+    }
+    & button:not([disabled="true"]):hover { background: var(--personal-action-secondary-hover) !important; }
+    & button:not([disabled="true"]):active { background: var(--personal-action-secondary-active) !important; }
+    & button[default="true"] { background: var(--gg-dialog-accent) !important; color: #fff !important; }
+    & button[default="true"]:not([disabled="true"]):hover { background: var(--personal-action-primary-hover) !important; }
+    & button[default="true"]:not([disabled="true"]):active { background: var(--personal-action-primary-active) !important; }
+    & button > .button-box {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: inherit !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    & moz-button {
+      --button-border-radius: 999px !important;
+      --button-min-height: 32px !important;
+      --button-background-color: var(--personal-action-secondary-background) !important;
+      --button-background-color-hover: var(--personal-action-secondary-hover) !important;
+      --button-background-color-active: var(--personal-action-secondary-active) !important;
+      --button-text-color: var(--gg-dialog-ink) !important;
+      --button-background-color-primary: var(--gg-dialog-accent) !important;
+      --button-background-color-primary-hover: var(--personal-action-primary-hover) !important;
+      --button-background-color-primary-active: var(--personal-action-primary-active) !important;
+      --button-text-color-primary: #fff !important;
+      --button-text-color-primary-hover: #fff !important;
+      --button-text-color-primary-active: #fff !important;
+      --button-border-width: 0px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+    & moz-button::part(button), & moz-button::part(chevron-button) {
+      background: var(--personal-action-secondary-background) !important;
+      color: var(--gg-dialog-ink) !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+    & moz-button:hover::part(button), & moz-button:hover::part(chevron-button) { background: var(--personal-action-secondary-hover) !important; }
+    & moz-button:active::part(button), & moz-button:active::part(chevron-button) { background: var(--personal-action-secondary-active) !important; }
+    & moz-button:is([type="primary"], .popup-notification-primary-button)::part(button) { background: var(--gg-dialog-accent) !important; color: #fff !important; }
+    & moz-button:is([type="primary"], .popup-notification-primary-button):hover::part(button) { background: var(--personal-action-primary-hover) !important; }
+    & moz-button:is([type="primary"], .popup-notification-primary-button):active::part(button) { background: var(--personal-action-primary-active) !important; }
+    & moz-button[type="split"]::part(button) { border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; }
+    & moz-button[type="split"]::part(chevron-button) { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; }
+    & :is(button, moz-button)[disabled] { opacity: .38 !important; }
+
+    /* Native forms, not the radio swatches or any web/password input. */
+    & :is(input:not([type="radio"], [type="checkbox"], [type="range"]), menulist) {
+      min-height: 32px !important;
+      box-sizing: border-box !important;
+      border: 1px solid var(--gg-dialog-field-edge) !important;
+      border-radius: 16px !important;
+      background-color: var(--gg-dialog-field) !important;
+      color: var(--gg-dialog-ink) !important;
+      font-size: inherit !important;
+      box-shadow: none !important;
+      backdrop-filter: var(--gg-dialog-field-frost) !important;
+    }
+    & menulist {
+      height: 32px !important;
+      max-height: 32px !important;
+      padding-block: 0 !important;
+      padding-inline: 12px !important;
+    }
+    /* Current Firefox exposes parts instead of the older label-box class. */
+    & menulist::part(label-box) {
+      align-items: center !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+    }
+    & menulist::part(dropmarker) {
+      appearance: none !important;
+      align-self: center !important;
+      width: 16px !important;
+      height: 16px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      content: url("assets/icons/macos-chevron-down.svg") !important;
+      -moz-context-properties: fill !important;
+      fill: currentColor !important;
+      color: inherit !important;
+      filter: none !important;
+    }
+    & menulist[open="true"]::part(dropmarker) { content: url("assets/icons/macos-chevron-up.svg") !important; }
+    & menulist .menulist-label-box {
+      position: relative !important;
+      align-items: center !important;
+      min-height: 28px !important;
+      max-height: none !important;
+      height: auto !important;
+      padding: 0 !important;
+      padding-inline-end: 22px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: inherit !important;
+    }
+    & menulist .menulist-label-box::after {
+      content: "" !important;
+      position: absolute !important;
+      width: 16px !important;
+      height: 16px !important;
+      inset-inline-end: 0 !important;
+      top: 50% !important;
+      margin-top: -8px !important;
+      background: currentColor !important;
+      mask: url("assets/icons/macos-chevron-down.svg") center / 16px 16px no-repeat !important;
+    }
+    & menulist[open="true"] .menulist-label-box::after { mask-image: url("assets/icons/macos-chevron-up.svg") !important; }
+    & :is(button, moz-button, input, menulist):focus-visible {
+      outline: 2px solid var(--gg-dialog-accent) !important;
+      outline-offset: 2px !important;
+    }
+    & checkbox .checkbox-check {
+      appearance: none !important;
+      width: 20px !important;
+      height: 20px !important;
+      border: 0 !important;
+      border-radius: 6px !important;
+      background: var(--gg-dialog-check) !important;
+      box-shadow: none !important;
+      list-style-image: none !important;
+    }
+    & checkbox[checked]:not([checked="false"]) .checkbox-check {
+      background: var(--gg-dialog-accent) url("assets/icons/macos-checkmark-white.svg") center / 14px 14px no-repeat !important;
+    }
+    & moz-checkbox {
+      accent-color: var(--gg-dialog-accent);
+    }
+    & .downloadButton { border-radius: 999px !important; }
+    & #tabGroupEditor_deleteGroup { color: var(--gg-dialog-danger) !important; }
+
+    /* These picker menus are dialogs, not the optional macOS context layout. */
+    & menupopup:not([data-gg-context-surface]) {
+      --panel-background-color: var(--gg-dialog-surface) !important;
+      --panel-text-color: var(--gg-dialog-ink) !important;
+      --panel-border-radius: revert !important;
+      --panel-border-color: var(--gg-dialog-edge) !important;
+      --gg-context-card-background: var(--gg-dialog-surface);
+      --gg-context-card-shadow: none;
+      --gg-context-card-filter: none;
+      --gg-context-card-padding: 6px;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: var(--panel-border-radius) !important;
+      box-shadow: none !important;
+      color: var(--gg-dialog-ink) !important;
+      & > :is(menuitem, menu) {
+        min-height: 32px !important;
+        padding: 6px 12px !important;
+        border: 0 !important;
+        border-radius: 14px !important;
+        background-color: transparent !important;
+        color: inherit !important;
+        box-shadow: none !important;
+      }
+      & > :is(menuitem, menu):not([disabled="true"]):is(:hover, [_moz-menuactive="true"]) { background-color: var(--gg-dialog-hover) !important; }
+    }
+  }
+
+  /* Autocomplete has its own rich rows. Preserve its result height, icons,
+   * footer, warnings, hidden password text and keyboard selection behavior. */
+  :is(#PopupAutoComplete, #PopupSearchAutoComplete):not(#gg-native):not(#gg-native-priority):not(#gg-native-dark):not(#gg-native-surface) {
+    --arrowpanel-background: var(--gg-dialog-surface) !important;
+    & richlistbox {
+      background: transparent !important;
+      color: var(--gg-dialog-ink) !important;
+      border: 0 !important;
+      padding: 6px !important;
+    }
+    & richlistitem {
+      border: 0 !important;
+      border-radius: 14px !important;
+      background-color: transparent !important;
+      color: var(--gg-dialog-ink) !important;
+      --row-item-border-radius: 14px;
+      --button-background-color-hover: var(--gg-dialog-hover);
+      --button-background-color-active: var(--gg-dialog-hover);
+    }
+    & richlistitem:is([selected="true"], :hover) { background-color: var(--gg-dialog-hover) !important; }
+  }
+
+  /* Native Library/legacy sidebar windows are separate chrome documents.
+   * Their menu nodes do not pass through the main browser's context controller. */
+  :is(#places, #history-panel, #bookmarksPanel)[data-golden-gate-context-style="macos"]:not(#gg-native-menu):not(#gg-native-menu-priority):not(#gg-native-menu-dark) menupopup {
+    --panel-background-color: var(--gg-context-surface) !important;
+    --panel-text-color: var(--gg-context-ink) !important;
+    --panel-border-radius: 20px !important;
+    --panel-border-color: transparent !important;
+    --gg-context-card-background: var(--gg-context-surface);
+    --gg-context-card-shadow: inset 0 0 0 .5px var(--gg-context-edge), 0 12px 40px var(--gg-context-shadow);
+    --gg-context-card-filter: var(--gg-context-filter);
+    --gg-context-card-padding: 6px;
+    background: transparent !important;
+    color: var(--gg-context-ink) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    & > :is(menuitem, menu) {
+      min-height: 32px !important;
+      padding: 6px 12px !important;
+      border: 0 !important;
+      border-radius: 14px !important;
+      background: transparent !important;
+      color: inherit !important;
+      box-shadow: none !important;
+    }
+    & > :is(menuitem, menu):not([disabled="true"]):is(:hover, [_moz-menuactive="true"]) { background: var(--gg-context-highlight) !important; }
+    & > :is(menuitem, menu)[disabled="true"] { opacity: .38 !important; }
+    & > menuseparator { display: none !important; }
+    & > menu::after { background-image: url("assets/icons/macos-chevron-right.svg") !important; fill: currentColor !important; }
+    & > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
+      appearance: none !important;
+      width: 14px !important;
+      height: 14px !important;
+      margin-inline-end: 6px !important;
+      -moz-context-properties: fill !important;
+      fill: currentColor !important;
+    }
+    & > menuitem[checked]:not([checked="false"]) > .menu-icon { content: url("assets/icons/macos-checkmark.svg") !important; }
+  }
+}
+
+/* The video itself and its transport controls are intentionally untouched.
+ * Only PiP's native speed and subtitle menus receive the common material. */
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  @media (forced-colors: none) {
+    :is(#settings, #playbackRateSettings).panel {
+      --settings-panel-text-color: var(--gg-dialog-ink) !important;
+      --settings-panel-background-color: var(--gg-dialog-surface) !important;
+      --text-color: var(--gg-dialog-ink) !important;
+      --text-color-deemphasized: var(--gg-dialog-muted) !important;
+      background: var(--gg-dialog-surface) !important;
+      color: var(--gg-dialog-ink) !important;
+      border: 1px solid var(--gg-dialog-edge) !important;
+      border-radius: 20px !important;
+      box-shadow: none !important;
+      & fieldset {
+        background: transparent !important;
+        color: inherit !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+      & .grey-line { display: none !important; }
+      & .playback-rate-preset {
+        background: var(--personal-action-secondary-background) !important;
+        color: var(--gg-dialog-ink) !important;
+        min-height: 32px !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        box-shadow: none !important;
+      }
+      & .playback-rate-preset:hover { background: var(--personal-action-secondary-hover) !important; }
+      & .playback-rate-preset[aria-pressed="true"] { background: var(--gg-dialog-accent) !important; color: #fff !important; }
+    }
+  }
+}

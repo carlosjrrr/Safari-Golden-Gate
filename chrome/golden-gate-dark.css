@@ -128,6 +128,72 @@
 	color: #f5f5f7 !important;
 }
 
+/* Dark application menu: same Glisse-inspired card family as the page menu.
+ * Paint a single native content surface; keep the animated host transparent.
+ * Subviews (History, Bookmarks, Help, etc.) share this surface, not extra cards.
+ */
+@media (forced-colors: none) {
+  :root[data-golden-gate-color-scheme="dark"] {
+    --gg-dark-menu-tint: #282828;
+    --gg-dark-menu-frost: none;
+  }
+  :root[data-golden-gate-color-scheme="dark"][data-golden-gate-liquid-glass="true"] {
+    --gg-dark-menu-tint: rgb(40 40 40 / .92);
+    --gg-dark-menu-frost: blur(12px) saturate(1.5);
+  }
+  :root[data-golden-gate-color-scheme="dark"]:not(#gg-app-menu):not(#gg-app-menu-priority):not(#gg-app-menu-surface)
+  #appMenu-popup {
+    --panel-background: var(--gg-dark-menu-tint) !important;
+    --panel-background-color: linear-gradient(135deg, rgb(255 255 255 / .11), rgb(255 255 255 / .025)), var(--gg-dark-menu-tint) !important;
+    --panel-text-color: #fff !important;
+    --panel-border-radius: 20px !important;
+    --panel-border-color: transparent !important;
+    --panel-box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .08), 0 12px 40px rgb(0 0 0 / .38) !important;
+    --gg-app-menu-frost: var(--gg-dark-menu-frost);
+    --arrowpanel-background: var(--gg-dark-menu-tint) !important;
+    --arrowpanel-color: #fff !important;
+    --button-background-color-ghost-hover: rgb(235 235 245 / .13) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #fff !important;
+  }
+  :root[data-golden-gate-color-scheme="dark"]:not(#gg-app-menu):not(#gg-app-menu-priority):not(#gg-app-menu-surface)
+  #appMenu-popup::part(content) {
+    background: linear-gradient(135deg, rgb(255 255 255 / .11), rgb(255 255 255 / .025)), var(--gg-dark-menu-tint) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .08), 0 12px 40px rgb(0 0 0 / .38) !important;
+    backdrop-filter: var(--gg-dark-menu-frost) !important;
+  }
+  :root[data-golden-gate-color-scheme="dark"]:not(#gg-app-menu):not(#gg-app-menu-priority):not(#gg-app-menu-surface)
+  #appMenu-popup :is(panelview, .panel-subview-body, .panel-viewcontainer, .panel-viewstack, .panel-header) {
+    background: transparent !important;
+    color: #fff !important;
+  }
+  :root[data-golden-gate-color-scheme="dark"]:not(#gg-app-menu):not(#gg-app-menu-priority):not(#gg-app-menu-surface)
+  #appMenu-popup .subviewbutton:not(.subviewbutton-iconic) {
+    border-radius: 14px !important;
+  }
+  :root[data-golden-gate-color-scheme="dark"]:not(#gg-app-menu):not(#gg-app-menu-priority):not(#gg-app-menu-surface)
+  #appMenu-popup .subviewbutton:not([disabled]):is(:hover, :focus-visible, [_moz-menuactive="true"]) {
+    background-color: rgb(235 235 245 / .13) !important;
+    color: #fff !important;
+  }
+}
+/* Native panel slots are styled inside Firefox's shadow tree. Only the app
+ * menu defines this token; other panels retain their existing 'none' filter. */
+slot[part="content"] {
+  backdrop-filter: var(--gg-app-menu-frost, none) !important;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-golden-gate-color-scheme="dark"][data-golden-gate-liquid-glass="true"] {
+    --gg-dark-menu-tint: #282828;
+    --gg-dark-menu-frost: none;
+  }
+}
+
 /* Locally defined popup tokens otherwise override the inherited palette. */
 :root[data-golden-gate-color-scheme="dark"]:not(#gg-dark-override):not(#gg-dark-priority)
 :is(panel, menupopup, .searchmode-switcher-panel) {

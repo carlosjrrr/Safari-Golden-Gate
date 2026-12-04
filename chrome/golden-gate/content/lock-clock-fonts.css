@@ -1,0 +1,68 @@
+/* Local clock faces shared by the actual clock and its settings previews.
+ * Reference-inspired presets, not copies of unidentified Apple clock fonts.
+ * No fonts are downloaded or bundled; serif presets use Windows' Georgia.
+ */
+@font-face {
+  font-family: "Golden Gate Lock Clock";
+  src: local("SF Pro Display Light"), local("SFProDisplay-Light"), local("SF Pro Rounded Light"), local("SFProRounded-Light");
+  font-style: normal;
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Golden Gate Clock Bold";
+  src: local("SF Pro Display Bold"), local("SFProDisplay-Bold");
+  font-style: normal;
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Golden Gate Clock Rounded";
+  src: local("SF Pro Rounded Heavy"), local("SFProRounded-Heavy"), local("SF Pro Rounded Bold"), local("SFProRounded-Bold");
+  font-style: normal;
+  font-weight: 800;
+}
+/* Georgia defaults to old-style numerals with ascenders/descenders. Apply
+ * lining figures at the face level so native text AND Canvas glass masks
+ * shape the exact same, uniformly aligned digits. */
+@font-face {
+  font-family: "Golden Gate Georgia";
+  src: local("Georgia"), local("Georgia Regular");
+  font-style: normal;
+  font-weight: 400;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+@font-face {
+  font-family: "Golden Gate Georgia";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  font-style: normal;
+  font-weight: 700;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+:is(.gg-lock-time, .lock-font-sample)[data-gg-clock-style] {
+  font-family: var(--gg-clock-family, system-ui), sans-serif !important;
+  font-weight: var(--gg-clock-weight, 300) !important;
+  font-variant-numeric: tabular-nums;
+}
+[data-gg-clock-style="light"] {
+  --gg-clock-apple-family: "Golden Gate Lock Clock", "SF Pro Display", "SF Pro Rounded";
+  --gg-clock-weight: 300;
+}
+[data-gg-clock-style="bold"] {
+  --gg-clock-apple-family: "Golden Gate Clock Bold", "SF Pro Display";
+  --gg-clock-weight: 700;
+}
+[data-gg-clock-style="rounded"] {
+  --gg-clock-apple-family: "Golden Gate Clock Rounded", "SF Pro Rounded";
+  --gg-clock-weight: 800;
+}
+[data-gg-clock-style="serif"], [data-gg-clock-style="serif-bold"] {
+  --gg-clock-family: "Golden Gate Georgia", Georgia, "Times New Roman", serif;
+  --gg-clock-apple-family: "Golden Gate Georgia", Georgia, "Times New Roman", serif;
+  --gg-clock-weight: 400;
+}
+:is(.gg-lock-time, .lock-font-sample):is([data-gg-clock-style="serif"], [data-gg-clock-style="serif-bold"]) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+[data-gg-clock-style="serif-bold"] { --gg-clock-weight: 700; }
+:root:is([data-gg-home-font="sf-pro"], [data-golden-gate-font="sf-pro"]) :is(.gg-lock-time, .lock-font-sample)[data-gg-clock-style] {
+  --gg-clock-family: var(--gg-clock-apple-family, system-ui);
+}

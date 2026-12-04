@@ -19,7 +19,7 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Safari Golden Gate Installer")]
 [assembly: AssemblyProduct("Safari Golden Gate")]
 [assembly: AssemblyDescription("Instalador offline do tema Safari Golden Gate para Firefox")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.6.2")]
 
 namespace SafariGoldenGate {

@@ -1,0 +1,126 @@
+/* Native toolbar surfaces: Glasses 1 in light, Glasses 2 in dark.
+ * Source: https://github.com/0kzh/glisse (MIT, Kelvin Zhang, 2026)
+ * Reference revision: 91ea5e93786588b57c952ba28add1a4192caecc0.
+ * See LICENSE for the upstream notice. Native Firefox controls are retained:
+ * no React runtime, canvas sampling, SVG displacement or refractive lens engine.
+ * The dynamically drawn Glisse rim is approximated with a static CSS highlight.
+ * Paint only existing surfaces. Do not change geometry, glyphs, group colours,
+ * download progress or window controls. The material follows the theme palette.
+ * The priority sentinel matches the existing toolbar override convention.
+ */
+@import "glasses-1.css";
+@import "glasses-2.css";
+
+@media (forced-colors: none) {
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) {
+    --gg-pill-background: var(--gg-toolbar-glass) !important;
+    --gg-pill-border: var(--gg-toolbar-glass-border) !important;
+    --gg-pill-shadow: var(--gg-toolbar-glass-shadow) !important;
+  }
+
+  /* Existing pseudo-elements own these cards. Filtering only these layers
+   * leaves the icons/text sharp, including disabled navigation arrows. */
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-navigation="pill"]
+  #nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button::before,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-round-buttons="true"]
+  #nav-bar :is(#sidebar-button, #reload-button, #stop-button)::before,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-menu-pill="true"]
+  #nav-bar #PanelUI-menu-button::before,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-action-pills="true"]
+  #nav-bar-customization-target:has(:is(#downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):not([hidden]):not([data-golden-gate-idle-hidden]):not([collapsed="true"]):not([overflowedItem="true"]))::after {
+    background: var(--gg-toolbar-glass) !important;
+    border-color: var(--gg-pill-border) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow) !important;
+    backdrop-filter: var(--gg-toolbar-glass-filter) !important;
+  }
+
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-round-buttons="true"]
+  #nav-bar :is(#sidebar-button, #reload-button, #stop-button):not([disabled]):hover::before,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-menu-pill="true"]
+  #nav-bar #PanelUI-menu-button:hover::before,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-action-pills="true"]
+  #nav-bar-customization-target:has(:is(#downloads-button, #fxa-toolbar-menu-button, #unified-extensions-button):not([hidden]):not([data-golden-gate-idle-hidden]):not([collapsed="true"]):not([overflowedItem="true"]):hover)::after {
+    background: var(--gg-toolbar-glass-hover) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow-hover) !important;
+  }
+
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-round-buttons="true"]
+  #nav-bar :is(#sidebar-button, #reload-button, #stop-button):is(:active, [checked="true"])::before,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-menu-pill="true"]
+  #nav-bar #PanelUI-menu-button:is(:active, [open="true"])::before {
+    background: var(--gg-toolbar-glass-pressed) !important;
+  }
+
+  /* The divider is not a glass edge: keep it visible on the smoked material. */
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"][data-golden-gate-color-scheme="dark"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-navigation="pill"]
+  #nav-bar-customization-target:has(> #back-button + #forward-button) > #forward-button::before {
+    background: rgb(255 255 255 / .15) !important;
+  }
+
+  /* Both native Plus placements. Keep Firefox's existing hit targets. */
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-action-pills="true"]
+  #navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override):not(#golden-gate-size-override) {
+    background: var(--gg-toolbar-glass) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow) !important;
+    backdrop-filter: var(--gg-toolbar-glass-filter) !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-action-pills="true"]
+  #navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override):hover {
+    background: var(--gg-toolbar-glass-hover) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow-hover) !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-buttons="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)[data-golden-gate-action-pills="true"]
+  #navigator-toolbox :is(#new-tab-button, #tabs-newtab-button):not(#golden-gate-override):active {
+    background: var(--gg-toolbar-glass-pressed) !important;
+  }
+
+  /* Remove the opaque URL wrapper, but never clip it: suggestions must extend
+   * outside the input. The input container is the one glass surface, open or not. */
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) #urlbar {
+    background: transparent !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) #urlbar .urlbar-background {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) #urlbar .urlbar-input-container,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) #searchbar {
+    background: var(--gg-toolbar-glass) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--gg-toolbar-glass-shadow) !important;
+    backdrop-filter: var(--gg-toolbar-glass-filter) !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) #urlbar:hover .urlbar-input-container,
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark) #searchbar:hover {
+    background: var(--gg-toolbar-glass-hover) !important;
+  }
+
+  /* The old dark URL outline would add a second contour to the material.
+   * Keep the native blue focus outline; remove only the resting grey ring. */
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-url="true"][data-golden-gate-color-scheme="dark"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)
+  #urlbar:not([focused]) .urlbar-input-container::after {
+    border-color: transparent !important;
+  }
+
+  /* Horizontal tab cards only. Preserve the selected tab's stronger surface,
+   * native group underline and pinned-tab spacing; no extra stacking layer. */
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-tabs="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)
+  #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab > .tab-stack > .tab-background {
+    background: var(--gg-toolbar-glass-tab-inactive) !important;
+    border-color: var(--gg-toolbar-glass-border) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow) !important;
+    backdrop-filter: var(--gg-toolbar-glass-filter) !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-tabs="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)
+  #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:hover > .tab-stack > .tab-background {
+    background: var(--gg-toolbar-glass-tab-hover) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow-hover) !important;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-glass-tabs="true"]:not([customizing]):not(#gg-toolbar-glass):not(#gg-toolbar-glass-priority):not(#gg-toolbar-glass-dark)
+  #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+    background: var(--gg-toolbar-glass-tab-selected) !important;
+    box-shadow: var(--gg-toolbar-glass-shadow-hover) !important;
+  }
+}

@@ -1,0 +1,39 @@
+/* Glasses 2: Glisse Glass Regular, DARK TOOLBAR ONLY.
+ * Source: https://github.com/0kzh/glisse at
+ * 91ea5e93786588b57c952ba28add1a4192caecc0 (src/styles.css, src/glass.tsx).
+ * MIT, Copyright (c) 2026 Kelvin Zhang. See LICENSE.
+ * Dark refinement: translucent body, broad soft reflections and a single
+ * top light, not concentric outlines. CSS material, not the refraction runtime.
+ */
+@media (forced-colors: none) {
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-color-scheme="dark"]:not([customizing]):not([data-golden-gate-home-layout]):not(#gg-toolbar-glass),
+  :root[data-golden-gate-home-layout="lock-screen"][data-gg-home-glass="true"]:is(.darkWallpaper, [data-gg-home-scheme="dark"]:not(.lightWallpaper)):not(#gg-toolbar-glass) {
+    /* A flat toolbar has little detail to blur. Broad reflections give the
+     * material depth without pretending to sample the page or desktop. */
+    --gg-toolbar-glass:
+      radial-gradient(ellipse at 18% 0%, rgb(255 255 255 / .14), transparent 68%),
+      radial-gradient(ellipse at 100% 100%, rgb(215 225 245 / .045), transparent 64%),
+      rgb(85 85 90 / .22);
+    --gg-toolbar-glass-hover:
+      radial-gradient(ellipse at 32% 0%, rgb(255 255 255 / .21), transparent 72%),
+      radial-gradient(ellipse at 100% 100%, rgb(215 225 245 / .065), transparent 64%),
+      rgb(105 105 112 / .30);
+    --gg-toolbar-glass-pressed:
+      radial-gradient(ellipse at 45% 10%, rgb(255 255 255 / .17), transparent 72%),
+      rgb(85 85 92 / .34);
+    --gg-toolbar-glass-filter: blur(12px) brightness(1.1) saturate(1.65);
+    --gg-toolbar-glass-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .14),
+      0 2px 5px rgb(0 0 0 / .22);
+    --gg-toolbar-glass-shadow-hover:
+      inset 0 1px 0 rgb(255 255 255 / .22),
+      0 2px 6px rgb(0 0 0 / .26);
+    --gg-toolbar-glass-border: transparent;
+    --gg-toolbar-glass-tab-inactive: var(--gg-toolbar-glass);
+    --gg-toolbar-glass-tab-hover: var(--gg-toolbar-glass-hover);
+    --gg-toolbar-glass-tab-selected:
+      radial-gradient(ellipse at 25% 0%, rgb(255 255 255 / .21), transparent 72%),
+      radial-gradient(ellipse at 100% 100%, rgb(215 225 245 / .065), transparent 64%),
+      rgb(120 120 128 / .48);
+  }
+}

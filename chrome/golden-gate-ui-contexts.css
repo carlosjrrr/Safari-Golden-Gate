@@ -1,0 +1,185 @@
+/* Extend the approved Glisse-inspired Context Menu to Firefox chrome UI.
+ * Reuse golden-gate-context-glass.css tokens and native command targets.
+ * MIT, Copyright (c) 2026 Kelvin Zhang. See LICENSE.
+ */
+@media (forced-colors: none) {
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface) {
+    --panel-background-color: var(--gg-context-surface) !important;
+    --panel-text-color: var(--gg-context-ink) !important;
+    --panel-border-radius: 20px !important;
+    --panel-border-color: transparent !important;
+    --gg-context-card-background: linear-gradient(135deg, rgb(255 255 255 / .11), rgb(255 255 255 / .025)), var(--gg-context-surface);
+    --gg-context-card-shadow: inset 0 0 0 .5px var(--gg-context-edge), 0 12px 40px var(--gg-context-shadow);
+    --gg-context-card-filter: var(--gg-context-filter);
+    --gg-context-card-padding: 6px;
+    background: transparent !important;
+    color: var(--gg-context-ink) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > :is(menuitem, menu) {
+    min-height: 32px !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > :is(menuitem, menu):not([disabled="true"]):is(:hover, [_moz-menuactive="true"]) {
+    background: var(--gg-context-highlight) !important;
+    color: var(--gg-context-ink) !important;
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > :is(menuitem, menu)[disabled="true"] {
+    opacity: .38 !important;
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > menuseparator {
+    display: none !important;
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > menu::after {
+    background-image: url("assets/icons/macos-chevron-right.svg") !important;
+    fill: currentColor !important;
+  }
+  menupopup[data-gg-context-surface="macos"] > menu:-moz-locale-dir(rtl)::after {
+    transform: scaleX(-1);
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
+    appearance: none !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin-inline-end: 6px !important;
+    -moz-context-properties: fill !important;
+    fill: currentColor !important;
+    filter: none !important;
+  }
+  menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface)
+  > menuitem[checked]:not([checked="false"]) > .menu-icon {
+    content: url("assets/icons/macos-checkmark.svg") !important;
+  }
+}
+
+/* The main ellipsis menu uses the same single card and row finish as context
+ * menus in BOTH palettes. Keep PanelMultiView, its animation and commands. */
+@media (forced-colors: none) {
+  #appMenu-popup:not(#gg-menu-card):not(#gg-menu-priority):not(#gg-menu-dark):not(#gg-menu-surface) {
+    --panel-background-color: var(--gg-dialog-surface) !important;
+    --panel-text-color: var(--gg-dialog-ink) !important;
+    --panel-border-radius: 20px !important;
+    --panel-border-color: transparent !important;
+    --panel-padding: 0px !important;
+    --panel-box-shadow: none !important;
+    --gg-app-menu-frost: none;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--gg-dialog-ink) !important;
+
+    &::part(content) {
+      background: linear-gradient(135deg, rgb(255 255 255 / .11), rgb(255 255 255 / .025)), var(--gg-dialog-surface) !important;
+      color: var(--gg-dialog-ink) !important;
+      border: 0 solid transparent !important;
+      border-radius: 20px !important;
+      padding: 0 !important;
+      box-shadow: inset 0 0 0 .5px var(--gg-dialog-edge), 0 12px 40px var(--gg-context-shadow, rgb(0 0 0 / .12)) !important;
+      backdrop-filter: var(--gg-app-menu-frost) !important;
+    }
+    & :is(panelview, .panel-subview-body, .panel-header, .panel-viewcontainer, .panel-viewstack) {
+      background: transparent !important;
+      color: inherit !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    & panelview { padding: 6px !important; }
+    & :is(toolbarseparator, menuseparator) { display: none !important; }
+    & .subviewbutton:not(.toolbaritem-combined-buttons):not(.subviewbutton-back):not(.toolbaritem-combined-buttons > .subviewbutton) {
+      min-height: 32px !important;
+      padding: 6px 12px !important;
+      border: 0 !important;
+      border-radius: 14px !important;
+      background-color: transparent !important;
+      color: inherit !important;
+      box-shadow: none !important;
+    }
+    & .subviewbutton:not(.toolbaritem-combined-buttons):not(.toolbaritem-combined-buttons > .subviewbutton):not([disabled]):is(:hover, :focus-visible, [_moz-menuactive="true"]) {
+      background-color: var(--gg-dialog-hover) !important;
+      color: var(--gg-dialog-ink) !important;
+    }
+
+    /* Signed-in account: the wrapper is layout only. The real account button
+     * owns the highlight; its text and avatar must not paint a second card. */
+    & #appMenu-fxa-status2 {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    & #appMenu-fxa-label2 {
+      min-height: 32px !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 6px 12px !important;
+      border-radius: 14px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    & #appMenu-fxa-label2:not([disabled]):is(:hover, :focus-visible, [_moz-menuactive="true"]) { background: var(--gg-dialog-hover) !important; }
+    & #appMenu-fxa-label2 :is(vbox, label, .toolbarbutton-badge-stack, .toolbarbutton-icon) {
+      background-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    /* The signed-in wrapper loses Firefox's combined-buttons class. Give it
+     * the same outer inset as the other menu rows, without another surface. */
+    & #appMenu-fxa-status2[fxastatus="signedin"] {
+      margin-inline: 8px !important;
+      min-width: 0 !important;
+    }
+    & #appMenu-fxa-status2[fxastatus="signedin"] > #appMenu-fxa-label2 {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+    }
+
+    /* Match the ordinary row's text inset; keep the existing 24px native
+     * zoom actions, percentage and 5px gaps in a single centered 32px row. */
+    & #appMenu-zoom-controls {
+      box-sizing: border-box !important;
+      margin-inline: 8px !important;
+      padding: 4px 12px !important;
+      min-height: 32px !important;
+      align-items: center !important;
+    }
+    & #appMenu-zoom-controls > label {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    & #appMenu-zoom-controls > toolbarbutton {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 auto !important;
+    }
+    & #appMenu-zoom-controls > .subviewbutton-iconic { padding: 0 !important; }
+  }
+  :root[data-golden-gate-liquid-glass="true"]
+  #appMenu-popup:not(#gg-menu-card):not(#gg-menu-priority):not(#gg-menu-dark):not(#gg-menu-surface) {
+    --gg-app-menu-frost: blur(12px) saturate(1.5);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-golden-gate-liquid-glass="true"]
+  #appMenu-popup:not(#gg-menu-card):not(#gg-menu-priority):not(#gg-menu-dark):not(#gg-menu-surface) {
+    --gg-app-menu-frost: none;
+  }
+}

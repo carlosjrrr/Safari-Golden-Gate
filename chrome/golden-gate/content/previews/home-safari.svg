@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="288" viewBox="0 0 536 288">
+  <rect width="536" height="288" fill="#e5e5e7"/>
+  <g font-family="system-ui,sans-serif" fill="#3a3a3c">
+    <text x="60" y="38" font-size="13" font-weight="650">Atalhos</text>
+    <g fill="#fff">
+      <rect x="60" y="50" width="40" height="40" rx="11"/><rect x="112" y="50" width="40" height="40" rx="11"/>
+      <rect x="164" y="50" width="40" height="40" rx="11"/><rect x="216" y="50" width="40" height="40" rx="11"/>
+      <rect x="268" y="50" width="40" height="40" rx="11"/><rect x="320" y="50" width="40" height="40" rx="11"/>
+      <rect x="372" y="50" width="40" height="40" rx="11"/><rect x="424" y="50" width="40" height="40" rx="11"/>
+    </g>
+    <g font-size="20" font-weight="600" text-anchor="middle">
+      <text x="80" y="78" fill="#007aff">G</text><text x="132" y="78" fill="#ff3b30">▶</text>
+      <text x="184" y="78">W</text><text x="236" y="78" fill="#007aff">f</text>
+      <text x="288" y="78" fill="#ff9500">a</text><text x="340" y="78" fill="#5856d6">Y</text>
+      <text x="392" y="78">C</text><text x="444" y="78" fill="#34c759">M</text>
+    </g>
+    <text x="60" y="135" font-size="13" font-weight="650">Vistos recentemente</text>
+    <g fill="#fff"><rect x="60" y="147" width="196" height="42" rx="12"/><rect x="268" y="147" width="196" height="42" rx="12"/></g>
+    <g fill="#e5e5ea"><rect x="73" y="159" width="20" height="20" rx="6"/><rect x="281" y="159" width="20" height="20" rx="6"/></g>
+    <g fill="#8e8e93"><rect x="103" y="160" width="105" height="4" rx="2"/><rect x="103" y="171" width="65" height="3" rx="1.5"/><rect x="311" y="160" width="105" height="4" rx="2"/><rect x="311" y="171" width="65" height="3" rx="1.5"/></g>
+    <text x="60" y="221" font-size="13" font-weight="650">Widgets</text>
+    <g fill="#fff"><rect x="60" y="232" width="126" height="70" rx="13"/><rect x="199" y="232" width="126" height="70" rx="13"/><rect x="338" y="232" width="126" height="70" rx="13"/></g>
+  </g>
+</svg>

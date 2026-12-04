@@ -219,16 +219,16 @@
 }
 
 /*
- * Correct ThemeCore's centred URL text origin.
- * Resting text occupies the middle half; focus expands it from the left.
+ * Keep the displayed address at the beginning of the available input box.
+ * Do not centre long addresses or move their origin when focusing the field.
  */
 #urlbar #urlbar-input {
-	left: 10% !important;
+	left: 0 !important;
 	right: auto !important;
-	width: 80% !important;
+	width: 100% !important;
 	transform: translateY(-50%) !important;
-	text-align: center !important;
-	transition: left 200ms ease, width 200ms ease !important;
+	text-align: left !important;
+	transition: none !important;
 }
 
 #urlbar[focused] #urlbar-input {

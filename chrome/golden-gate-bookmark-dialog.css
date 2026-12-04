@@ -1,0 +1,306 @@
+/* Glisse Input, Button and Checkbox finishes adapted to native Firefox XUL.
+ * MIT, Copyright (c) 2026 Kelvin Zhang. See LICENSE.
+ * Keep the native editor, folder picker, keyboard handling and bookmark data.
+ * These dialog tokens can be reused by subsequent Golden Gate panels.
+ */
+@media (forced-colors: none) {
+  :root {
+    --gg-dialog-surface: #fff;
+    --gg-dialog-ink: rgb(0 0 0 / .88);
+    --gg-dialog-muted: rgb(60 60 67 / .65);
+    --gg-dialog-edge: rgb(0 0 0 / .08);
+    --gg-dialog-field: #f2f2f7;
+    --gg-dialog-field-edge: rgb(0 0 0 / .1);
+    --gg-dialog-hover: rgb(60 60 67 / .09);
+    --gg-dialog-check: rgb(0 0 0 / .1);
+    --gg-dialog-accent: #007aff;
+    --gg-dialog-danger: #ff3b30;
+    --gg-dialog-field-frost: none;
+  }
+  :root[data-golden-gate-color-scheme="dark"] {
+    --gg-dialog-surface: #282828;
+    --gg-dialog-ink: #fff;
+    --gg-dialog-muted: rgb(235 235 245 / .65);
+    --gg-dialog-edge: rgb(255 255 255 / .08);
+    --gg-dialog-field: #3a3a3c;
+    --gg-dialog-field-edge: rgb(0 0 0 / .2);
+    --gg-dialog-hover: rgb(235 235 245 / .13);
+    --gg-dialog-check: rgb(255 255 255 / .1);
+  }
+  :root[data-golden-gate-liquid-glass="true"] {
+    --gg-dialog-surface: rgb(255 255 255 / .88);
+    --gg-dialog-field: rgb(252 252 252 / .5);
+    --gg-dialog-field-frost: blur(3px) brightness(1) saturate(1.95);
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-color-scheme="dark"] {
+    --gg-dialog-surface: rgb(40 40 40 / .92);
+    --gg-dialog-field: rgb(110 110 110 / .35);
+    --gg-dialog-field-frost: blur(3px) brightness(1.1) saturate(1.7);
+  }
+
+  /* Paint only the native rounded content slot, not a second rectangular host. */
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) {
+    --panel-background-color: var(--gg-dialog-surface) !important;
+    --panel-text-color: var(--gg-dialog-ink) !important;
+    --panel-border-radius: revert !important;
+    --panel-border-color: var(--gg-dialog-edge) !important;
+    --panel-box-shadow: none !important;
+    --panel-padding: 8px !important;
+    /* Keep native popup geometry: no fixed width, min/max width or radius.
+     * Frost only the input controls, not a second outer compositing surface. */
+    --gg-dialog-frost: none;
+    color: var(--gg-dialog-ink) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(.panel-header, .panel-subview-body, #editBookmarkPanelContent, #editBookmarkPanelBottomContent, .panel-footer) {
+    background: transparent !important;
+    color: inherit !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) .panel-header {
+    padding: 12px 14px 6px !important;
+  }
+  #editBookmarkPanel .panel-header h1 {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) .panel-subview-body {
+    padding: 6px 14px 12px !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) #editBookmarkPanelContent {
+    padding: 0 !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(toolbarseparator, menuseparator, #editBookmarkHeaderSeparator) {
+    display: none !important;
+  }
+  #editBookmarkPanelContent > label { color: var(--gg-dialog-muted) !important; }
+
+  /* The folder row must align two equal-height controls, not their baselines. */
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  hbox:is(.editBMPanel_folderRow, .editBMPanel_tagsRow) {
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(input, #editBMPanel_folderMenuList) {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--gg-dialog-field-edge) !important;
+    border-radius: 16px !important;
+    background: var(--gg-dialog-field) !important;
+    color: var(--gg-dialog-ink) !important;
+    font-size: inherit !important;
+    box-shadow: none !important;
+    backdrop-filter: var(--gg-dialog-field-frost) !important;
+    outline: none !important;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(input, #editBMPanel_folderMenuList):focus-visible {
+    outline: 2px solid var(--gg-dialog-accent) !important;
+    outline-offset: 2px !important;
+  }
+  #editBookmarkPanel input::placeholder { color: var(--gg-dialog-muted) !important; }
+  #editBookmarkPanel #editBMPanel_folderMenuList .menulist-label-box {
+    position: relative !important;
+    align-items: center !important;
+    padding: 0 !important;
+    padding-inline-end: 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+  #editBookmarkPanel #editBMPanel_folderMenuList .menulist-label-box::after {
+    inset-inline-end: 0 !important;
+    color: var(--gg-dialog-ink) !important;
+  }
+
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) button {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--personal-action-secondary-background) !important;
+    color: var(--gg-dialog-ink) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    transform: none !important;
+    scale: none !important;
+    font-size: inherit !important;
+    text-shadow: none !important;
+    transition: background-color 120ms ease;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) button:not([disabled]):hover {
+    background-color: var(--personal-action-secondary-hover) !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) button:not([disabled]):active {
+    background-color: var(--personal-action-secondary-active) !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) #editBookmarkPanelDoneButton {
+    background: var(--gg-dialog-accent) !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) #editBookmarkPanelDoneButton:hover {
+    background: color-mix(in srgb, var(--gg-dialog-accent) 90%, white) !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) #editBookmarkPanelRemoveButton[data-l10n-id="bookmark-panel-remove"] {
+    background: var(--gg-dialog-danger) !important;
+    color: #fff !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) button > .button-box {
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(#editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander) {
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    padding: 0 !important;
+    align-self: center !important;
+    flex: 0 0 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(#editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander) > .button-box {
+    display: flex !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(#editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander) .button-icon {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) .panel-footer {
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 12px 0 0 !important;
+  }
+  #editBookmarkPanel #editBookmarkPanelBottomContent {
+    margin-block-start: 10px !important;
+    padding: 0 !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  :is(button, checkbox):focus-visible {
+    outline: 2px solid var(--gg-dialog-accent) !important;
+    outline-offset: 2px !important;
+  }
+  #editBookmarkPanel button[disabled] { opacity: .35 !important; }
+
+  #editBookmarkPanel #editBookmarkPanel_showForNewBookmarks {
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--gg-dialog-ink) !important;
+  }
+  #editBookmarkPanel #editBookmarkPanel_showForNewBookmarks .checkbox-check {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: var(--gg-dialog-check) !important;
+    box-shadow: inset 0 0 0 .5px var(--gg-dialog-edge) !important;
+    list-style-image: none !important;
+  }
+  #editBookmarkPanel #editBookmarkPanel_showForNewBookmarks[checked] .checkbox-check {
+    /* This background image must not depend on context-fill propagation. */
+    background: var(--gg-dialog-accent) url("assets/icons/macos-checkmark-white.svg") center / 14px 14px no-repeat !important;
+    box-shadow: none !important;
+  }
+  #editBookmarkPanel .checkbox-label { color: inherit !important; margin: 0 !important; }
+
+  /* A uniform folder list, with a highlight only on the hovered/selected row. */
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) #editBMPanel_folderMenuList menupopup {
+    --panel-background-color: var(--gg-dialog-surface) !important;
+    --panel-border-radius: revert !important;
+    --panel-border-color: var(--gg-dialog-edge) !important;
+    --gg-context-card-background: var(--gg-dialog-surface);
+    --gg-context-card-shadow: none;
+    --gg-context-card-padding: 6px;
+    --gg-context-card-filter: none;
+    color: var(--gg-dialog-ink) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: var(--panel-border-radius) !important;
+    box-shadow: none !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark) menupopup > menuitem {
+    min-height: 32px !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+  }
+  #editBookmarkPanel:not(#gg-dialog):not(#gg-dialog-priority):not(#gg-dialog-dark)
+  menupopup > menuitem:is(:hover, [_moz-menuactive="true"]) {
+    background: var(--gg-dialog-hover) !important;
+  }
+}
+
+/* Only the bookmark editor defines --gg-dialog-frost. Preserve other panels. */
+slot[part="content"] {
+  backdrop-filter: var(--gg-dialog-frost, var(--gg-app-menu-frost, none)) !important;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-golden-gate-liquid-glass="true"] {
+    --gg-dialog-surface: #fff;
+    --gg-dialog-field: #f2f2f7;
+    --gg-dialog-field-frost: none;
+  }
+  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-color-scheme="dark"] {
+    --gg-dialog-surface: #282828;
+    --gg-dialog-field: #3a3a3c;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #editBookmarkPanel :is(input, button) { transition: none !important; scale: none !important; }
+}

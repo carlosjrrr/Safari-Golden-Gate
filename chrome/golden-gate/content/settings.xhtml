@@ -10,28 +10,81 @@
     <script src="settings.js" defer="defer"></script>
   </head>
   <body>
-    <main>
+    <div class="settings-shell">
+      <aside class="settings-sidebar" aria-label="Configurações do Golden Gate">
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-name">Safari Golden Gate</span>
+          <span class="sidebar-brand-caption">Configurações do tema</span>
+        </div>
+        <nav class="settings-navigation" role="tablist" aria-label="Seções das configurações" aria-orientation="vertical">
+          <button id="nav-appearance" class="settings-nav-item" type="button" role="tab" aria-controls="panel-appearance" aria-selected="true" tabindex="0" title="Aparência">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" /><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none" /></svg>
+            <span class="settings-nav-label">Aparência</span>
+          </button>
+          <button id="nav-home" class="settings-nav-item" type="button" role="tab" aria-controls="panel-home" aria-selected="false" tabindex="-1" title="Tela inicial">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 7-6a2.25 2.25 0 0 1 3 0l7 6M5.75 8.25V19a1.25 1.25 0 0 0 1.25 1.25h3v-6h4v6h3A1.25 1.25 0 0 0 18.25 19V8.25" /></svg>
+            <span class="settings-nav-label">Tela inicial</span>
+          </button>
+          <button id="nav-glass" class="settings-nav-item" type="button" role="tab" aria-controls="panel-glass" aria-selected="false" tabindex="-1" title="Liquid Glass">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2.5 3.5-7 7.5-7 11.25a7 7 0 0 0 14 0C19 10.5 14.5 6.5 12 3ZM8.5 14.5a3.5 3.5 0 0 0 3.5 3.5" /></svg>
+            <span class="settings-nav-label">Liquid Glass</span>
+          </button>
+          <button id="nav-context" class="settings-nav-item" type="button" role="tab" aria-controls="panel-context" aria-selected="false" tabindex="-1" title="Cliques e menus">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 2 16 4-5 5.5-.5ZM11 14l4 7M16 4h4M18 2v4" /></svg>
+            <span class="settings-nav-label">Cliques e menus</span>
+          </button>
+          <button id="nav-updates" class="settings-nav-item" type="button" role="tab" aria-controls="panel-updates" aria-selected="false" tabindex="-1" title="Atualizações">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.75 10a8 8 0 1 0-1.3 6.7M20 4v6h-6M12 8v8m-3-3 3 3 3-3" /></svg>
+            <span class="settings-nav-label">Atualizações</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <a id="portfolio-link" class="portfolio-link" href="https://portfolio-junior-martins.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfólio de Junior Martins — abre em nova aba" title="Portfólio de Junior Martins — abre em nova aba">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" /><ellipse cx="12" cy="12" rx="3.5" ry="8.25" /><path d="M3.75 12h16.5" /></svg>
+            <span class="settings-nav-label">Meu portfólio<span class="portfolio-author">Junior Martins</span></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="portfolio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          </a>
+        </div>
+      </aside>
+      <main id="settings-content">
       <header>
         <div class="title-row">
           <h1>Safari Golden Gate</h1>
-          <nav class="author-links" aria-label="Links do autor">
-            <a class="author-link" aria-label="Portfólio — link em breve" aria-disabled="true" title="Portfólio — link em breve">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>
-            </a>
-            <a class="author-link github-link" aria-label="GitHub — link em breve" aria-disabled="true" title="GitHub — link em breve">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
-            </a>
-          </nav>
         </div>
         <p class="intro">Os detalhes fazem a diferença. Escolha como o seu tema deve ser.</p>
       </header>
-      <section aria-labelledby="appearance-title">
+      <section id="panel-appearance" class="settings-panel" role="tabpanel" aria-labelledby="nav-appearance" tabindex="0">
         <div class="section-heading">
           <h2 id="appearance-title">Aparência</h2>
         </div>
         <div id="appearance-settings" class="settings-card"></div>
       </section>
-      <section class="updates-section" aria-labelledby="updates-title">
+      <section id="panel-home" class="settings-panel home-section" role="tabpanel" aria-labelledby="nav-home" tabindex="0" hidden="hidden">
+        <div class="section-heading">
+          <h2 id="home-title">Tela inicial</h2>
+          <p class="section-description">Escolha o tipo de tela inicial.</p>
+        </div>
+        <div id="home-settings"></div>
+        <div id="lock-options" hidden="hidden">
+          <h3 id="lock-options-title">Lock Screen</h3>
+          <div id="lock-settings" class="settings-card" role="group" aria-labelledby="lock-options-title"></div>
+        </div>
+      </section>
+      <section id="panel-glass" class="settings-panel glass-section" role="tabpanel" aria-labelledby="nav-glass" tabindex="0" hidden="hidden">
+        <div class="section-heading">
+          <h2 id="glass-title">Liquid Glass</h2>
+        </div>
+        <div id="glass-settings" class="settings-card"></div>
+      </section>
+      <section id="panel-context" class="settings-panel context-section" role="tabpanel" aria-labelledby="nav-context" tabindex="0" hidden="hidden">
+        <div class="section-heading"><h2 id="context-title">Cliques direitos e menus</h2></div>
+        <div id="context-settings" class="settings-card"></div>
+        <h3>Área vazia da página</h3>
+        <div id="context-page-settings" class="settings-card"></div>
+        <h3>Texto selecionado</h3>
+        <div id="context-selection-settings" class="settings-card"></div>
+      </section>
+      <section id="panel-updates" class="settings-panel updates-section" role="tabpanel" aria-labelledby="nav-updates" tabindex="0" hidden="hidden">
         <div class="section-heading">
           <h2 id="updates-title">Atualizações</h2>
           <p id="installed-version" class="update-version"></p>
@@ -45,6 +98,7 @@
       </section>
       <p id="status" role="status" aria-live="polite">Carregando configurações…</p>
       <footer>Suas escolhas ficam salvas neste perfil. Novas funções do tema aparecerão aqui.</footer>
-    </main>
+      </main>
+    </div>
   </body>
 </html>

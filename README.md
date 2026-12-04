@@ -78,6 +78,8 @@
 |---|---|---|
 | 161 and later | 10 and 11 | Light and dark |
 
+Local checks use Firefox 161 on Windows 11. Windows 10 and future Firefox releases still need verification.
+
 Have a feature in mind? [Share your suggestion](../../issues/new). More improvements are on the way.
 
 <br>
@@ -95,7 +97,7 @@ Close Firefox, open `Safari-Golden-Gate-Setup.exe`, click **Continuar**, choose 
 <!-- ==================== OPTION 02: MANUAL INSTALLATION ==================== -->
 <h2 align="left">Prefer to install manually?</h2>
 
-1. Download and extract the [manual installation ZIP](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v1.1.0-chrome.zip). In Firefox, open `about:support` → **Profile Folder** → **Open Folder**, then close Firefox.
+1. Download and extract the [manual installation ZIP](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v2.0.0-chrome.zip). In Firefox, open `about:support` → **Profile Folder** → **Open Folder**, then close Firefox.
 2. Back up any existing `chrome` folder and `user.js`. Drag the project's `chrome` folder into your profile; the final path must be `chrome/userChrome.css`.
 3. Copy `configuration/user.js` into the profile. If `user.js` already exists, merge the supplied preferences instead of replacing it.
 4. For the theme menu and scripted features, run this command as administrator from the extracted project folder, then reopen Firefox:
@@ -132,7 +134,9 @@ Open **Firefox menu → Safari Golden Gate** to customize your theme:
 - **Use SF Pro:** switch between SF Pro and your original interface font.
 - **Follow Firefox appearance:** match Firefox's light, dark, or automatic appearance.
 - **Window controls:** choose macOS or Windows minimize, maximize, and close buttons.
-- **Update notifications:** enable daily GitHub release checks and get notified when a new theme version is available. Off by default; you can also check manually.
+- **Update notifications:** daily GitHub release checks are enabled by default. Turn them off or check manually whenever you prefer.
+
+Version 2.0 starts with Lock Screen, a small bold serif clock, your profile and one row of shortcuts. SF Pro, Firefox appearance matching, macOS controls, Liquid Glass and macOS menus are enabled; the URL bar starts at 218 px. Without a Firefox account, Lock Screen uses your local profile name and avatar, or a neutral placeholder when unavailable. Existing saved choices are preserved.
 
 Settings apply immediately and are saved for your profile. Updates are never installed automatically; **Check for updates** lets you open the new release and choose when to install it.
 

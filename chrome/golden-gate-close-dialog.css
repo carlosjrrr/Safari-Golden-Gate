@@ -1,0 +1,118 @@
+/* Glisse Button / Checkbox finish adapted to Firefox's native close prompt.
+ * MIT, Copyright (c) 2026 Kelvin Zhang. See LICENSE.
+ * Scoped to native closing confirmations marked by the settings controller.
+ * No website dialogs, close commands, warning preferences or sizes are changed.
+ */
+@import "golden-gate/content/sf-pro-faces.css";
+
+  @media (forced-colors: none) {
+    /* Exactly one painted surface: the existing native dialog container.
+     * Leave Firefox's width, padding, corner radius and overlay geometry alone. */
+    .dialogBox[data-golden-gate-close-dialog="true"] {
+      background: var(--gg-dialog-surface) !important;
+      color: var(--gg-dialog-ink) !important;
+      border-color: var(--gg-dialog-edge) !important;
+      box-shadow: none !important;
+    }
+  }
+  @media (forced-colors: none) {
+    :root#commonDialogWindow[data-golden-gate-close-dialog="true"]:not(#gg-close-surface):not(#gg-close-priority) {
+      /* Native shadow controls also consume these Firefox/ThemeCore tokens.
+       * Their internal !important rules take precedence over external ::part. */
+      --theme-primary-color: var(--gg-dialog-accent) !important;
+      --theme-primary-color-hover: color-mix(in srgb, var(--gg-dialog-accent) 88%, black) !important;
+      --theme-alt-color: #fff !important;
+      --gnome-menu-background: transparent !important;
+      --gnome-toolbar-color: var(--gg-dialog-ink) !important;
+      --gnome-button-active-background-alt: var(--gg-dialog-field) !important;
+      --gnome-button-active-background-alt-hover: var(--gg-dialog-hover) !important;
+      --gnome-button-active-background-alt-border: var(--gg-dialog-edge) !important;
+      --gnome-button-menulist-color: var(--gg-dialog-ink) !important;
+      --color-accent-primary: var(--gg-dialog-accent) !important;
+      --button-background-color-primary: var(--gg-dialog-accent) !important;
+      --button-text-color-primary: #fff !important;
+      --button-background-color: var(--gg-dialog-field) !important;
+      --button-text-color: var(--gg-dialog-ink) !important;
+      --in-content-page-background: transparent !important;
+      --background-color-canvas: transparent !important;
+      background: transparent !important;
+      color: var(--gg-dialog-ink, CanvasText) !important;
+      color-scheme: light;
+    }
+    :root[data-golden-gate-close-dialog="true"][data-golden-gate-color-scheme="dark"] {
+      color-scheme: dark;
+    }
+    :root[data-golden-gate-close-dialog="true"][data-golden-gate-font="sf-pro"] {
+      font-family: "Golden Gate SF Pro", "SF Pro Text", system-ui, sans-serif !important;
+      font-weight: 300;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog {
+      background: transparent !important;
+      color: inherit !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog::part(content-box) {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog::part(dialog-button) {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      min-height: 32px !important;
+      padding: 5px 12px !important;
+      border: 1px solid var(--gg-dialog-edge) !important;
+      border-radius: 999px !important;
+      background: var(--gg-dialog-field) !important;
+      color: var(--gg-dialog-ink) !important;
+      font-family: inherit !important;
+      font-weight: 400 !important;
+      box-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      text-shadow: none !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog::part(dialog-button):hover {
+      background: var(--gg-dialog-hover) !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog::part(golden-gate-close-primary) {
+      background: var(--gg-dialog-accent) !important;
+      border-color: transparent !important;
+      color: #fff !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog::part(golden-gate-close-primary):hover {
+      background: color-mix(in srgb, var(--gg-dialog-accent) 88%, black) !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #commonDialog::part(dialog-button):focus-visible,
+    :root[data-golden-gate-close-dialog="true"] #checkbox:focus-visible {
+      outline: 2px solid var(--gg-dialog-accent) !important;
+      outline-offset: 2px !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #checkbox {
+      align-items: center !important;
+      gap: 8px !important;
+      color: var(--gg-dialog-muted) !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #checkbox .checkbox-check {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      width: 20px !important;
+      min-width: 20px !important;
+      height: 20px !important;
+      margin: 0 !important;
+      border: 0 !important;
+      border-radius: 6px !important;
+      background: var(--gg-dialog-check) !important;
+      box-shadow: inset 0 0 0 .5px var(--gg-dialog-edge) !important;
+      list-style-image: none !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] #checkbox[checked] .checkbox-check {
+      background: var(--gg-dialog-accent) url("assets/icons/macos-checkmark-white.svg") center / 14px 14px no-repeat !important;
+      box-shadow: none !important;
+    }
+    :root[data-golden-gate-close-dialog="true"] .checkbox-label {
+      color: inherit !important;
+      margin: 0 !important;
+    }
+  }

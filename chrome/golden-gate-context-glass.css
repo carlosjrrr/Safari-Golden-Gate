@@ -1,0 +1,214 @@
+/* Glisse ContextMenu visual adapted to Firefox's native XUL menu.
+ * MIT, Copyright (c) 2026 Kelvin Zhang. See LICENSE.
+ * https://github.com/0kzh/glisse (src/styles.css: menu card and menu rows).
+ * CSS frost/reflections only; no React refraction runtime or page capture.
+ * Native commands, popup positioning, scrolling and keyboard handling stay intact.
+ */
+@media (forced-colors: none) {
+  :root[data-golden-gate-context-style="macos"] {
+    --gg-context-surface: #fff;
+    --gg-context-filter: none;
+    --gg-context-pill-background: #fff;
+    --gg-context-pill-filter: none;
+    --gg-context-pill-shadow: 0 1px 3px rgb(0 0 0 / .08);
+    --gg-context-ink: rgb(0 0 0 / .88);
+    --gg-context-edge: rgb(0 0 0 / .08);
+    --gg-context-shadow: rgb(25 25 35 / .12);
+    --gg-context-highlight: rgb(60 60 67 / .09);
+  }
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-color-scheme="dark"] {
+    --gg-context-surface: #282828;
+    --gg-context-pill-background: #3a3a3c;
+    --gg-context-pill-shadow: 0 1px 3px rgb(0 0 0 / .3);
+    --gg-context-ink: #fff;
+    --gg-context-edge: rgb(255 255 255 / .08);
+    --gg-context-shadow: rgb(0 0 0 / .38);
+    --gg-context-highlight: rgb(235 235 245 / .13);
+  }
+
+  /* macOS layout is independent of frost. Turning Liquid Glass off must
+   * not switch the Context Menu back to its old layout. */
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-glass-context-menu="true"] {
+    --gg-context-surface: rgb(255 255 255 / .88);
+    --gg-context-filter: blur(12px) saturate(1.5);
+    --gg-context-pill-background: var(--gg-toolbar-glass, #fff);
+    --gg-context-pill-filter: var(--gg-toolbar-glass-filter, none);
+    --gg-context-pill-shadow: var(--gg-toolbar-glass-shadow, 0 1px 3px rgb(0 0 0 / .08));
+  }
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-glass-context-menu="true"][data-golden-gate-color-scheme="dark"] {
+    --gg-context-surface: rgb(40 40 40 / .92);
+  }
+
+  /* A single painted card: the native host must not add a second rectangle. */
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  :is(#contentAreaContextMenu, #contentAreaContextMenu menupopup) {
+    --panel-background-color: var(--gg-context-surface) !important;
+    --panel-text-color: var(--gg-context-ink) !important;
+    --panel-border-radius: 20px !important;
+    --panel-border-color: transparent !important;
+    --gg-context-card-background: linear-gradient(135deg, rgb(255 255 255 / .11), rgb(255 255 255 / .025)), var(--gg-context-surface);
+    --gg-context-card-shadow: inset 0 0 0 .5px var(--gg-context-edge), 0 12px 40px var(--gg-context-shadow);
+    --gg-context-card-filter: var(--gg-context-filter);
+    --gg-context-card-padding: 6px;
+    background: transparent !important;
+    color: var(--gg-context-ink) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu::part(content),
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu menupopup::part(content) {
+    background: linear-gradient(135deg, rgb(255 255 255 / .11), rgb(255 255 255 / .025)), var(--gg-context-surface) !important;
+    color: var(--gg-context-ink) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 0 0 .5px var(--gg-context-edge), 0 12px 40px var(--gg-context-shadow) !important;
+    backdrop-filter: var(--gg-context-filter) !important;
+    padding: 6px !important;
+  }
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu :is(menuitem, menu):not(.menuitem-iconic-tooltip):not(#context-navigation > menuitem) {
+    min-height: 32px !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+  }
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu :is(menuitem, menu):not(.menuitem-iconic-tooltip):not(#context-navigation > menuitem):not([disabled="true"]):is(:hover, [_moz-menuactive="true"]) {
+    background: var(--gg-context-highlight) !important;
+    color: var(--gg-context-ink) !important;
+  }
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu :is(menuitem, menu)[disabled="true"] {
+    opacity: .38 !important;
+  }
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu .menu-iconic-left {
+    width: 20px !important;
+    margin-inline-end: 10px !important;
+  }
+  :root[data-golden-gate-context-style="macos"] #contentAreaContextMenu :is(menuitem, menu) image {
+    visibility: visible !important;
+  }
+  /* Same material as the toolbar, independent of its buttons-only switch. */
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu #context-navigation:not([hidden]) {
+    margin: 2px 12px 6px !important;
+    padding: 0 6px !important;
+    background: var(--gg-context-pill-background) !important;
+    border-color: transparent !important;
+    border-radius: var(--gg-pill-radius, 999px) !important;
+    box-shadow: var(--gg-context-pill-shadow) !important;
+    backdrop-filter: var(--gg-context-pill-filter) !important;
+  }
+  :root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #context-navigation > menuitem .menu-iconic-left {
+    margin: 0 !important;
+  }
+}
+
+/* No divider lines or empty separator slots in page context menus, including
+ * their submenus. Keep this layout choice when Liquid Glass is switched off. */
+:root[data-golden-gate-context-style="macos"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+#contentAreaContextMenu menuseparator {
+  display: none !important;
+}
+
+:root:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+#contentAreaContextMenu [data-gg-context-hidden="true"],
+:root[data-golden-gate-context-style="macos"][data-golden-gate-context-pill="false"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+#contentAreaContextMenu #context-navigation {
+  display: none !important;
+}
+
+/* Traditional mode keeps Firefox's original commands and order, without the
+ * macOS navigation capsule or the separator-free layout. */
+:root[data-golden-gate-context-style="traditional"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+#contentAreaContextMenu #context-navigation {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-golden-gate-context-style="traditional"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+#contentAreaContextMenu menuseparator {
+  margin: 4px 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--panel-separator-color, #8e8e93) !important;
+}
+:root[data-golden-gate-context-style="traditional"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+#contentAreaContextMenu menuseparator::before {
+  border: 0 !important;
+}
+
+/* Compact native spelling indicators. Only the macOS context-menu layout;
+ * retain checked states, commands and the traditional Firefox indicator. */
+:root[data-golden-gate-context-style="macos"]:not(#gg-spelling):not(#gg-spelling-priority):not(#gg-spelling-dark):not(#gg-spelling-layout)
+#contentAreaContextMenu :is(#spell-check-enabled, #spell-dictionaries-menu > menuitem) {
+  padding-inline-start: 8px !important;
+}
+:root[data-golden-gate-context-style="macos"]:not(#gg-spelling):not(#gg-spelling-priority):not(#gg-spelling-dark)
+#contentAreaContextMenu :is(#spell-check-enabled, #spell-dictionaries-menu > menuitem) > .menu-icon {
+  appearance: none !important;
+  display: block !important;
+  width: 14px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  margin-inline-end: 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  content: none !important;
+  visibility: hidden !important;
+  -moz-context-properties: fill !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  filter: none !important;
+}
+:root[data-golden-gate-context-style="macos"]:not(#gg-spelling):not(#gg-spelling-priority):not(#gg-spelling-dark)
+#contentAreaContextMenu :is(#spell-check-enabled, #spell-dictionaries-menu > menuitem)[checked]:not([checked="false"]) > .menu-icon {
+  content: url("assets/icons/macos-checkmark.svg") !important;
+  visibility: visible !important;
+}
+
+/* userChrome also styles the native shadow tree. Inherited tokens are scoped
+ * above to the page context menu; fallbacks preserve the theme's other menus.
+ * Native shadow rules take precedence over external ::part rules in Firefox. */
+.menupopup-arrowscrollbox {
+  background: var(--gg-context-card-background, transparent) !important;
+  box-shadow: var(--gg-context-card-shadow, none) !important;
+  backdrop-filter: var(--gg-context-card-filter, none) !important;
+  padding: var(--gg-context-card-padding, 4px) !important;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-glass-context-menu="true"] {
+    --gg-context-surface: #fff;
+    --gg-context-filter: none;
+  }
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-glass-context-menu="true"][data-golden-gate-color-scheme="dark"] {
+    --gg-context-surface: #282828;
+  }
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-glass-context-menu="true"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  #contentAreaContextMenu #context-navigation:not([hidden]) {
+    background: var(--gg-context-surface) !important;
+    backdrop-filter: none !important;
+  }
+  :root[data-golden-gate-context-style="macos"][data-golden-gate-glass-context-menu="true"]:not(#gg-context):not(#gg-context-priority):not(#gg-context-dark)
+  :is(#contentAreaContextMenu, #contentAreaContextMenu menupopup) {
+    --gg-context-card-filter: none;
+  }
+}

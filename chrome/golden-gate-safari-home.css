@@ -1,0 +1,301 @@
+/* Optional Safari Start Page composition, on Firefox's native Home document.
+ * Native shortcuts, customization, menus and widgets keep their own handlers.
+ * Glisse-inspired surfaces reuse Golden Gate's existing glass tokens.
+ */
+@import "golden-gate/content/sf-pro-faces.css";
+@import "golden-gate-lock-screen.css";
+
+@-moz-document url("about:newtab"), url("about:home") {
+  :root[data-golden-gate-home-layout]:not(#gg-home-page) {
+    --gg-home-background: #e5e5e7;
+    --gg-home-ink: #3a3a3c;
+    --gg-home-muted: #636366;
+    --gg-home-card: rgb(255 255 255 / .30);
+    --gg-home-card-hover: rgb(255 255 255 / .42);
+    --gg-home-solid: #f5f5f7;
+    --gg-home-solid-hover: #fff;
+    --gg-home-filter: blur(18px) saturate(145%);
+    --gg-home-shadow: 0 8px 26px rgb(24 31 45 / .16), inset 0 1px 0 rgb(255 255 255 / .58);
+    --gg-home-shadow-hover: 0 10px 30px rgb(24 31 45 / .21), inset 0 1px 0 rgb(255 255 255 / .72);
+    --gg-home-label-shadow: 0 1px 2px rgb(255 255 255 / .48);
+    --gg-home-edge: rgb(0 0 0 / .06);
+    --gg-home-accent: #007aff;
+    --gg-home-link: #005ecc;
+    --gg-home-shortcut-icon-size: 60px;
+    background-color: var(--gg-home-background) !important;
+    color: var(--gg-home-ink) !important;
+  }
+  :root[data-golden-gate-home-layout][data-gg-home-scheme="dark"]:not(#gg-home-page) {
+    color-scheme: dark !important;
+    --gg-home-background: #1c1c1e;
+  }
+  /* Firefox updates these root classes when wallpaper contrast changes.
+   * Wallpaper wins over browser appearance, including a light photo in dark mode. */
+  :root[data-golden-gate-home-layout]:is(.darkWallpaper, [data-gg-home-scheme="dark"]:not(.lightWallpaper)):not(#gg-home-page) {
+    --gg-home-ink: #f5f5f7;
+    --gg-home-muted: #d1d1d6;
+    --gg-home-card: rgb(18 24 38 / .27);
+    --gg-home-card-hover: rgb(25 32 48 / .39);
+    --gg-home-solid: #3a3a3c;
+    --gg-home-solid-hover: #48484a;
+    --gg-home-shadow: 0 8px 28px rgb(0 0 0 / .30), inset 0 1px 0 rgb(255 255 255 / .20);
+    --gg-home-shadow-hover: 0 10px 32px rgb(0 0 0 / .38), inset 0 1px 0 rgb(255 255 255 / .28);
+    --gg-home-label-shadow: 0 1px 3px rgb(0 0 0 / .58);
+    --gg-home-edge: rgb(255 255 255 / .08);
+    --gg-home-link: #8ac4ff;
+  }
+  :root[data-golden-gate-home-layout]:not(#gg-home-page),
+  :root[data-golden-gate-home-layout] body:not(#gg-home-page) {
+    --personal-liquid-glass: var(--gg-home-card) !important;
+    --personal-liquid-glass-hover: var(--gg-home-card-hover) !important;
+    --personal-liquid-glass-filter: var(--gg-home-filter) !important;
+    --personal-liquid-glass-shadow: var(--gg-home-shadow) !important;
+    --personal-liquid-glass-shadow-hover: var(--gg-home-shadow-hover) !important;
+  }
+  :root[data-golden-gate-home-layout][data-gg-home-font="sf-pro"] body {
+    font-family: "Golden Gate SF Pro", "SF Pro Text", system-ui, sans-serif !important;
+    font-weight: 300;
+  }
+  :root[data-golden-gate-home-layout][data-gg-home-glass="false"]:not(#gg-home-page) {
+    --gg-home-card: var(--gg-home-solid) !important;
+    --gg-home-card-hover: var(--gg-home-solid-hover) !important;
+    --gg-home-filter: none !important;
+    --gg-home-shadow: none !important;
+    --gg-home-shadow-hover: none !important;
+  }
+  :root[data-golden-gate-home-layout] body {
+    background-color: transparent !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.outer-wrapper, .nova-outer-wrapper) {
+    display: block !important;
+    padding: 72px 32px 80px !important;
+    min-height: 100vh !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.container.nova-enabled, .content-full-width, main.newtab-main) {
+    width: min(100%, 1000px) !important;
+    min-width: 0 !important;
+    max-width: 1000px !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.container.nova-enabled, .content-full-width) {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  :root[data-golden-gate-home-layout] :is(main.content-main, main.newtab-main) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 48px !important;
+    width: 100% !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.content-main > .content, .body-wrapper) {
+    order: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    display: block !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.search-wrapper, .search-area, .logo-and-wordmark, .logo-and-wordmark-wrapper, main.newtab-main > .non-collapsible-section) {
+    display: none !important;
+  }
+  :root[data-golden-gate-home-layout] [data-gg-home-shortcuts] {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.gg-home-heading, [data-gg-home-shortcuts] h2, [data-gg-home-shortcuts] .section-title, .widgets-title-heading h1) {
+    margin: 0 0 20px !important;
+    color: var(--gg-home-ink) !important;
+    font-size: 24px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -.035em !important;
+    text-align: start !important;
+    opacity: 1 !important;
+    text-shadow: var(--gg-home-label-shadow) !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    justify-content: start !important;
+    gap: 28px 20px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list-wrapper { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  :root[data-golden-gate-home-layout] .top-sites-list .top-site-outer {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 22px !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .top-site-button { display: block !important; padding: 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; }
+  :root[data-golden-gate-home-layout] .top-sites-list :is(.tile, .top-site-icon, .default-icon) {
+    border-radius: 22px !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .tile {
+    box-sizing: border-box !important;
+    width: 80px !important;
+    height: 80px !important;
+    margin: 0 auto 10px !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .tile .icon-stack {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 auto !important;
+    width: var(--gg-home-shortcut-icon-size) !important;
+    height: var(--gg-home-shortcut-icon-size) !important;
+    border-radius: inherit !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .tile :is(.icon-wrapper, .top-site-icon) {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: inherit !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .tile .top-site-icon {
+    inset: 0 !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .tile .icon-wrapper.letter-fallback::before {
+    font-size: 32px !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .tile .icon-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .title {
+    width: 100% !important;
+    margin: 0 !important;
+    color: var(--gg-home-ink) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+    text-shadow: var(--gg-home-label-shadow) !important;
+  }
+  :root[data-golden-gate-home-layout] .top-sites-list .title-label {
+    width: 100% !important;
+    min-height: 1.4em !important;
+    padding: 0 !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.top-site-outer .sponsored-label, .weather-forecast-widget, .weatherCard,
+    .widgets-container .widget, .nova-enabled .lists, .nova-enabled .focus-timer, .nova-enabled .weather-widget, .nova-enabled .clocks-widget) {
+    --newtab-text-primary-color: var(--gg-home-ink) !important;
+    --newtab-text-secondary-color: var(--gg-home-muted) !important;
+    --newtab-contextual-text-primary-color: var(--gg-home-ink) !important;
+    --newtab-contextual-text-secondary-color: var(--gg-home-muted) !important;
+    color: var(--gg-home-ink) !important;
+    text-shadow: var(--gg-home-label-shadow) !important;
+  }
+  :root[data-golden-gate-home-layout] .nova-enabled .weather-widget .forecast-row .forecast-row-items li {
+    color: var(--gg-home-ink) !important;
+  }
+  #gg-home-recent {
+    order: 1 !important;
+    min-width: 0;
+    width: 100%;
+  }
+  #gg-home-recent .gg-home-section-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  #gg-home-recent .gg-home-history {
+    appearance: none; border: 0; padding: 6px 0; border-radius: 8px;
+    background: transparent !important; color: var(--gg-home-link) !important; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  #gg-home-recent .gg-home-history:hover { text-decoration: underline; }
+  #gg-home-recent .gg-home-empty {
+    margin: 0; padding: 30px 24px; border-radius: 24px;
+    color: var(--gg-home-muted) !important; font-size: 14px;
+  }
+  #gg-home-recent .gg-home-recent-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  #gg-home-recent .gg-home-recent-grid li { min-width: 0; }
+  #gg-home-recent .gg-home-recent-link {
+    display: flex; align-items: center; gap: 12px; min-height: 86px; padding: 16px;
+    box-sizing: border-box; border-radius: 20px;
+    color: var(--gg-home-ink) !important; text-decoration: none;
+  }
+  /* One painted glass surface per card, using the same material as shortcuts. */
+  :root[data-golden-gate-home-layout] :is(.top-site-outer .tile, .gg-home-recent-link, .gg-home-empty, .gg-home-widgets-message) {
+    background: var(--personal-liquid-glass) !important;
+    border: 0 !important;
+    box-shadow: var(--personal-liquid-glass-shadow) !important;
+    backdrop-filter: var(--personal-liquid-glass-filter) !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.top-site-button:hover .tile, .top-site-button:focus-visible .tile, .gg-home-recent-link:hover, .gg-home-recent-link:focus-visible) {
+    background: var(--personal-liquid-glass-hover) !important;
+    box-shadow: var(--personal-liquid-glass-shadow-hover) !important;
+  }
+  #gg-home-recent .gg-home-recent-icon {
+    display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 11px;
+    background: color-mix(in srgb, var(--gg-home-link) 10%, transparent); color: var(--gg-home-link) !important; font-size: 20px; font-weight: 600;
+  }
+  #gg-home-recent .gg-home-recent-image {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  #gg-home-recent .gg-home-recent-copy { min-width: 0; }
+  #gg-home-recent :is(.gg-home-recent-title, .gg-home-recent-host) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #gg-home-recent .gg-home-recent-title { color: var(--gg-home-ink) !important; font-size: 13px; font-weight: 500; }
+  #gg-home-recent .gg-home-recent-host { margin-top: 5px; color: var(--gg-home-muted) !important; font-size: 11px; }
+  #gg-home-recent :is(a, button):focus-visible { outline: 2px solid var(--gg-home-accent); outline-offset: 4px; }
+  #gg-home-widgets-empty { order: 2 !important; width: 100%; }
+  #gg-home-widgets-empty .gg-home-widgets-message { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border-radius: 24px; color: var(--gg-home-muted) !important; }
+  #gg-home-widgets-empty p { margin: 0; font-size: 14px; }
+  #gg-home-widgets-empty button { appearance: none !important; min-height: 32px !important; padding: 5px 14px !important; border: 0 !important; border-radius: 999px !important; background: var(--gg-home-accent) !important; color: #fff !important; font: inherit; font-size: 13px; cursor: pointer; box-shadow: none !important; }
+  #gg-home-widgets-empty button:focus-visible { outline: 2px solid var(--gg-home-accent); outline-offset: 4px; }
+  :root[data-golden-gate-home-layout] :is(.widgets-wrapper, .widgets-section-container) {
+    order: 2 !important; position: static !important; width: 100% !important; max-width: none !important; margin: 0 !important;
+  }
+  :root[data-golden-gate-home-layout] .content-main > .content-full-width { order: 2 !important; }
+  :root[data-golden-gate-home-layout][data-gg-home-glass="false"] :is(.top-site-outer .tile, .weather-forecast-widget, .nova-enabled .lists, .nova-enabled .focus-timer, .nova-enabled .weather-widget, .nova-enabled .clocks-widget, .widgets-container .widget) {
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    background: var(--personal-liquid-glass) !important;
+  }
+  :root[data-golden-gate-home-layout] :is(.sidebar-inline-start, .sidebar-inline-end) { order: 3 !important; position: static !important; inset: auto !important; width: 100% !important; }
+  :root[data-golden-gate-home-layout] .widgets-sidebar { position: static !important; inset: auto !important; width: 100% !important; max-width: none !important; }
+  :root[data-golden-gate-home-layout] :is(.sidebar-inline-start, .sidebar-inline-end):empty { display: none !important; }
+  @media (max-width: 900px) {
+    :root[data-golden-gate-home-layout] .top-sites-list { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    #gg-home-recent .gg-home-recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    :root[data-golden-gate-home-layout]:not(#gg-home-page) { --gg-home-shortcut-icon-size: 50px; }
+    :root[data-golden-gate-home-layout] :is(.outer-wrapper, .nova-outer-wrapper) { padding: 40px 24px 64px !important; }
+    :root[data-golden-gate-home-layout] .top-sites-list { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px 12px !important; }
+    :root[data-golden-gate-home-layout] .top-sites-list .tile { width: 64px !important; height: 64px !important; border-radius: 18px !important; }
+  }
+  @media (max-width: 460px) {
+    :root[data-golden-gate-home-layout] .top-sites-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    #gg-home-recent .gg-home-recent-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :root[data-golden-gate-home-layout]:not(#gg-home-page) {
+      --gg-home-card: var(--gg-home-solid) !important;
+      --gg-home-card-hover: var(--gg-home-solid-hover) !important;
+      --gg-home-filter: none !important;
+      --gg-home-shadow: none !important;
+      --gg-home-shadow-hover: none !important;
+    }
+  }
+  @media (forced-colors: active) {
+    :root[data-golden-gate-home-layout]:not(#gg-home-page) {
+      --gg-home-background: Canvas !important; --gg-home-card: Canvas !important; --gg-home-card-hover: Canvas !important;
+      --gg-home-ink: CanvasText !important; --gg-home-muted: CanvasText !important; --gg-home-edge: ButtonBorder;
+      --gg-home-accent: LinkText !important; --gg-home-link: LinkText !important;
+      --gg-home-label-shadow: none !important; --gg-home-filter: none !important;
+      --gg-home-shadow: none !important; --gg-home-shadow-hover: none !important;
+    }
+  }
+}
