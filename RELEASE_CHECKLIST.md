@@ -2,7 +2,7 @@
 
 The project tree has been cleaned for the next release. This is a publication checklist, not a claim that every target platform has been tested.
 
-## Version 2.0.0 — before publishing
+## Version 2.0.0 — release verification
 
 - [x] Align runtime and installer source version metadata to 2.0.0; document the new defaults and signed-out profile fallback.
 - [x] Test fresh-profile defaults, saved-choice preservation, native settings navigation, local identity fallback and clock behavior using isolated fixtures.
@@ -15,10 +15,13 @@ The project tree has been cleaned for the next release. This is a publication ch
 - [ ] Repeat a successful live GitHub release check when the anonymous API limit permits it.
 - [ ] Review final README previews, installer/UAC behavior and Windows compatibility before publication.
 - [x] Owner authorized publishing version 2.0.0 to the official GitHub repository on 2026-12-04.
-- [ ] Verify the stable v2.0.0 GitHub release, latest endpoint and downloadable EXE/ZIP/checksums after publication.
+- [x] Published the stable v2.0.0 GitHub release on 2026-12-04, marked it latest, and downloaded/verified the EXE, manual ZIP and checksum manifest against their SHA-256 hashes.
+- [x] Confirmed the unmodified 1.1.0 update core recognizes actual published 2.0.0 release metadata, notifies enabled users once and respects saved opt-outs. Metadata was fetched with the publishing CLI; the legacy client's transport was mocked, not a successful anonymous API test.
 - [ ] Submit the updated store entry separately after approval; it is not part of this GitHub-only publication request.
 
 ### Cleanup and remaining release cautions
+
+Published release: https://github.com/carlosjrrr/Safari-Golden-Gate/releases/tag/v2.0.0 (runtime source commit `e2d4a44c851c50282c4df75b9cd62489fcadc487`). Publication does not remotely activate notifications for existing installations: version 1.1 had them disabled by default. Enabled clients discover stable releases at their next daily check or via the manual check button; updates are not installed automatically. No FirefoxCSS store submission was made in this GitHub-only publication.
 
 Six unreferenced presentation images and three obsolete 1.1.0 release artifacts were removed from the project (8,996,978 bytes), with recovery copies kept outside it. All 182 remaining chrome files are reachable. Optional wallpapers, tests, licenses and source files are intentional; screenshots, wallpaper libraries and test fixtures are not included in the EXE or manual ZIP. A dead cross-document CSS selector was also removed.
 
