@@ -12,10 +12,13 @@ Publication and verification history. Automated checks do not prove every target
 - [x] Exercise the native update UI with matching 2.1.0 and simulated newer metadata, enabled default and anonymous request options in a disposable profile.
 - [x] Generate the matching manual ZIP and checksum manifest; compare every runtime payload file against the source and the publication worktree.
 - [x] Pass 24 native adaptive-colour cases and an end-to-end run with signed ATBC 4.4.1, including light/dark page colours, opt-out, reset and extension removal.
-- [ ] Push the approved presentation and current runtime to the official repository and publish stable v2.1.0 as latest.
-- [ ] Download the published EXE, ZIP and manifest and verify their SHA-256 hashes; verify update discovery from 2.0.0.
+- [x] Push the approved presentation and current runtime to the official main/presentation branches and publish stable v2.1.0 as latest.
+- [x] Download the GitHub-hosted EXE, ZIP and manifest and verify their SHA-256 hashes and installer version 2.1.0.0. Verify that the unchanged 2.0.0 checker discovers actual published 2.1.0 metadata, respects opt-outs and notifies once per version; legacy transport was mocked.
+- [x] Make a successful anonymous live GitHub request from isolated Firefox 162.0.1 and verify the native UI reports current version 2.1.0; also exercise its simulated newer-release notification.
 
 Prepared artifacts: `Safari-Golden-Gate-Setup.exe` (37,072,384 bytes, SHA-256 `80f465ac55e595fc36619ac62b92b989b4adf883f32cca5aeac3f1dd2c4279bf`) and `Safari-Golden-Gate-v2.1.0-chrome.zip` (490,678 bytes, SHA-256 `9fd4c07d6d0358aa8c70937ba7f84365d4c5c2b5810165f07a7d150a843506ea`). Both contain runtime 2.1.0; media and authoring dependencies are not installer payloads. Personal profiles and Windows fonts were not modified.
+
+Published on 2026-12-17: https://github.com/carlosjrrr/Safari-Golden-Gate/releases/tag/v2.1.0. The tag points to runtime source commit `518d30ffd12d5756b58e0b1ea75359c7b524767e`. The approved README, images and motion are now on main as well as the presentation branch linked from the store. Existing notifications discover the release at the next allowed daily/manual check; publication does not force a remote installation or override user opt-outs.
 
 ## Version 2.0.0 — release verification
 
