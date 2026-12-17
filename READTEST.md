@@ -1,5 +1,5 @@
 <!-- Presentation draft. The published README is intentionally unchanged.
-     Original screenshots are preserved without edits; the new motion leads the video content.
+     Original screenshots are preserved without edits.
      Feature and installation copy is being reviewed in this draft.
      This draft describes the current project, not a newly published release. -->
 
@@ -20,22 +20,10 @@
 
 <br><br>
 
-<!-- First video: the approved 20-second Safox motion.
-     Local preview plays this MP4 inline. On publication, replace this linked
-     poster with its GitHub-hosted attachment URL to enable GitHub's inline player. -->
-
-[![Watch the Safox Golden Gate film — Liquid Glass, interfaces, Spotlight and home layouts](assets/readtest/safox-motion-poster.jpg)](assets/videos/safox-golden-gate-motion.mp4)
-
-<br><br>
-
-<p align="center"><sub>YOUR INTERFACE</sub></p>
-
-<h2 align="center">One theme.<br>Three ways to see it.</h2>
-
 <h3 align="center">Focus · Safari</h3>
 
 <p align="center">
-  <img src="assets/readtest/interface-focus-safari-light-dark.png" width="100%" alt="Focus interface without a fixed URL bar, with the Safari home layout. Original screenshots combined: light on the left, dark on the right.">
+  <img src="assets/readtest/interface-focus-safari-light-dark-trimmed.png" width="100%" alt="Focus interface without a fixed URL bar, with the Safari home layout. Original screenshots combined: light on the left, dark on the right.">
 </p>
 
 <br>
@@ -43,7 +31,7 @@
 <h3 align="center">Horizon · Lock Screen</h3>
 
 <p align="center">
-  <img src="assets/readtest/interface-horizon-lock-light-dark.png" width="100%" alt="Horizon compact interface with its URL bar, with the Lock Screen clock and profile. Original screenshots combined: light on the left, dark on the right.">
+  <img src="assets/readtest/interface-horizon-lock-light-dark-trimmed.png" width="100%" alt="Horizon compact interface with its URL bar, with the Lock Screen clock and profile. Original screenshots combined: light on the left, dark on the right.">
 </p>
 
 <br>
@@ -51,15 +39,14 @@
 <h3 align="center">Cupertino · Lock Screen &amp; Shortcuts</h3>
 
 <p align="center">
-  <img src="assets/readtest/interface-cupertino-lock-shortcuts-light-dark.png" width="100%" alt="Cupertino interface with the URL above the tabs, with the Lock Screen clock, shortcuts and profile. Original screenshots combined: light on the left, dark on the right.">
+  <img src="assets/readtest/interface-cupertino-lock-shortcuts-light-dark-trimmed.png" width="100%" alt="Cupertino interface with the URL above the tabs, with the Lock Screen clock, shortcuts and profile. Original screenshots combined: light on the left, dark on the right.">
 </p>
 
 <br><br>
 
-- SF Pro interface font.
-- Three window control styles: macOS, Windows and jr ligths.
-- Reorganized right-click menus with clearer actions and grouping.
-- macOS-style menus and pop-ups.
+<p align="center">
+  <img src="assets/readtest/feature-cards-apple-v1.png" width="100%" alt="Four feature cards: SF Pro typography; macOS, Windows and jr ligths window controls; clearer right-click actions and grouping; consistent macOS-style menus and pop-ups.">
+</p>
 
 <br><br>
 
@@ -84,12 +71,6 @@
 </p>
 
 <br><br>
-
-<h1 align="center">Make your everyday browser<br>feel extraordinary.</h1>
-
-<p align="center">
-  Keep the Firefox you love. Change the way it feels.
-</p>
 
 <h2 align="center">One app. Your new Firefox.</h2>
 
