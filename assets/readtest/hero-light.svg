@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="350" viewBox="0 0 1440 350" role="img" aria-labelledby="title desc">
+  <title id="title">Still Firefox. Nothing like before.</title>
+  <desc id="desc">An editorial headline for Safox Golden Gate, with a blue-to-violet accent on the second line.</desc>
+  <defs>
+    <linearGradient id="ink" x1="260" y1="0" x2="1180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#007aff"/>
+      <stop offset=".55" stop-color="#5060de"/>
+      <stop offset="1" stop-color="#9251c9"/>
+    </linearGradient>
+  </defs>
+  <g text-anchor="middle" font-family="SF Pro Display, Inter, Segoe UI, Arial, sans-serif">
+    <text x="720" y="55" fill="#6e6e73" font-size="17" font-weight="600" letter-spacing="3">A NEW PERSPECTIVE ON FIREFOX</text>
+    <text x="720" y="173" fill="#1d1d1f" font-size="105" font-weight="650" letter-spacing="-5">Still Firefox.</text>
+    <text x="720" y="287" fill="url(#ink)" font-size="105" font-weight="650" letter-spacing="-5">Nothing like before.</text>
+  </g>
+</svg>

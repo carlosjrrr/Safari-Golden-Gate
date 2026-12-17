@@ -1,134 +1,134 @@
-<!-- ==================== INTRODUCTION: OFFICIAL LOGO ==================== -->
-<p align="center">
-  <img src="assets/branding/safari-golden-gate-fox-v1.png" width="128" alt="Golden Gate fox logo with sunglasses and a laptop">
-</p>
-
-<!-- ==================== INTRODUCTION: THEME NAME ==================== -->
-<h3 align="center">Safari Golden Gate</h3>
-
-<!-- ==================== VIDEO: SAFOX GOLDEN GATE 2 ==================== -->
-
-https://github.com/user-attachments/assets/492753ae-f86d-4da4-a688-bcb9e7e7f0df
-
 <br>
 
-<!-- ==================== INTRODUCTION: MAIN DESCRIPTION ==================== -->
-
-<p align="left">
-  A highly refined, premium CSS theme that transforms Firefox into an experience inspired by modern macOS Safari—preserving everything that makes Firefox powerful while bringing together functionality, beauty, and speed.
+<p align="center">
+  <img src="assets/readtest/safox-liquid-glass-lockup.png" width="760" alt="Safox em vidro líquido premium — imagem original fornecida pelo autor do projeto">
 </p>
 
-<br>
-
-<!-- ==================== HOME PREVIEWS: LIGHT AND DARK ==================== -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readtest/hero-dark.svg">
+  <img src="assets/readtest/hero-light.svg" width="100%" alt="Still Firefox. Nothing like before.">
+</picture>
 
 <p align="center">
-  <img
-    src="assets/images/safari-home-light-dark.png"
-    alt="Safari home: light appearance on the left and dark appearance on the right"
-    width="100%">
+  A macOS-inspired Firefox theme. Liquid Glass, thoughtful controls,<br>
+  and a browser that feels a little more like you.
 </p>
 
 <p align="center">
-  <img
-    src="assets/images/lock-screen-light-dark.png"
-    alt="Lock Screen: light appearance on the left and dark appearance on the right"
-    width="100%">
+  <a href="https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-Setup.exe"><strong>Get Safox for Windows ↗</strong></a>
+</p>
+
+<br><br>
+
+<!-- First video: the approved 20-second Safox motion.
+     Local preview plays this MP4 inline. On publication, replace this linked
+     poster with its GitHub-hosted attachment URL to enable GitHub's inline player. -->
+
+[![Watch the Safox Golden Gate film — Liquid Glass, interfaces, Spotlight and home layouts](assets/readtest/safox-motion-poster.jpg)](assets/videos/safox-golden-gate-motion.mp4)
+
+<br><br>
+
+<p align="center"><sub>YOUR INTERFACE</sub></p>
+
+<h2 align="center">One theme.<br>Three ways to see it.</h2>
+
+<h3 align="center">Focus · Safari</h3>
+
+<p align="center">
+  <img src="assets/readtest/interface-focus-safari-light-dark.png" width="100%" alt="Focus interface without a fixed URL bar, with the Safari home layout. Original screenshots combined: light on the left, dark on the right.">
+</p>
+
+<br>
+
+<h3 align="center">Horizon · Lock Screen</h3>
+
+<p align="center">
+  <img src="assets/readtest/interface-horizon-lock-light-dark.png" width="100%" alt="Horizon compact interface with its URL bar, with the Lock Screen clock and profile. Original screenshots combined: light on the left, dark on the right.">
+</p>
+
+<br>
+
+<h3 align="center">Cupertino · Lock Screen &amp; Shortcuts</h3>
+
+<p align="center">
+  <img src="assets/readtest/interface-cupertino-lock-shortcuts-light-dark.png" width="100%" alt="Cupertino interface with the URL above the tabs, with the Lock Screen clock, shortcuts and profile. Original screenshots combined: light on the left, dark on the right.">
+</p>
+
+<br><br>
+
+- SF Pro interface font.
+- Three window control styles: macOS, Windows and jr ligths.
+- Reorganized right-click menus with clearer actions and grouping.
+- macOS-style menus and pop-ups.
+
+<br><br>
+
+<h2 align="center">Colour follows your curiosity.</h2>
+
+<p align="center">
+  Your toolbar takes on the colours of the page, while keeping the Golden Gate glass.<br>
+  Works with <a href="https://addons.mozilla.org/en-US/firefox/addon/adaptive-tab-bar-colour/"><strong>Adaptive Tab Bar Color ↗</strong></a>.
+</p>
+
+<!-- Real toolbar crops from the project's end-to-end test with the signed
+     ATBC extension installed in a disposable profile. No simulated palette. -->
+<p align="center">
+  <img src="assets/readtest/adaptive-colors-atbc.png" width="100%" alt="Actual Safox toolbars with Adaptive Tab Bar Color enabled: pale green from a light demo page, and deep blue from a dark demo page.">
+</p>
+
+<p align="center"><sub>Actual Firefox captures with ATBC on two local demo pages.</sub></p>
+
+<p align="center">
+  Install the extension, then enable <strong>Cores adaptativas (ATBC)</strong><br>
+  in <strong>Safari Golden Gate → Aparência</strong>.
+</p>
+
+<br><br>
+
+<h1 align="center">Make your everyday browser<br>feel extraordinary.</h1>
+
+<p align="center">
+  Keep the Firefox you love. Change the way it feels.
+</p>
+
+<h2 align="center">One app. Your new Firefox.</h2>
+
+<p align="center">
+  <a href="https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-Setup.exe"><strong>Download the Windows installer (.exe) ↗</strong></a>
 </p>
 
 <p align="center">
-  <img
-    src="assets/images/lock-screen-shortcuts-light-dark.png"
-    alt="Lock Screen with shortcuts: light appearance on the left and dark appearance on the right"
-    width="100%">
+  <strong>The recommended way to install or update Golden Gate.</strong><br>
+  The app handles the theme files and required configuration for you.
 </p>
 
-<br>
-
-<!-- ==================== ABOUT THE PROJECT: ORIGIN AND INSPIRATION ==================== -->
-
-<p align="left">
-  This project was created to improve the look and feel of the Firefox interface.<br>
-  It was inspired by the <a href="https://github.com/vinceliuice/WhiteSur-firefox-theme">WhiteSur Firefox Theme</a>.
-</p>
+1. Close Firefox and open the installer. Click **Continuar**.
+2. Choose your Firefox profile and the optional SF Pro font. Click **Instalar** and approve the setup prompt.
+3. Reopen Firefox. Customize everything in **Firefox menu → Safari Golden Gate**.
 
 <br>
 
-<!-- ==================== HIGHLIGHT: DESIRE AND ADDITIONAL FEATURES ==================== -->
+<details>
+<summary>Prefer to install manually? Use the ZIP.</summary>
 
-<h1 align="left">After this, the default just won't feel like enough.</h1>
+1. Download and extract the [manual package](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v2.0.0-chrome.zip).
+2. Open `about:support` → **Profile Folder → Open Folder**, then close Firefox.
+3. Copy `chrome` into that profile. Copy `configuration/user.js`, or merge its preferences if your profile already has a `user.js`. The result must be `chrome/userChrome.css`.
+4. From the extracted package, open **Windows PowerShell as administrator** and run the included setup for the theme menu and scripted features:
 
-<!-- ==================== LIST: ADDITIONAL FEATURES ==================== -->
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\configuration\install-settings-windows.ps1
+```
 
-- Consistent buttons throughout the interface.
-- Cleaner Bookmarks, Library, and Settings views.
-- Subtle animations that respect reduced-motion preferences.
-- A stable, organized layout from the very first launch.
+Reopen Firefox. For SF Pro, manual installation uses fonts already installed on your computer.
 
-<br>
+[Full manual guide](installer/MANUAL-INSTALL.md)
 
-<!-- ==================== SECTION: THEME MENU ==================== -->
-<h1 align="left">Make it yours.</h1>
+</details>
 
-Open **Firefox menu → Safari Golden Gate** to customize your theme:
-
-- **Use SF Pro:** switch between SF Pro and your original interface font.
-- **Follow Firefox appearance:** match Firefox's light, dark, or automatic appearance.
-- **Window controls:** choose macOS or Windows minimize, maximize, and close buttons.
-- **Update notifications:** daily GitHub release checks are enabled by default. Turn them off or check manually whenever you prefer.
-
-Version 2.0 starts with Lock Screen, a small bold serif clock, your profile and one row of shortcuts. SF Pro, Firefox appearance matching, macOS controls, Liquid Glass and macOS menus are enabled; the URL bar starts at 218 px. Without a Firefox account, Lock Screen uses your local profile name and avatar, or a neutral placeholder when unavailable. Existing saved choices are preserved.
-
-Settings apply immediately and are saved for your profile. Updates are never installed automatically; **Check for updates** lets you open the new release and choose when to install it.
-
-<br>
-
-<!-- ==================== SECTION: INSTALLATION ==================== -->
-<h1 align="left">Installation</h1>
-
-<!-- ==================== OPTION 01: AUTOMATIC INSTALLER ==================== -->
-<h2 align="left">Your new Firefox. One installer.</h2>
-
-**Recommended: use the EXE for automatic installation.**
-
-<h2 align="left"><a href="https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-Setup.exe">Download the Windows installer (.exe)</a></h2>
-
-Close Firefox, open `Safari-Golden-Gate-Setup.exe`, click **Continuar**, choose your profile, and click **Instalar**. Approve the administrator prompt, then reopen Firefox. Your previous theme is backed up automatically.
-
-<!-- ==================== OPTION 02: MANUAL INSTALLATION ==================== -->
-<h3 align="left">Prefer to install manually?</h3>
-
-Download the [manual ZIP](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v2.0.0-chrome.zip). Close Firefox, copy `chrome` into your profile, merge `configuration/user.js`, and follow the [short manual guide](installer/MANUAL-INSTALL.md) to enable the theme menu and restart Firefox. Back up existing files first.
-
-<br>
-
-<!-- ==================== ANIMATED THEME DEMONSTRATION ==================== -->
-<!-- 20px rounded corners are embedded in every GIF frame for GitHub compatibility. -->
+<br><br>
 
 <p align="center">
-  <img
-    src="assets/images/safari-golden-gate-home-demo-rounded-20.gif"
-    alt="Animated demonstration of Safari Golden Gate in Firefox"
-    width="100%">
+  Enjoying Safox? Give us a <img src="assets/icons/star.svg" width="18" height="18" alt="star"> <strong>Star</strong> on GitHub.<br>
+  Found a bug? <a href="https://github.com/carlosjrrr/Safari-Golden-Gate/issues/new">Report it in Issues.</a>
 </p>
-
-<br>
-
-<!-- SUBHEADING: UNINSTALLING -->
-<h2 align="left">How to uninstall</h2>
-
-Close Firefox, remove the theme's `chrome` folder, and restore your previous `chrome` and `user.js` backups. Never delete your profile. For installer backups, follow `RESTORE.txt`; keep the shared loader if another profile uses Golden Gate. Reopen Firefox.
-
-<br>
-
-<!-- ==================== SECTION: SUGGESTIONS AND BUGS ==================== -->
-<h1 align="left">Suggestions and bug reports</h1>
-
-Found a bug or have an idea? [Open an Issue](../../issues/new). Your feedback helps shape our next updates.
-
-<br>
-
-<!-- ==================== SECTION: SUPPORT THE PROJECT ==================== -->
-<h1 align="left">Support the project</h1>
-
-Enjoying Golden Gate? Give this repository a <img src="assets/icons/star.svg" width="18" height="18" alt=""> **Star**. A little support goes a long way.
