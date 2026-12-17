@@ -9,11 +9,6 @@
   <img src="assets/readtest/safox-liquid-glass-lockup.png" width="760" alt="Safox em vidro líquido premium — imagem original fornecida pelo autor do projeto">
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readtest/hero-dark.svg">
-  <img src="assets/readtest/hero-light.svg" width="100%" alt="Still Firefox. Nothing like before.">
-</picture>
-
 <p align="center">
   A macOS-inspired Firefox theme. Liquid Glass, thoughtful controls,<br>
   and a browser that feels a little more like you.
