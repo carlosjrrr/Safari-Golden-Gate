@@ -111,7 +111,7 @@
 <details>
 <summary>Prefer to install manually? Use the ZIP.</summary>
 
-1. Download and extract the [manual package](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v2.0.0-chrome.zip).
+1. Download and extract the [manual package](https://github.com/carlosjrrr/Safari-Golden-Gate/releases/latest/download/Safari-Golden-Gate-v2.1.0-chrome.zip).
 2. Open `about:support` → **Profile Folder → Open Folder**, then close Firefox.
 3. Copy `chrome` into that profile. Copy `configuration/user.js`, or merge its preferences if your profile already has a `user.js`. The result must be `chrome/userChrome.css`.
 4. From the extracted package, open **Windows PowerShell as administrator** and run the included setup for the theme menu and scripted features:

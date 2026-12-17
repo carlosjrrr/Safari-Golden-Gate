@@ -1,6 +1,21 @@
 # Release checklist
 
-The project tree has been cleaned for the next release. This is a publication checklist, not a claim that every target platform has been tested.
+Publication and verification history. Automated checks do not prove every target platform or future Firefox release.
+
+## Version 2.1.0 — 2026-12-17
+
+- [x] Align runtime, Windows installer assembly/manifest, manual guide and README package links to 2.1.0.
+- [x] Validate 206 reachable files, including all 190 runtime chrome files, JS/module syntax, references and absence of personal paths in distributable sources. Video-authoring dependencies are excluded from theme validation and packages.
+- [x] Pass 61 update-core checks, local/account profile identity, clock/timezone/visibility checks, optional font selection and all eight supplied font faces.
+- [x] Rebuild the EXE with all 146 isolated installer checks, including upgrades, rollback and profile-local optional fonts. Test the manual loader's fresh/repeat installs, conflict detection, running-browser guard and rollback.
+- [x] Recheck the real Firefox 162.0.1 interface on Windows 11: Horizon/Focus/Cupertino and Spotlight, 48 Split View cases, 12 private-window cases, all window-control styles/vertical tabs, native buttons, menu glass, panels/Library/PiP, Home/Lock Screen, context menus, close confirmations and the text-only VPN menu entry.
+- [x] Exercise the native update UI with matching 2.1.0 and simulated newer metadata, enabled default and anonymous request options in a disposable profile.
+- [x] Generate the matching manual ZIP and checksum manifest; compare every runtime payload file against the source and the publication worktree.
+- [x] Pass 24 native adaptive-colour cases and an end-to-end run with signed ATBC 4.4.1, including light/dark page colours, opt-out, reset and extension removal.
+- [ ] Push the approved presentation and current runtime to the official repository and publish stable v2.1.0 as latest.
+- [ ] Download the published EXE, ZIP and manifest and verify their SHA-256 hashes; verify update discovery from 2.0.0.
+
+Prepared artifacts: `Safari-Golden-Gate-Setup.exe` (37,072,384 bytes, SHA-256 `80f465ac55e595fc36619ac62b92b989b4adf883f32cca5aeac3f1dd2c4279bf`) and `Safari-Golden-Gate-v2.1.0-chrome.zip` (490,678 bytes, SHA-256 `9fd4c07d6d0358aa8c70937ba7f84365d4c5c2b5810165f07a7d150a843506ea`). Both contain runtime 2.1.0; media and authoring dependencies are not installer payloads. Personal profiles and Windows fonts were not modified.
 
 ## Version 2.0.0 — release verification
 

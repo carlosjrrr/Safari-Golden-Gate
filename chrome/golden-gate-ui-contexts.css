@@ -3,6 +3,12 @@
  * MIT, Copyright (c) 2026 Kelvin Zhang. See LICENSE.
  */
 @media (forced-colors: none) {
+  /* Ordinary dropdowns use the menu switch; actual right-click menus keep
+   * their own independent glass preference, including their submenus. */
+  menupopup[data-gg-menu-surface="true"] {
+    --gg-context-surface: var(--gg-dialog-surface);
+    --gg-context-filter: var(--gg-menu-filter);
+  }
   menupopup[data-gg-context-surface="macos"]:not(#gg-ui-context):not(#gg-ui-priority):not(#gg-ui-dark):not(#gg-ui-surface) {
     --panel-background-color: var(--gg-context-surface) !important;
     --panel-text-color: var(--gg-context-ink) !important;
@@ -172,13 +178,13 @@
     }
     & #appMenu-zoom-controls > .subviewbutton-iconic { padding: 0 !important; }
   }
-  :root[data-golden-gate-liquid-glass="true"]
+  :root[data-golden-gate-glass-menus="true"]
   #appMenu-popup:not(#gg-menu-card):not(#gg-menu-priority):not(#gg-menu-dark):not(#gg-menu-surface) {
     --gg-app-menu-frost: blur(12px) saturate(1.5);
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :root[data-golden-gate-liquid-glass="true"]
+  :root[data-golden-gate-glass-menus="true"]
   #appMenu-popup:not(#gg-menu-card):not(#gg-menu-priority):not(#gg-menu-dark):not(#gg-menu-surface) {
     --gg-app-menu-frost: none;
   }

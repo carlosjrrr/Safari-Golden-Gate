@@ -1,0 +1,97 @@
+/* Split View is one native pair, so paint one card, not two overlapping tab
+ * cards. Keep the tabs, their hit targets, group lines, icons and commands.
+ * The divider stays visible whether the native pair is active or inactive.
+ * Shared tokens retain Horizon/Focus/Cupertino, ATBC and glass preferences.
+ */
+@media (forced-colors: none) {
+  :root:not(#gg-split-card):not(#gg-split-material):not(#gg-split-priority):not(#gg-split-surface) #tabbrowser-tabs tab-split-view-wrapper:not([dragover-groupTarget]) {
+    --gg-split-background: var(--personal-inactive-tab-background);
+    --gg-split-shadow: var(--personal-control-shadow);
+    --gg-split-border: var(--personal-control-border);
+    --gg-split-filter: none;
+    position: relative;
+    isolation: isolate;
+    gap: 0 !important;
+
+    &:not([multiselected]) { outline: none !important; }
+    &[hasactivetab] { --gg-split-background: var(--personal-control-background); }
+    &:not([hasactivetab]):hover { --gg-split-background: var(--personal-inactive-tab-background-hover); }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      box-sizing: border-box;
+      border: 1px solid var(--gg-split-border);
+      border-radius: 12px;
+      background: var(--gg-split-background);
+      box-shadow: var(--gg-split-shadow);
+      backdrop-filter: var(--gg-split-filter);
+      pointer-events: none;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset-block: 6px;
+      inset-inline: calc(50% - .5px) auto;
+      width: 1px;
+      border-radius: 1px;
+      background: color-mix(in srgb, var(--personal-toolbar-icon-color) 25%, transparent);
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    & > .tabbrowser-tab {
+      z-index: 1;
+      & > .tab-stack { border: 0 !important; }
+      & > .tab-stack > .tab-background {
+        background: transparent !important;
+        border: 0 !important;
+        outline: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+    }
+  }
+
+  /* Native horizontal wrappers are inset above/below their tab stacks.
+   * Follow those native tokens so the shared surface matches a normal tab. */
+  :root:not(#gg-split-card):not(#gg-split-material):not(#gg-split-priority):not(#gg-split-surface) #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper:not([dragover-groupTarget]) {
+    &::before {
+      inset-block: calc(-1 * var(--tab-margin-block)) calc(-1 * var(--split-view-padding-block));
+      inset-inline: 1.5px;
+    }
+    &::after {
+      inset-block: calc(6px - var(--tab-margin-block)) calc(6px - var(--split-view-padding-block));
+    }
+  }
+
+  :root[data-golden-gate-glass-tabs="true"]:not(#gg-split-card):not(#gg-split-material):not(#gg-split-priority):not(#gg-split-surface) #tabbrowser-tabs tab-split-view-wrapper:not([dragover-groupTarget]) {
+    --gg-split-background: var(--gg-toolbar-glass-tab-inactive);
+    --gg-split-border: var(--gg-toolbar-glass-border);
+    --gg-split-shadow: var(--gg-toolbar-glass-shadow);
+    --gg-split-filter: var(--gg-toolbar-glass-filter);
+    &[hasactivetab] { --gg-split-background: var(--gg-toolbar-glass-tab-selected); }
+    &:not([hasactivetab]):hover { --gg-split-background: var(--gg-toolbar-glass-tab-hover); }
+  }
+
+  /* Narrow/collapsed vertical sidebars stack the pair; wide ones use columns.
+   * Match Firefox's own 211px container breakpoint, including expand-on-hover. */
+  :root:not(#gg-split-card):not(#gg-split-material):not(#gg-split-priority):not(#gg-split-surface) #tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper::after,
+  :root[sidebar-expand-on-hover]:not(#gg-split-card):not(#gg-split-material):not(#gg-split-priority):not(#gg-split-surface) #tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper::after {
+    inset-block: calc(50% - .5px) auto;
+    inset-inline: 6px;
+    width: auto;
+    height: 1px;
+  }
+  @container vertical-tabs-container (max-width: 210px) {
+    :root:not(#gg-split-card):not(#gg-split-material):not(#gg-split-priority):not(#gg-split-surface) #tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper::after {
+      inset-block: calc(50% - .5px) auto;
+      inset-inline: 6px;
+      width: auto;
+      height: 1px;
+    }
+  }
+}

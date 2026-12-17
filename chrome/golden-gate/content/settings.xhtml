@@ -21,6 +21,10 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" /><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none" /></svg>
             <span class="settings-nav-label">Aparência</span>
           </button>
+          <button id="nav-interface" class="settings-nav-item" type="button" role="tab" aria-controls="panel-interface" aria-selected="false" tabindex="-1" title="Interface">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3" /><path d="M3.5 9h17M9 9v11" /></svg>
+            <span class="settings-nav-label">Interface</span>
+          </button>
           <button id="nav-home" class="settings-nav-item" type="button" role="tab" aria-controls="panel-home" aria-selected="false" tabindex="-1" title="Tela inicial">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 7-6a2.25 2.25 0 0 1 3 0l7 6M5.75 8.25V19a1.25 1.25 0 0 0 1.25 1.25h3v-6h4v6h3A1.25 1.25 0 0 0 18.25 19V8.25" /></svg>
             <span class="settings-nav-label">Tela inicial</span>
@@ -58,6 +62,14 @@
           <h2 id="appearance-title">Aparência</h2>
         </div>
         <div id="appearance-settings" class="settings-card"></div>
+      </section>
+      <section id="panel-interface" class="settings-panel" role="tabpanel" aria-labelledby="nav-interface" tabindex="0" hidden="hidden">
+        <div class="section-heading">
+          <h2>Interface</h2>
+          <p class="section-description">Escolha sua barra. Seus sites, dados e atalhos continuam os mesmos.</p>
+        </div>
+          <div id="interface-settings"></div>
+          <p class="section-description">Na Focus e na Cupertino, Ctrl+K abre o Spotlight com o endereço atual. Esc fecha a pesquisa.</p>
       </section>
       <section id="panel-home" class="settings-panel home-section" role="tabpanel" aria-labelledby="nav-home" tabindex="0" hidden="hidden">
         <div class="section-heading">

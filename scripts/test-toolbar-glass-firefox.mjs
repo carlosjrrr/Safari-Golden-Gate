@@ -10,6 +10,9 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const firefox = process.argv[2];
+const adaptiveOnly = process.argv.includes('--adaptive-only');
+const splitPillOnly = process.argv.includes('--split-pill-only');
+const privateOnly = process.argv.includes('--private-only');
 if (!firefox || !fs.existsSync(firefox)) throw new Error("Pass firefox.exe as the first argument.");
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const qa = fs.mkdtempSync(path.join(os.tmpdir(), "golden-gate-toolbar-glass-qa-"));
@@ -19,6 +22,7 @@ fs.cpSync(path.join(project, "chrome"), path.join(profile, "chrome"), { recursiv
 // Capture the old appearance first, then load the new user sheet explicitly.
 const qaChrome = path.join(profile, "chrome/userChrome.css");
 let qaChromeContent = fs.readFileSync(qaChrome, "utf8").replace('@import "golden-gate-toolbar-glass.css";', "");
+if(privateOnly)qaChromeContent=fs.readFileSync(qaChrome,'utf8');
 if(process.argv.includes('--bookmark-baseline')) qaChromeContent=qaChromeContent.replace('@import "golden-gate-bookmark-dialog.css";', '');
 fs.writeFileSync(qaChrome, qaChromeContent);
 fs.writeFileSync(path.join(profile, "user.js"), fs.readFileSync(path.join(project, "configuration/user.js"), "utf8") +
@@ -35,6 +39,8 @@ const child = spawn(firefox, ["-headless", "-no-remote", "--marionette", "-profi
   windowsHide: true, stdio: "ignore", env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" },
 });
 child.on("error", error => console.error(error));
+let exited = false;
+child.on("exit", () => { exited = true; });
 let socket, owned = false, id = 0, buffer = Buffer.alloc(0);
 let fixtureServer;
 const pending = new Map();
@@ -82,7 +88,7 @@ try {
     if (await execute("return !!window.SafariGoldenGate;")) break;
     await sleep(250);
   }
-  if (!process.argv.includes("--context-only") && !process.argv.includes("--bookmarks-only") && !process.argv.includes("--translations-only") && !process.argv.includes("--native-panels-only") && !process.argv.includes("--close-dialog-only") && !process.argv.includes("--home-settings-only") && !process.argv.includes("--safari-home-only") && !process.argv.includes("--toolbar-divider-only")) {
+  if (!privateOnly && !splitPillOnly && !adaptiveOnly && !process.argv.includes("--interface-only") && !process.argv.includes("--controls-only") && !process.argv.includes("--menu-glass-only") && !process.argv.includes("--buttons-only") && !process.argv.includes("--context-only") && !process.argv.includes("--bookmarks-only") && !process.argv.includes("--translations-only") && !process.argv.includes("--native-panels-only") && !process.argv.includes("--close-dialog-only") && !process.argv.includes("--home-settings-only") && !process.argv.includes("--safari-home-only") && !process.argv.includes("--toolbar-divider-only")) {
   await execute('Services.prefs.setIntPref("layout.css.prefers-color-scheme.content-override", 1); window.gBrowser.addTab("about:blank", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() }); return true;');
   await sleep(700);
   const snapshot = () => execute(`
@@ -288,8 +294,169 @@ try {
     fs.writeFileSync(path.join(qa, "address-origin-" + scheme + ".png"), Buffer.from(png,"base64"));
   }
   }
-  if (process.argv.includes("--context-only") || process.argv.includes("--bookmarks-only") || process.argv.includes("--translations-only") || process.argv.includes("--native-panels-only")) await execute('const file=Services.dirsvc.get("ProfD", Components.interfaces.nsIFile); file.append("chrome"); file.append("golden-gate-toolbar-glass.css"); window.windowUtils.loadSheetUsingURIString(Services.io.newFileURI(file).spec, Components.interfaces.nsIDOMWindowUtils.USER_SHEET); return true;');
-  if (process.argv.includes('--toolbar-divider-only')) {
+  if (splitPillOnly || adaptiveOnly || process.argv.includes("--interface-only") || process.argv.includes("--context-only") || process.argv.includes("--bookmarks-only") || process.argv.includes("--translations-only") || process.argv.includes("--native-panels-only")) await execute('const file=Services.dirsvc.get("ProfD", Components.interfaces.nsIFile); file.append("chrome"); file.append("golden-gate-toolbar-glass.css"); window.windowUtils.loadSheetUsingURIString(Services.io.newFileURI(file).spec, Components.interfaces.nsIDOMWindowUtils.USER_SHEET); return true;');
+  if (privateOnly) {
+    const initialHandles=await command('WebDriver:GetWindowHandles');
+    const regularHandle=(initialHandles.value||initialHandles)[0];
+    const chromePaint=()=>execute(`const root=document.documentElement,c=e=>{if(!e)return null;const s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color,fill:s.fill,filter:s.filter,border:s.borderColor};},el=q=>c(document.querySelector(q));return {private:root.getAttribute('privatebrowsingmode'),dark:root.getAttribute('data-golden-gate-color-scheme'),nativeDark:window.matchMedia('(prefers-color-scheme:dark)').matches,nav:el('#nav-bar'),tabs:el('#TabsToolbar'),url:el('#urlbar .urlbar-input-container'),input:el('#urlbar-input'),reload:el('#reload-button .toolbarbutton-icon'),selected:el('.tabbrowser-tab[selected] .tab-background'),label:el('.tabbrowser-tab[selected] .tab-label'),sidebar:el('#sidebar-main')};`);
+    await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',1);return true;`);await sleep(650);
+    const regularBefore=await chromePaint();
+    await execute(`window.__ggPrivateQA=window.OpenBrowserWindow({private:true});return true;`);
+    for(let i=0;i<80;i++){if(await execute(`return !!window.__ggPrivateQA?.gBrowserInit?.delayedStartupFinished;`))break;await sleep(100);}
+    const handleReply=await command('WebDriver:GetWindowHandles'),handles=handleReply.value||handleReply;
+    await command('WebDriver:SwitchToWindow',{handle:handles.find(h=>h!==regularHandle)});
+    await command('Marionette:SetContext',{value:'content'});await command('WebDriver:Navigate',{url:'about:privatebrowsing'});await command('Marionette:SetContext',{value:'chrome'});
+    await execute(`window.gBrowser.addTrustedTab('about:privatebrowsing');return true;`);await sleep(250);
+    let privateCases=0;
+    for(const layout of ['horizon','focus','cupertino'])for(const scheme of [1,0])for(const glass of [true,false]) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('interface-layout','${layout}');window.SafariGoldenGate.write('liquid-glass',${glass});return true;`);await sleep(200);
+      const chrome=await chromePaint(),ink=scheme===1?'rgb(28, 28, 30)':'rgb(245, 245, 247)';
+      assert.equal(chrome.private,'temporary');assert.equal(chrome.nav.color,ink);assert.equal(chrome.input.color,ink);assert.equal(chrome.label.color,ink);assert.equal(chrome.reload.fill,ink);assert.equal(chrome.nav.background,scheme===1?'rgb(241, 236, 246)':'rgb(33, 27, 43)');
+      assert.equal(chrome.reload.filter,scheme===1?'brightness(0)':'brightness(0) invert(1)');
+      assert.equal(await execute(`return getComputedStyle(document.querySelector('#navigator-toolbox .titlebar-close .toolbarbutton-icon')).filter;`),'none','Traffic lights keep their actual colours');
+      assert.equal(await execute(`const {PrivateBrowsingUtils}=ChromeUtils.importESModule('resource://gre/modules/PrivateBrowsingUtils.sys.mjs');return PrivateBrowsingUtils.isWindowPrivate(window);`),true);
+      await command('Marionette:SetContext',{value:'content'});
+      const page=await execute(`const r=document.documentElement,s=getComputedStyle(r),b=getComputedStyle(document.body),h=document.querySelector('content-search-handoff-ui');return {classes:r.className,scheme:s.colorScheme,background:s.backgroundColor,text:b.color,tagline:getComputedStyle(document.querySelector('.nova-tagline')).color,link:getComputedStyle(document.querySelector('#private-browsing-myths')).color,search:{background:getComputedStyle(h).getPropertyValue('--content-search-handoff-ui-background-color').trim(),color:getComputedStyle(h).getPropertyValue('--content-search-handoff-ui-color').trim()},normalHome:!!document.querySelector('#gg-home-recent,.gg-lock-profile')};`);
+      assert.equal(page.classes,'private');assert.equal(page.scheme,scheme===1?'light':'dark');assert.equal(page.text,ink);assert.equal(page.tagline,ink);assert.equal(page.background,scheme===1?'rgb(245, 241, 250)':'rgb(33, 27, 43)');assert.equal(page.search.color,scheme===1?'#1c1c1e':'#f5f5f7');assert.equal(page.normalHome,false,'Private Browsing never receives normal-profile Home data');
+      if(process.argv.includes('--keep-qa')&&layout==='horizon'&&glass){const shot=await command('WebDriver:TakeScreenshot',{full:false});fs.writeFileSync(path.join(qa,'private-page-'+scheme+'.png'),Buffer.from(shot.value,'base64'));}
+      await command('Marionette:SetContext',{value:'chrome'});
+      if(layout!=='horizon'){
+        await command('WebDriver:PerformActions',{actions:[{type:'key',id:'private-shortcuts',actions:[{type:'keyDown',value:'\uE009'},{type:'keyDown',value:'k'},{type:'keyUp',value:'k'},{type:'keyUp',value:'\uE009'}]}]});await sleep(90);
+        assert.equal(await execute(`return document.documentElement.getAttribute('data-golden-gate-spotlight');`),'open');assert.equal((await chromePaint()).input.color,ink);
+        await command('WebDriver:PerformActions',{actions:[{type:'key',id:'private-shortcuts',actions:[{type:'keyDown',value:'\uE00C'},{type:'keyUp',value:'\uE00C'}]}]});
+      }
+      await execute(`window.PanelUI.show();return true;`);await sleep(250);
+      const menu=await execute(`const p=document.getElementById('appMenu-popup'),e=p.querySelector('.subviewbutton:not([hidden]) .toolbarbutton-text');return {state:p.state,ink:e?getComputedStyle(e).color:getComputedStyle(p).color};`);
+      assert.equal(menu.state,'open');assert.notEqual(menu.ink,'rgba(0, 0, 0, 0)');await execute(`window.PanelUI.hide();return true;`);await sleep(180);
+      if(layout==='horizon') {
+        await execute(`const b=[...document.querySelectorAll('.private-browsing-indicator-button')].find(e=>e.getBoundingClientRect().width>0);b.doCommand();return true;`);
+        for(let i=0;i<20;i++){if(await execute(`return document.getElementById('private-browsing-info-panel').state==='open';`))break;await sleep(100);}
+        const info=await execute(`const p=document.getElementById('private-browsing-info-panel');return {state:p.state,ink:getComputedStyle(p).color};`);
+        assert.equal(info.state,'open','Native private-information button retains its command');assert.equal(info.ink,scheme===1?'rgba(0, 0, 0, 0.88)':'rgb(255, 255, 255)');
+        await execute(`document.getElementById('private-browsing-info-panel').hidePopup();return true;`);
+      }
+      if(process.argv.includes('--keep-qa')&&glass){const png=await execute(`const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=window.innerWidth;c.height=110;c.getContext('2d').drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);fs.writeFileSync(path.join(qa,`private-toolbar-${layout}-${scheme}.png`),Buffer.from(png,'base64'));}
+      privateCases++;
+    }
+    await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',1);window.SafariGoldenGate.write('interface-layout','horizon');window.SafariGoldenGate.write('liquid-glass',true);return true;`);await sleep(180);
+    await command('WebDriver:SwitchToWindow',{handle:regularHandle});await sleep(650);
+    assert.deepEqual(await chromePaint(),regularBefore,'The ordinary browser window is visually unchanged');
+    assert.equal(await execute(`return getComputedStyle(document.documentElement).getPropertyValue('--gg-private-frame').trim();`),'','Private palette never matches normal browser windows');
+    await command('Marionette:SetContext',{value:'content'});await command('WebDriver:Navigate',{url:'about:privatebrowsing'});
+    assert.equal(await execute(`return getComputedStyle(document.documentElement).getPropertyValue('--gg-private-page-canvas').trim();`),'','Non-private warning page remains untouched');await command('Marionette:SetContext',{value:'chrome'});
+    console.log('PASS private-window palettes:',privateCases,'layout/palette/glass cases; native private mode, page, Spotlight, menus and normal-window isolation.');
+  } else if (splitPillOnly) {
+    await execute(`window.__ggSplitQAOriginal=window.gBrowser.selectedTab;window.__ggSplitQAa=window.gBrowser.addTrustedTab('about:blank');window.__ggSplitQAb=window.gBrowser.addTrustedTab('about:blank');window.gBrowser.addTabSplitView([window.__ggSplitQAa,window.__ggSplitQAb],{insertBefore:window.__ggSplitQAa,trigger:'menu_open'});window.gBrowser.selectedTab=window.__ggSplitQAa;return true;`);await sleep(250);
+    const pairPaint=()=>execute(`const w=window.__ggSplitQAa.splitview,r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height};},s=(e,p)=>{const c=getComputedStyle(e,p);return {rect:r(e),background:c.backgroundColor,image:c.backgroundImage,shadow:c.boxShadow,filter:c.backdropFilter,radius:c.borderRadius,position:c.position,content:c.content,opacity:c.opacity,border:c.border,borderWidths:[c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth],padding:c.padding,margin:c.margin,display:c.display,width:c.width,height:c.height,top:c.top};};return {active:w.hasAttribute('hasactivetab'),panes:window.gBrowser.activeSplitView?.tabs.length,wrapper:s(w),surface:s(w,'::before'),separator:s(w,'::after'),tabs:w.tabs.map(t=>({tab:s(t),stack:s(t.querySelector('.tab-stack')),background:s(t.querySelector('.tab-background'))})),spotlight:document.documentElement.hasAttribute('data-golden-gate-spotlight')};`);
+    await execute(`window.__ggLongTabTitle='Título completo que deve ser cortado no limite da guia sem reticências. '.repeat(8);for(const t of [window.__ggSplitQAOriginal,window.__ggSplitQAa,window.__ggSplitQAb])t.label=window.__ggLongTabTitle;return true;`);
+    let cases=0;
+    for(const layout of ['horizon','focus','cupertino'])for(const vertical of [false,true])for(const scheme of [1,0])for(const glass of [true,false]) {
+      await execute(`window.SafariGoldenGate.write('interface-layout','${layout}');Services.prefs.setBoolPref('sidebar.verticalTabs',${vertical});Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('liquid-glass',${glass});return true;`);await sleep(160);
+      for(const active of [true,false]) {
+        await execute(`window.gBrowser.selectedTab=window.${active?'__ggSplitQAa':'__ggSplitQAOriginal'};return true;`);await sleep(100);
+        const p=await pairPaint();assert.equal(p.active,active);assert.equal(p.separator.opacity,'1','Divider stays visible inside and outside Split View');
+        const titles=await execute(`return [window.__ggSplitQAOriginal,window.__ggSplitQAa,window.__ggSplitQAb].map(t=>{const l=t.querySelector('.tab-label'),s=getComputedStyle(l);return {overflow:s.textOverflow,whiteSpace:s.whiteSpace,clip:s.overflowX,complete:t.label===window.__ggLongTabTitle,html:l.outerHTML};});`);
+        for(const title of titles){assert.equal(title.overflow,'clip');assert.equal(title.clip,'hidden');assert.equal(title.whiteSpace,'nowrap');assert.equal(title.complete,true,'Full native title is preserved for tooltips and accessibility');}
+        assert.equal(p.spotlight,false,'Switching the native pair cannot open Spotlight');
+        assert.equal(p.wrapper.background,'rgba(0, 0, 0, 0)');assert.equal(p.surface.content,'""');assert.equal(p.surface.radius,'12px');assert.notEqual(p.surface.background,'rgba(0, 0, 0, 0)');
+        assert.ok(parseFloat(p.surface.width)>24&&parseFloat(p.surface.height)>20,'Shared native card has real area');
+        if(!vertical)assert.equal(p.surface.height,p.tabs[0].background.height,'Shared pill aligns to the original tab height');
+        assert.equal(p.panes,active?2:null);
+        for(const tab of p.tabs){assert.equal(tab.background.background,'rgba(0, 0, 0, 0)');assert.equal(tab.background.image,'none');assert.equal(tab.background.shadow,'none');assert.equal(tab.background.filter,'none');assert.deepEqual(tab.background.borderWidths,['0px','0px','0px','0px']);assert.deepEqual(tab.stack.borderWidths,['0px','0px','0px','0px'],'No second native divider');}
+        if(glass)assert.match(p.surface.filter,/blur\(/);else assert.equal(p.surface.filter,'none');
+        const stacked=p.tabs[1].tab.rect.y>p.tabs[0].tab.rect.y+2;
+        assert.equal(stacked?p.separator.height:p.separator.width,'1px');
+        if(process.argv.includes('--keep-qa')&&!vertical&&glass){const png=await execute(`const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=window.innerWidth;c.height=110;c.getContext('2d').drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);fs.writeFileSync(path.join(qa,`split-${layout}-${scheme}-${active}.png`),Buffer.from(png,'base64'));}
+        cases++;
+      }
+    }
+    // Switching either native member keeps the same capsule and visible line.
+    await execute(`Services.prefs.setBoolPref('sidebar.verticalTabs',false);window.SafariGoldenGate.write('interface-layout','horizon');return true;`);await sleep(150);
+    for(const member of ['__ggSplitQAa','__ggSplitQAb']){await execute(`window.gBrowser.selectedTab=window.${member};return true;`);await sleep(90);const p=await pairPaint();assert.equal(p.active,true);assert.equal(p.panes,2);assert.equal(p.separator.opacity,'1');}
+    // Native per-window theme updates (same consumer used by ATBC).
+    await execute(`const data={window:window.docShell.outerWindowID,theme:{id:'ATBC@EasonWong',accentcolor:'#18213b',toolbarColor:'#253559',textcolor:'#fff',toolbar_text:'#fff',tab_selected:'#3b517c',tab_text:'#fff'}};Services.obs.notifyObservers({wrappedJSObject:data},'lightweight-theme-styling-update');window.SafariGoldenGate.write('liquid-glass',true);return true;`);await sleep(650);
+    const adaptivePair=await pairPaint();assert.match(adaptivePair.surface.background,/0\.231373|59, 81, 124/,'Shared pill consumes the extension selected-tab palette');assert.equal(adaptivePair.separator.opacity,'1');
+    await execute(`window.__ggSplitQAa.splitview.unsplitTabs('menu_separate');return true;`);
+    assert.equal(await execute(`return !window.__ggSplitQAa.splitview&&!window.__ggSplitQAb.splitview&&getComputedStyle(window.__ggSplitQAa.querySelector('.tab-background')).backgroundColor!=='rgba(0, 0, 0, 0)';`),true,'Unsplit restores ordinary independent tab cards');
+    console.log('PASS Split View single pill:',cases,'layout/orientation/palette/glass/selection cases, both members, native unsplit and ATBC.');
+  } else if (adaptiveOnly) {
+    // The same consumer/event used by browser.theme.update; never fabricate
+    // native CSS attributes or inject colour variables into the document.
+    const palettes=[
+      {accentcolor:'#e2f2df',toolbarColor:'#cbe4c8',textcolor:'#10220f',toolbar_text:'#10220f',tab_selected:'#f1fff0',tab_text:'#10220f',toolbar_field:'#f3fff2',toolbar_field_text:'#10220f'},
+      {accentcolor:'#18213b',toolbarColor:'#253559',textcolor:'#ffffff',toolbar_text:'#ffffff',tab_selected:'#3b517c',tab_text:'#ffffff',toolbar_field:'#14203c',toolbar_field_text:'#ffffff'},
+    ];
+    const applyPalette=async (palette,id='ATBC@EasonWong')=>{
+      await execute(`const data={theme:{id:${JSON.stringify(id)},...${JSON.stringify(palette)}},window:window.docShell.outerWindowID};Services.obs.notifyObservers({wrappedJSObject:data},'lightweight-theme-styling-update');return true;`);
+      await sleep(650); // Native lightweight-theme colour transition.
+    };
+    const paint=()=>execute(`const r=document.documentElement,s=getComputedStyle(r),style=(q,p)=>getComputedStyle(document.querySelector(q),p),nav=document.getElementById('nav-bar'),rect=nav.getBoundingClientRect();return {id:r.getAttribute('theme-effective-id'),enabled:r.hasAttribute('data-golden-gate-adaptive-colors'),frame:style('#nav-bar').backgroundColor,toolbox:style('#navigator-toolbox').backgroundColor,icon:style('#reload-button .toolbarbutton-icon').fill,label:style('.tabbrowser-tab[selected] .tab-label').color,close:style('.tabbrowser-tab[selected] .tab-close-button').fill,pill:style('#reload-button','::before').backgroundColor,filter:style('#reload-button','::before').backdropFilter,url:style('#urlbar .urlbar-input-container').backgroundColor,urlInk:style('#urlbar-input').color,split:document.querySelector('tab-split-view-wrapper')?style('tab-split-view-wrapper').backgroundColor:null,selected:style('.tabbrowser-tab[selected] .tab-background').backgroundColor,navHeight:rect.height,urlWidth:document.getElementById('urlbar-container').getBoundingClientRect().width};`);
+    await execute(`window.__ggAdaptiveOriginalTab=window.gBrowser.selectedTab;window.gBrowser.addTrustedTab('about:blank');return true;`);
+    assert.equal(await execute(`return window.SafariGoldenGate.read('adaptive-colors');`),true);
+    let count=0;
+    for(const layout of ['horizon','focus','cupertino']) for(const scheme of [1,0]) for(const glass of [true,false]) for(const [index,palette] of palettes.entries()) {
+      await execute(`window.SafariGoldenGate.write('interface-layout','${layout}');window.SafariGoldenGate.write('liquid-glass',${glass});Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});return true;`);
+      await sleep(130);await applyPalette(palette);
+      const p=await paint(),ink=index?'rgb(255, 255, 255)':'rgb(16, 34, 15)',frame=index?'rgb(24, 33, 59)':'rgb(226, 242, 223)';
+      assert.equal(p.id,'ATBC@EasonWong');assert.equal(p.frame,frame);assert.equal(p.toolbox,frame);
+      assert.equal(p.icon,ink);assert.equal(p.label,ink);assert.equal(p.close,ink);
+      assert.equal(await execute(`return getComputedStyle(document.querySelector('#reload-button .toolbarbutton-icon')).filter;`),index?'brightness(0) invert(1)':'brightness(0)','Baked-in SVG ink follows the extension, not global dark mode');
+      if(layout!=='focus'){assert.equal(p.urlInk,ink);assert.notEqual(p.url,'rgba(0, 0, 0, 0)');}
+      if(glass)assert.match(p.filter,/blur\(/);else assert.equal(p.filter,'none');
+      assert.equal(p.navHeight,46);
+      if(!glass&&layout!=='focus')assert.equal(p.url,index?'rgb(20, 32, 60)':'rgb(243, 255, 242)','Native URL background must not be replaced by the dark-mode fallback');
+      console.log('PASS adaptive palette:',layout,scheme,glass,index);count++;
+    }
+    for(const layout of ['focus','cupertino']) for(const scheme of [1,0]) {
+      await execute(`window.SafariGoldenGate.write('interface-layout','${layout}');window.SafariGoldenGate.write('liquid-glass',true);Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});return true;`);
+      await sleep(150);await applyPalette(palettes[scheme]);
+      await command('WebDriver:PerformActions',{actions:[{type:'key',id:'adaptive-keyboard',actions:[{type:'keyDown',value:'\uE009'},{type:'keyDown',value:'k'},{type:'keyUp',value:'k'},{type:'keyUp',value:'\uE009'}]}]});
+      await sleep(120);
+      const spotlight=await execute(`const r=document.documentElement,u=document.getElementById('urlbar'),i=document.getElementById('urlbar-input'),c=u.querySelector('.urlbar-input-container');return {open:r.getAttribute('data-golden-gate-spotlight'),ink:getComputedStyle(i).color,outer:getComputedStyle(u).color,inner:getComputedStyle(c).backgroundColor};`);
+      assert.equal(spotlight.open,'open');assert.equal(spotlight.ink,spotlight.outer,'Spotlight keeps a matching neutral dialog palette');assert.equal(spotlight.inner,'rgba(0, 0, 0, 0)','Only one Spotlight surface is painted');
+      await command('WebDriver:PerformActions',{actions:[{type:'key',id:'adaptive-keyboard',actions:[{type:'keyDown',value:'\uE00C'},{type:'keyUp',value:'\uE00C'}]}]});
+    }
+    await execute(`window.SafariGoldenGate.write('interface-layout','horizon');Services.prefs.setBoolPref('sidebar.verticalTabs',true);return true;`);await sleep(200);
+    for(const palette of palettes){await applyPalette(palette);const p=await paint();assert.equal(p.label,p.icon);assert.equal(p.close,p.icon);}
+    await execute(`Services.prefs.setBoolPref('sidebar.verticalTabs',false);const a=window.gBrowser.addTrustedTab('about:blank'),b=window.gBrowser.addTrustedTab('about:blank');window.gBrowser.addTabSplitView([a,b],{insertBefore:a,trigger:'menu_open'});window.gBrowser.selectedTab=a;window.__ggAdaptiveSplit=a;return true;`);
+    await applyPalette(palettes[1]);assert.equal((await paint()).split,'rgba(0, 0, 0, 0)','ATBC cannot reintroduce the Split View overlay');
+    await execute(`window.__ggAdaptiveSplit.splitview.unsplitTabs('menu_separate');window.gBrowser.selectedTab=window.__ggAdaptiveOriginalTab;window.SafariGoldenGate.write('interface-layout','horizon');window.SafariGoldenGate.write('liquid-glass',true);window.SafariGoldenGate.write('adaptive-colors',false);return true;`);
+    await sleep(650);
+    const disabled=await paint();await applyPalette(palettes[0]);assert.equal((await paint()).frame,disabled.frame,'Opt-out ignores ATBC updates immediately');
+    await execute(`window.SafariGoldenGate.write('adaptive-colors',true);return true;`);
+    await sleep(650);
+    assert.equal((await paint()).frame,'rgb(226, 242, 223)');
+    await applyPalette(palettes[1],'unrelated-theme@example.org');assert.equal((await paint()).frame,disabled.frame,'Other themes are not accidentally opted in');
+    await execute(`Services.obs.notifyObservers({wrappedJSObject:{theme:null,window:window.docShell.outerWindowID}},'lightweight-theme-styling-update');return true;`);
+    assert.equal((await paint()).frame,disabled.frame,'Native reset restores Safox');
+    // Optional end-to-end check with the user's existing signed XPI, installed
+    // ONLY in this disposable profile. No settings/storage copied or modified.
+    const xpiIndex=process.argv.indexOf('--atbc-xpi');
+    if(xpiIndex!==-1){
+      const xpi=path.resolve(process.argv[xpiIndex+1]);assert.ok(fs.existsSync(xpi));
+      const result=await command('WebDriver:ExecuteAsyncScript',{script:`const done=arguments[arguments.length-1];const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');const f=Components.classes['@mozilla.org/file/local;1'].createInstance(Components.interfaces.nsIFile);f.initWithPath(${JSON.stringify(xpi)});AddonManager.installTemporaryAddon(f).then(a=>{window.__ggQaAtbc=a;done({id:a.id,active:a.isActive});},e=>done({error:String(e)}));`,args:[],newSandbox:true});
+      assert.equal(result.value.id,'ATBC@EasonWong');assert.equal(result.value.active,true);
+      fixtureServer=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><meta name="theme-color" content="'+(req.url==='/dark'?'#14203c':'#dcf3d3')+'"><title>ATBC local fixture</title><body style="background:'+(req.url==='/dark'?'#14203c':'#dcf3d3')+';min-height:100vh">Adaptive local fixture</body>');});
+      await new Promise(resolve=>fixtureServer.listen(0,'127.0.0.1',resolve));
+      const colours=[];
+      for(const route of ['/light','/dark']){
+        await command('Marionette:SetContext',{value:'content'});await command('WebDriver:Navigate',{url:'http://127.0.0.1:'+fixtureServer.address().port+route});await command('Marionette:SetContext',{value:'chrome'});
+        const expected=route==='/dark'?'rgb(20, 32, 60)':'rgb(220, 243, 211)';
+        for(let i=0;i<50;i++){const p=await paint();if(p.id==='ATBC@EasonWong'&&p.frame===expected)break;await sleep(100);}
+        await sleep(1400); // Extension analysis and native transition must settle.
+        const p=await paint();assert.equal(p.id,'ATBC@EasonWong');assert.equal(p.frame,expected,'Actual extension applies the local page colour');colours.push(p.frame);console.log('Real ATBC extension:',route,p);
+        if(process.argv.includes('--keep-qa')){
+          const png=await execute(`const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=window.innerWidth;c.height=window.innerHeight;c.getContext('2d').drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);
+          fs.writeFileSync(path.join(qa,'adaptive'+route.replace('/','-')+'.png'),Buffer.from(png,'base64'));
+        }
+      }
+      assert.notEqual(colours[0],colours[1],'Actual extension recolours Safox on local navigation');
+      await command('WebDriver:ExecuteAsyncScript',{script:`const done=arguments[arguments.length-1];window.__ggQaAtbc.uninstall().then(()=>done(true),e=>done(String(e)));`,args:[],newSandbox:true});
+      await sleep(650);
+      assert.equal((await paint()).frame,disabled.frame,'Uninstalling the extension restores Safox');
+    }
+    console.log('PASS adaptive colours:',count,'native palette/layout/glass cases, opt-out, reset and unrelated-theme isolation.');
+  } else if (process.argv.includes('--toolbar-divider-only')) {
     await command('WebDriver:SetWindowRect',{width:1100,height:800});
     for(const scheme of [1,0]) for(const glass of [true,false]) {
       await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('liquid-glass',${glass});return true;`);
@@ -692,9 +859,12 @@ try {
     const prefSnapshot=()=>execute(`return ['browser.startup.homepage','browser.newtabpage.enabled'].map(name=>[name,Services.prefs.getPrefType(name)===32?Services.prefs.getStringPref(name):Services.prefs.getBoolPref(name),Services.prefs.prefHasUserValue(name)]);`);
     const before=await prefSnapshot();
     assert.deepEqual(await execute(`return ['sf-pro','follow-firefox-appearance','controls-27','urlbar-width','home-layout','lock-clock-size','lock-clock-style','lock-show-profile','lock-profile-shortcuts','liquid-glass','liquid-glass-url','liquid-glass-buttons','liquid-glass-tabs','context-macos','liquid-glass-context-menu','menu-animation','context-pill','context-hide-accessibility','context-selection','update-notifications'].map(id=>[id,window.SafariGoldenGate.read(id)]);`),[
-      ['sf-pro',true],['follow-firefox-appearance',true],['controls-27',true],['urlbar-width',218],['home-layout','lock-screen'],['lock-clock-size','small'],['lock-clock-style','serif-bold'],['lock-show-profile',true],['lock-profile-shortcuts',true],['liquid-glass',true],['liquid-glass-url',true],['liquid-glass-buttons',true],['liquid-glass-tabs',true],['context-macos',true],['liquid-glass-context-menu',true],['menu-animation',true],['context-pill',true],['context-hide-accessibility',true],['context-selection',true],['update-notifications',true],
+      ['sf-pro',true],['follow-firefox-appearance',true],['controls-27','macos'],['urlbar-width',218],['home-layout','lock-screen'],['lock-clock-size','small'],['lock-clock-style','serif-bold'],['lock-show-profile',true],['lock-profile-shortcuts',true],['liquid-glass',true],['liquid-glass-url',true],['liquid-glass-buttons',true],['liquid-glass-tabs',true],['context-macos',true],['liquid-glass-context-menu',true],['menu-animation',true],['context-pill',true],['context-hide-accessibility',true],['context-selection',true],['update-notifications',true],
     ],'Fresh profile gets every requested v2.0 default');
-    assert.equal(await execute(`return window.SafariGoldenGate.updates.config.version;`),'2.0.0');
+    const releaseScope={};
+    const {default:vm}=await import('node:vm');
+    vm.runInNewContext(fs.readFileSync(path.join(project,'chrome/golden-gate/content/release.js'),'utf8'),releaseScope);
+    assert.equal(await execute(`return window.SafariGoldenGate.updates.config.version;`),releaseScope.GoldenGateRelease.version);
     assert.equal(await execute('return Services.prefs.prefHasUserValue("safari-golden-gate.home.layout");'),false);
     await execute('window.SafariGoldenGate.open(window);return true;');
     for(let i=0;i<40;i++){
@@ -707,6 +877,10 @@ try {
     // Set older explicit choices only in this disposable fixture to verify
     // that changing the release defaults never overrides saved preferences.
     await execute(`window.SafariGoldenGate.write('home-layout','default');window.SafariGoldenGate.write('lock-clock-size','medium');window.SafariGoldenGate.write('lock-clock-style','light');window.SafariGoldenGate.write('lock-profile-shortcuts',false);return true;`);
+    assert.equal(await execute(`const d=window.gBrowser.selectedBrowser.contentDocument,c=d.getElementById('setting-adaptive-colors');return !!c&&c.checked&&!c.disabled&&!!c.closest('#panel-appearance');`),true,'Adaptive colours has an enabled default-on switch in Appearance');
+    for(const enabled of [false,true]) {
+      assert.equal(await execute(`const d=window.gBrowser.selectedBrowser.contentDocument,c=d.getElementById('setting-adaptive-colors');c.checked=${enabled};c.dispatchEvent(new d.defaultView.Event('change',{bubbles:true}));return window.SafariGoldenGate.read('adaptive-colors');`),enabled,'Adaptive switch writes the persistent preference through the real settings UI');
+    }
     const settingsValues=()=>execute(`return window.SafariGoldenGate.features.map(f=>[f.id,window.SafariGoldenGate.read(f.id)]);`);
     const valuesBeforeNavigation=await settingsValues();
     const sidebarPaint=()=>execute(`const d=window.gBrowser.selectedBrowser.contentDocument,w=d.defaultView,sidebar=d.querySelector('.settings-sidebar'),r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,bottom:b.bottom};};return {tabs:d.querySelectorAll('.settings-nav-item').length,selected:[...d.querySelectorAll('.settings-nav-item[aria-selected="true"]')].map(e=>e.id),visible:[...d.querySelectorAll('.settings-panel')].filter(e=>!e.hidden).map(e=>e.id),tabStops:[...d.querySelectorAll('.settings-nav-item')].filter(e=>e.tabIndex===0).map(e=>e.id),sidebar:r(sidebar),main:r(d.querySelector('main')),portfolio:r(d.getElementById('portfolio-link')),frost:w.getComputedStyle(sidebar).backdropFilter,icons:[...d.querySelectorAll('.settings-nav-item svg')].map(e=>({namespace:e.namespaceURI,color:w.getComputedStyle(e).color})),overflow:d.documentElement.scrollWidth>d.documentElement.clientWidth};`);
@@ -714,10 +888,10 @@ try {
     for(const width of [1100,480,320]) for(const scheme of [1,0]) {
       await command('WebDriver:SetWindowRect',{width,height:900});
       await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});return true;`);
-      for(const section of ['appearance','home','glass','context','updates']) {
+      for(const section of ['appearance','interface','home','glass','context','updates']) {
         await execute(`window.gBrowser.selectedBrowser.contentDocument.getElementById('nav-${section}').click();return true;`);
         const paint=await sidebarPaint();
-        assert.equal(paint.tabs,5);assert.deepEqual(paint.selected,['nav-'+section]);assert.deepEqual(paint.visible,['panel-'+section]);assert.deepEqual(paint.tabStops,['nav-'+section]);
+        assert.equal(paint.tabs,6);assert.deepEqual(paint.selected,['nav-'+section]);assert.deepEqual(paint.visible,['panel-'+section]);assert.deepEqual(paint.tabStops,['nav-'+section]);
         assert.equal(paint.overflow,false,'Sidebar and settings fit narrow windows');
         assert.ok(paint.sidebar.x+paint.sidebar.width<=paint.main.x,'Sidebar remains to the left');
         assert.ok(paint.portfolio.bottom<=paint.sidebar.bottom,'Portfolio stays inside sidebar footer');
@@ -740,8 +914,9 @@ try {
     await command('Marionette:SetContext',{value:'content'});
     await command('WebDriver:PerformActions',{actions:[{type:'key',id:'sidebar-keyboard',actions:[{type:'keyDown',value:'\uE015'},{type:'keyUp',value:'\uE015'}]}]});
     await command('Marionette:SetContext',{value:'chrome'});
-    assert.deepEqual((await sidebarPaint()).selected,['nav-home'],'ArrowDown selects the next sidebar item');
-    console.log('PASS five settings sections, single visible pane, blue local vector icons, native keyboard, glass opt-out, supplied portfolio link, narrow layout and unchanged theme choices.');
+    assert.deepEqual((await sidebarPaint()).selected,['nav-interface'],'ArrowDown selects the next sidebar item');
+    await execute(`window.gBrowser.selectedBrowser.contentDocument.getElementById('nav-home').click();return true;`);
+    console.log('PASS six settings sections, single visible pane, blue local vector icons, native keyboard, glass opt-out, supplied portfolio link, narrow layout and unchanged theme choices.');
     const homePaint=()=>execute(`
       const doc=window.gBrowser.selectedBrowser.contentDocument,w=doc.defaultView;
       const radio=doc.getElementById('setting-home-layout-default'),card=radio.closest('.home-layout-card'),img=card.querySelector('img');
@@ -767,7 +942,7 @@ try {
       assert.ok(paint.width>230&&paint.width<250);assert.ok(paint.height<210,'Three small preview cards');
       assert.equal(new Set(paint.cardY).size,1,'All three previews share one row');assert.equal(paint.lockHidden,true);
       assert.equal(paint.rootDark,scheme===0);assert.equal(paint.overflow,false);
-      assert.equal(paint.toggles,17,'Four retired media/editable controls are absent; other settings remain intact');
+      assert.equal(paint.toggles,19,'Interface uses preview cards instead of a settings row; retired media/editable controls stay absent');
       await execute(`const doc=window.gBrowser.selectedBrowser.contentDocument;doc.querySelector('.home-section').scrollIntoView({block:'start'});return true;`);
       await command('Marionette:SetContext',{value:'content'});
       const shot=await command('WebDriver:TakeScreenshot',{full:false});
@@ -825,6 +1000,518 @@ try {
     await command('Marionette:SetContext',{value:'chrome'});
     assert.equal((await homePaint()).checked,true,'Native radio supports keyboard selection');
     console.log('PASS persisted selection, validation, accessible native radio and responsive layout; no homepage override.');
+  } else if (process.argv.includes('--interface-only')) {
+    const waitFor=async(script,label)=>{
+      for(let i=0;i<60;i++){if(await execute(script))return;await sleep(100);}
+      throw new Error('Timed out: '+label);
+    };
+    const requests=[];
+    fixtureServer=http.createServer((req,res)=>{
+      requests.push(req.url);
+      if(req.url==='/engine.xml'){
+        res.setHeader('Content-Type','application/opensearchdescription+xml');
+        res.end('<?xml version="1.0"?><OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"><ShortName>Golden Gate Local QA</ShortName><Description>Disposable local search fixture</Description><InputEncoding>UTF-8</InputEncoding><Url type="text/html" template="http://127.0.0.1:'+fixtureServer.address().port+'/search?q={searchTerms}"/></OpenSearchDescription>');
+      }else{res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<!doctype html><title>Golden Gate local search QA</title><body style="background:linear-gradient(120deg,#d2dcff,#fcdbd1);min-height:100vh">'+req.url+'</body>');}
+    });
+    await new Promise(resolve=>fixtureServer.listen(0,'127.0.0.1',resolve));
+    const origin='http://127.0.0.1:'+fixtureServer.address().port;
+    await execute(`Services.prefs.setBoolPref('browser.search.suggest.enabled',false);Services.prefs.setBoolPref('browser.urlbar.suggest.searches',false);Services.prefs.setBoolPref('browser.urlbar.suggest.trending',false);window.__ggOriginalURLInput=window.gURLBar.inputField;window.__ggOriginalURLSelect=window.gURLBar.select;return true;`);
+    await command('Marionette:SetContext',{value:'content'});
+    await command('WebDriver:Navigate',{url:origin+'/start'});
+    await command('Marionette:SetContext',{value:'chrome'});
+    assert.equal(await execute('return window.SafariGoldenGate.read("interface-layout");'),'horizon');
+    await execute('window.SafariGoldenGate.open(window);return true;');
+    await waitFor('return !!window.gBrowser.selectedBrowser.contentDocument?.getElementById("setting-interface-layout");','interface settings');
+    assert.deepEqual(await execute(`const d=window.gBrowser.selectedBrowser.contentDocument;d.getElementById('nav-interface').click();return [...d.querySelectorAll('#setting-interface-layout input')].map(o=>o.value);`),['horizon','focus','cupertino']);
+    const pick=async value=>{
+      await execute(`const d=window.gBrowser.selectedBrowser.contentDocument,b=d.getElementById('setting-interface-layout-${value}');b.checked=true;b.dispatchEvent(new d.defaultView.Event('change',{bubbles:true}));return true;`);
+      await sleep(200);
+    };
+    const geometry=()=>execute(`const r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right};};const u=document.getElementById('urlbar-container'),t=document.getElementById('TabsToolbar');return {url:r(u),tabs:r(t),opacity:getComputedStyle(u).opacity,position:getComputedStyle(u).position};`);
+    const horizon=await geometry();assert.equal(horizon.url.width,218);
+    await pick('focus');const focus=await geometry();
+    assert.equal(focus.opacity,'0');assert.equal(focus.position,'fixed');
+    assert.ok(focus.tabs.x<horizon.tabs.x-150,'Hidden URL space is reclaimed for tabs');
+    assert.equal(await execute('return window.gURLBar.inputField===window.__ggOriginalURLInput&&window.gURLBar.select===window.__ggOriginalURLSelect;'),true,'Original input and native commands are retained');
+    console.log('Focus geometry:',{horizon,focus});
+    const keys=async values=>command('WebDriver:PerformActions',{actions:[{type:'key',id:'keyboard',actions:values.map(([type,value])=>({type,value}))}]});
+    const open=async()=>{
+      await keys([['keyDown','\uE009'],['keyDown','k'],['keyUp','k'],['keyUp','\uE009']]);
+      await waitFor('return document.documentElement.getAttribute("data-golden-gate-spotlight")==="open"&&document.activeElement===window.gURLBar.inputField;','Ctrl+K native Spotlight');
+      assert.equal(await execute('return window.gURLBar.inputField.selectionEnd-window.gURLBar.inputField.selectionStart===window.gURLBar.inputField.value.length;'),true,'Current address is selected for replacement');
+    };
+    const enter=()=>keys([['keyDown','\uE007'],['keyUp','\uE007']]);
+    const nativeAddressState=()=>execute(`const b=window.gURLBar,i=b.inputField;return {value:i.value,full:b.untrimmedValue,start:i.selectionStart,end:i.selectionEnd,mode:b.searchMode,view:b.view.isOpen,focused:document.activeElement===i};`);
+    // Compare real keyboard actions, including an unfinished edit. Ctrl+K must
+    // not silently revert a draft that Firefox's Ctrl+L would preserve.
+    for(const draft of [null,'unfinished address edit']) {
+      if(draft) {
+        await open();const e=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar-input'});
+        await command('WebDriver:ElementSendKeys',{id:e.value['element-6066-11e4-a52e-4f735466cecf'],text:draft});
+      }
+      await keys([['keyDown','\uE009'],['keyDown','l'],['keyUp','l'],['keyUp','\uE009']]);await sleep(150);
+      const ctrlL=await nativeAddressState();
+      await open();await sleep(150);
+      assert.deepEqual(await nativeAddressState(),ctrlL,'Ctrl+K uses precisely Ctrl+L native address selection/autocomplete, including existing edits');
+    }
+    await execute('window.gURLBar.handleRevert();return true;');
+    for(const scheme of [1,0]) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});return true;`);
+      await sleep(200);
+      await open();
+      const visualInput=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar-input'});
+      await command('WebDriver:ElementSendKeys',{id:visualInput.value['element-6066-11e4-a52e-4f735466cecf'],text:'spotlight visual QA'});
+      await waitFor('return window.gURLBar.view.isOpen;','native search suggestions');await sleep(150);
+      const box=await geometry();
+      const results=await execute(`const r=window.gURLBar.view.panel.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};`);
+      assert.ok(Math.abs(results.x-box.url.x)<1&&Math.abs(results.width-box.url.width)<1,'Suggestions align with the Spotlight card');
+      assert.ok(Math.abs(results.y-(box.url.y+box.url.height))<=2,'Suggestions join directly beneath the input');
+      const viewport=await execute('return window.innerWidth;');
+      assert.ok(Math.abs(box.url.x+box.url.width/2-viewport/2)<1,'Spotlight is horizontally centered');
+      assert.equal(box.opacity,'1');assert.ok(box.url.width>=500);
+      const switcher=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar .searchmode-switcher'});
+      await command('WebDriver:ElementClick',{id:switcher.value['element-6066-11e4-a52e-4f735466cecf']});
+      await waitFor('return document.querySelector("#urlbar .searchmode-switcher-panel")?.state==="open";','native engine selector');
+      await sleep(150);
+      const enginePanel=await execute(`const p=document.querySelector('#urlbar .searchmode-switcher-panel'),s=getComputedStyle(p),part=p.shadowRoot.querySelector('[part="content"]');return {state:p.state,spotlight:document.documentElement.getAttribute('data-golden-gate-spotlight'),opacity:getComputedStyle(document.getElementById('urlbar-container')).opacity,filter:s.getPropertyValue('--gg-spotlight-engine-frost').trim(),radius:s.getPropertyValue('--panel-border-radius').trim(),content:part?{background:getComputedStyle(part).backgroundColor,filter:getComputedStyle(part).backdropFilter}:null,engines:p.querySelectorAll('panel-item').length};`);
+      console.log('Native engine selector:',scheme,enginePanel);
+      assert.equal(enginePanel.spotlight,'open');assert.equal(enginePanel.opacity,'1');
+      assert.equal(enginePanel.filter,'blur(18px) saturate(1.65)');assert.equal(enginePanel.radius,'22px');
+      assert.equal(enginePanel.content?.filter,'blur(18px) saturate(1.65)','The actual native shadow surface receives the blur');
+      assert.ok(enginePanel.engines>1,'Native engine/local-search options remain available');
+      if(process.argv.includes('--keep-qa')) {
+        const png=await execute(`const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=window.innerWidth;c.height=window.innerHeight;c.getContext('2d').drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);
+        fs.writeFileSync(path.join(qa,'focus-engines-'+scheme+'.png'),Buffer.from(png,'base64'));
+      }
+      await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      await waitFor('return document.querySelector("#urlbar .searchmode-switcher-panel")?.state==="closed";','Escape dismisses selector');
+      assert.equal(await execute('return document.documentElement.getAttribute("data-golden-gate-spotlight");'),'open','First Escape closes only engine selector');
+      await command('WebDriver:ElementClick',{id:switcher.value['element-6066-11e4-a52e-4f735466cecf']});
+      await waitFor('return document.querySelector("#urlbar .searchmode-switcher-panel")?.state==="open";','reopen engine selector');
+      const engineName=await execute('return document.querySelector("#urlbar .searchmode-switcher-installed").dataset.engineName;');
+      // XUL popup widgets have a separate native window in headless Firefox;
+      // invoke the real panel-item's button, without replacing its command.
+      await execute('document.querySelector("#urlbar .searchmode-switcher-installed").shadowRoot.querySelector("button").click();return true;');
+      await waitFor(`return window.gURLBar.searchMode?.engineName===${JSON.stringify(engineName)};`,'native engine choice');
+      assert.equal(await execute('return document.documentElement.getAttribute("data-golden-gate-spotlight");'),'open','Selecting an engine keeps Spotlight open');
+      await execute('window.gURLBar.searchMode=null;return true;');
+      await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-spotlight");'),false,'Escape closes');
+      await open();await execute('document.getElementById("golden-gate-spotlight-scrim").click();return true;');
+      assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-spotlight");'),false,'Outside click closes');
+      await execute('window.SafariGoldenGate.write("liquid-glass-url",false);return true;');await open();
+      assert.deepEqual(await execute('const c=getComputedStyle(window.gURLBar);return [c.backgroundColor,c.backdropFilter];'),[scheme===1?'rgb(255, 255, 255)':'rgb(40, 40, 40)','none'],'Spotlight respects the URL glass opt-out');
+      await execute('window.SafariGoldenGate.write("liquid-glass-url",true);Services.prefs.setIntPref("ui.prefersReducedTransparency",1);return true;');await open();
+      await waitFor('return getComputedStyle(window.gURLBar).backdropFilter==="none";','reduced-transparency media query');
+      assert.equal(await execute('return getComputedStyle(window.gURLBar).backdropFilter;'),'none','Reduced transparency removes glass');
+      await execute('Services.prefs.clearUserPref("ui.prefersReducedTransparency");return true;');
+      await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      console.log('PASS Focus:',scheme===1?'light':'dark','Ctrl+K current URL, centered native input, Esc/outside dismissal and reclaimed tab space.');
+    }
+    await execute('window.maximize();return true;');await sleep(150);await open();
+    const maximized=await geometry();assert.equal(maximized.url.width,680);
+    await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+    await command('WebDriver:SetWindowRect',{width:480,height:700});await open();
+    const narrow=await geometry(),narrowViewport=await execute('return window.innerWidth;');console.log('Narrow Focus:',narrow,narrowViewport);assert.ok(narrow.url.width<=Math.min(680,narrowViewport-40)+1&&narrow.url.x>=15,'Spotlight fits the actual Firefox viewport');
+    await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+    await command('WebDriver:SetWindowRect',{width:1366,height:768});
+    await execute('document.documentElement.setAttribute("customizing","true");return true;');
+    assert.equal((await geometry()).url.width,218,'Toolbar customization exposes the original address bar');
+    await execute('document.documentElement.removeAttribute("customizing");return true;');
+    await execute(`const {SearchService:search}=ChromeUtils.importESModule('moz-src:///toolkit/components/search/SearchService.sys.mjs');return search.addOpenSearchEngine('${origin}/engine.xml').then(engine=>search.setDefault(engine,search.CHANGE_REASON.USER));`);
+    await open();
+    const input=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar-input'});
+    const inputId=input.value['element-6066-11e4-a52e-4f735466cecf'];
+    await command('WebDriver:ElementSendKeys',{id:inputId,text:origin+'/target'});await sleep(300);await enter();
+    await waitFor(`return window.gBrowser.selectedBrowser.currentURI.spec==='${origin}/target';`,'native address navigation');
+    await waitFor('return !document.documentElement.hasAttribute("data-golden-gate-spotlight");','navigation closes Spotlight');
+    await open();await command('WebDriver:ElementSendKeys',{id:inputId,text:'golden gate spotlight'});await sleep(300);await enter();
+    await waitFor('return window.gBrowser.selectedBrowser.currentURI.spec.includes("/search?q=");','default-engine search');
+    assert.ok(requests.some(url=>url.startsWith('/search?')&&new URL(origin+url).searchParams.get('q')==='golden gate spotlight'),'Search uses the selected Firefox engine and native encoding');
+    await execute('window.SafariGoldenGate.open(window);return true;');
+    await waitFor('return !!window.gBrowser.selectedBrowser.contentDocument?.getElementById("setting-interface-layout");','settings return');
+    await execute('window.gBrowser.selectedBrowser.contentDocument.getElementById("nav-interface").click();return true;');
+    await pick('cupertino');
+    const rows=()=>execute(`const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};return {nav:rect(document.getElementById('nav-bar')),tabs:rect(document.getElementById('TabsToolbar')),url:rect(window.gURLBar),slot:rect(document.getElementById('urlbar-container')),menu:rect(document.getElementById('PanelUI-menu-button')),controls:[...document.querySelectorAll('#TabsToolbar .titlebar-button')].map(rect),content:rect(window.gBrowser.selectedBrowser),position:getComputedStyle(document.getElementById('TabsToolbar')).position,spotlight:document.documentElement.hasAttribute('data-golden-gate-spotlight')};`);
+    for(const scheme of [1,0]) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});return true;`);await sleep(200);
+      const traditional=await rows();console.log('Cupertino:',scheme,traditional);
+      assert.equal(traditional.spotlight,false);assert.equal(traditional.position,'relative');
+      assert.ok(traditional.tabs.y>=traditional.nav.bottom,'Tabs are on their own row beneath navigation');
+      assert.ok(traditional.content.y>=traditional.tabs.bottom,'Tab row reserves real space above website');
+      assert.ok(traditional.url.y>=traditional.nav.y&&traditional.url.bottom<=traditional.nav.bottom+1,'Current URL remains in upper toolbar');
+      assert.ok(Math.abs(traditional.url.x+traditional.url.width/2-(traditional.nav.x+traditional.nav.width/2))<1,'URL is centered on the full window, not the remaining toolbar gap');
+      const headerPaint=()=>execute(`const t=getComputedStyle(document.getElementById('TabsToolbar')),n=getComputedStyle(document.getElementById('nav-bar'));return {tabs:t.backgroundColor,image:t.backgroundImage,nav:n.backgroundColor};`);
+      const neutralHeader=await headerPaint();
+      assert.equal(neutralHeader.tabs,neutralHeader.nav,'Tabs share the neutral navigation background');
+      assert.equal(neutralHeader.image,'none','No tinted header image bleeds into the tab row');
+      assert.ok(traditional.tabs.width>1300,'Traditional tab strip uses the full window width');
+      assert.ok(traditional.controls.every(r=>r.height===0||r.bottom<=traditional.nav.bottom+1),'Window controls stay in top navigation row');
+      await execute('window.gURLBar.inputField.focus();return true;');await sleep(100);
+      assert.equal((await rows()).spotlight,false,'Normal address editing stays in toolbar');
+      await keys([['keyDown','\uE009'],['keyDown','l'],['keyUp','l'],['keyUp','\uE009']]);
+      assert.equal((await rows()).spotlight,false,'Ctrl+L keeps native in-toolbar address editing in Cupertino');
+      await open();
+      const overlay=await rows(),viewport=await execute('return window.innerWidth;');
+      assert.equal(overlay.url.width,680);assert.ok(Math.abs(overlay.url.x+overlay.url.width/2-viewport/2)<1,'Cupertino Spotlight is centered');
+      assert.deepEqual(overlay.slot,traditional.slot,'The real URL toolbar slot stays reserved while Spotlight is open');
+      assert.deepEqual(await headerPaint(),neutralHeader,'Opening Spotlight does not alter the tab-row background');
+      const retained=await execute(`const e=document.getElementById('golden-gate-cupertino-address'),r=e.getBoundingClientRect();return {text:e.textContent,display:getComputedStyle(e).display,hidden:e.getAttribute('aria-hidden'),inert:e.inert,x:r.x,width:r.width,height:r.height};`);
+      assert.equal(retained.display,'block');assert.ok(retained.text.includes('settings.xhtml'));
+      assert.equal(retained.hidden,'true');assert.equal(retained.inert,true);
+      assert.ok(Math.abs(retained.x-traditional.url.x)<1&&Math.abs(retained.width-traditional.url.width)<1&&retained.height===30,'A non-editable current address stays painted in the original URL slot');
+      if(process.argv.includes('--keep-qa')) {
+        const png=await execute(`const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=window.innerWidth;c.height=window.innerHeight;c.getContext('2d').drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);
+        fs.writeFileSync(path.join(qa,'cupertino-spotlight-'+scheme+'.png'),Buffer.from(png,'base64'));
+      }
+      await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      assert.deepEqual((await rows()).url,traditional.url,'Escape restores URL to the exact toolbar position');
+      await keys([['keyDown','\uE009'],['keyDown','k'],['keyUp','k'],['keyUp','\uE009']]);
+      await waitFor('return document.documentElement.getAttribute("data-golden-gate-spotlight")==="open";','Cupertino Ctrl+K Spotlight');
+      // In address mode Firefox shows site identity for the loaded chrome:
+      // page. Enter a normal query to reveal its native engine selector.
+      const searchInput=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar-input'});
+      await command('WebDriver:ElementSendKeys',{id:searchInput.value['element-6066-11e4-a52e-4f735466cecf'],text:'engine selector QA'});
+      await waitFor('return document.querySelector("#urlbar .searchmode-switcher").getBoundingClientRect().width>0;','native selector after query');
+      const engineSwitcher=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar .searchmode-switcher'});
+      await command('WebDriver:ElementClick',{id:engineSwitcher.value['element-6066-11e4-a52e-4f735466cecf']});
+      await waitFor('return document.querySelector("#urlbar .searchmode-switcher-panel")?.state==="open";','Cupertino engine selector');
+      assert.equal((await rows()).spotlight,true,'Engine popup does not close Cupertino Spotlight');
+      await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      await waitFor('return document.querySelector("#urlbar .searchmode-switcher-panel")?.state==="closed";','Cupertino selector closes');
+      await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      assert.equal(await execute('return window.gURLBar.untrimmedValue;'),'chrome://golden-gate/content/settings.xhtml','Cancelling Cupertino Spotlight restores the current address, not an empty search field');
+      await execute('window.gURLBar.searchMode=null;return true;');
+      if(process.argv.includes('--keep-qa')) {
+        const png=await execute(`const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=window.innerWidth;c.height=window.innerHeight;c.getContext('2d').drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);
+        fs.writeFileSync(path.join(qa,'cupertino-'+scheme+'.png'),Buffer.from(png,'base64'));
+      }
+    }
+    for(const width of [1100,500]) {
+      await command('WebDriver:SetWindowRect',{width,height:800});await sleep(100);
+      const responsive=await rows();
+      console.log('Responsive Cupertino:',width,responsive);
+      assert.ok(responsive.url.width>=100,'Cupertino URL stays usable on narrower windows');
+      assert.ok(responsive.url.right<=responsive.menu.x,'URL does not overlap the menu');
+      assert.ok(Math.abs(responsive.url.x+responsive.url.width/2-responsive.nav.width/2)<1,'URL remains truly centered when resized');
+      const cards=await execute(`const d=window.gBrowser.selectedBrowser.contentDocument,c=[...d.querySelectorAll('.interface-card')].map(e=>{const r=e.getBoundingClientRect();return {y:r.y,bottom:r.bottom,width:r.width};});return {cards:c,overflow:d.documentElement.scrollWidth>d.documentElement.clientWidth,previews:d.querySelectorAll('.interface-preview').length,checked:d.querySelectorAll('#setting-interface-layout input:checked').length};`);
+      assert.equal(cards.previews,3);assert.equal(cards.checked,1);assert.equal(cards.overflow,false,'Interface previews fit narrow settings viewport');
+      assert.ok(cards.cards.every((r,i)=>!i||r.y>=cards.cards[i-1].bottom),'Interface cards form a vertical list');
+    }
+    await command('WebDriver:SetWindowRect',{width:1366,height:768});
+    await execute('window.maximize();return true;');await sleep(100);
+    assert.ok((await rows()).tabs.y>=(await rows()).nav.bottom,'Maximized Cupertino keeps two toolbar rows');
+    await execute('window.restore();return true;');await sleep(100);
+    await command('WebDriver:SetWindowRect',{width:1366,height:768});
+    for(const style of ['windows','jr-ligths','macos']) {
+      await execute(`window.SafariGoldenGate.write('controls-27','${style}');return true;`);await sleep(100);
+      const chromeRows=await rows();
+      assert.ok(chromeRows.controls.every(r=>r.height===0||r.bottom<=chromeRows.nav.bottom+1),style+' controls stay above tabs');
+      assert.ok(chromeRows.url.right<chromeRows.menu.x,style+' controls preserve URL/menu separation');
+    }
+    // The same native field must follow the selected browser, without an extra
+    // mirrored field that can display an old tab's URL.
+    await execute(`window.__ggCupertinoSettingsTab=window.gBrowser.selectedTab;window.gBrowser.selectedTab=window.gBrowser.addTab('${origin}/cupertino-selected',{triggeringPrincipal:Services.scriptSecurityManager.getSystemPrincipal()});return true;`);
+    await waitFor(`return window.gURLBar.untrimmedValue==='${origin}/cupertino-selected';`,'current-tab address');
+    assert.equal((await rows()).spotlight,false,'Switching tabs leaves the normal Cupertino toolbar visible');
+    await open();
+    const nativeInput=await command('WebDriver:FindElement',{using:'css selector',value:'#urlbar-input'});
+    await command('WebDriver:ElementSendKeys',{id:nativeInput.value['element-6066-11e4-a52e-4f735466cecf'],text:origin+'/cupertino-target'});await sleep(200);await enter();
+    await waitFor(`return window.gBrowser.selectedBrowser.currentURI.spec==='${origin}/cupertino-target'&&!document.documentElement.hasAttribute('data-golden-gate-spotlight');`,'Cupertino native Spotlight navigation');
+    await execute('window.gBrowser.selectedTab=window.__ggCupertinoSettingsTab;return true;');await sleep(100);
+    console.log('PASS Cupertino rows, native URL editing, Spotlight, window controls, narrow windows and stacked preview radio cards.');
+    await pick('horizon');const restored=await geometry();assert.equal(restored.url.width,218);assert.equal(restored.opacity,'1');
+    assert.ok(Math.abs(restored.tabs.x-horizon.tabs.x)<1,'Horizon restores the original compact row');
+    assert.equal(await execute('return Services.prefs.getStringPref("safari-golden-gate.interface.layout");'),'horizon');
+    // Native localized success hints only: no login database, submitted forms,
+    // saved credentials or password-manager writes are involved in this test.
+    for(const scheme of [1,0])for(const glass of [true,false])for(const message of ['confirmation-hint-password-created','confirmation-hint-password-updated']) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('liquid-glass-menus',${glass});window.ConfirmationHint.show(document.getElementById('PanelUI-menu-button'),'${message}');return true;`);
+      await waitFor('return document.getElementById("confirmation-hint")?.state==="open";','native password confirmation hint');
+      await execute(`return document.l10n.translateElements([document.getElementById('confirmation-hint-message')]).then(()=>true);`);await sleep(160);
+      const hint=await execute(`const p=document.getElementById('confirmation-hint'),m=document.getElementById('confirmation-hint-message'),c=getComputedStyle(m),part=p.shadowRoot.querySelector('[part="content"]'),r=m.getBoundingClientRect();return {text:m.textContent||m.value,color:c.color,opacity:c.opacity,width:r.width,height:r.height,background:getComputedStyle(part).backgroundColor};`);
+      console.log('Password success hint:',scheme,glass,message,hint);
+      assert.ok(hint.text.trim().length>3&&hint.width>0&&hint.height>0,'Native localized success text is present and laid out');
+      assert.equal(hint.color,scheme===1?'rgba(0, 0, 0, 0.88)':'rgb(255, 255, 255)','Success text has the correct light/dark contrast');
+      assert.equal(hint.background,scheme===1?(glass?'rgba(255, 255, 255, 0.88)':'rgb(255, 255, 255)'):(glass?'rgba(40, 40, 40, 0.92)':'rgb(40, 40, 40)'),'Hint surface follows the menu palette');
+      await execute('document.getElementById("confirmation-hint").hidePopup();return true;');
+      await waitFor('return document.getElementById("confirmation-hint").state==="closed";','hint dismissed');
+    }
+    await execute(`window.__ggSplitA=window.gBrowser.addTrustedTab('${origin}/split-a');window.__ggSplitB=window.gBrowser.addTrustedTab('${origin}/split-b');window.gBrowser.addTabSplitView([window.__ggSplitA,window.__ggSplitB],{insertBefore:window.__ggSplitA,trigger:'menu_open'});window.gBrowser.selectedTab=window.__ggSplitA;return true;`);
+    await waitFor('return !!window.__ggSplitA.splitview?.hasAttribute("hasactivetab");','native split-view pair');
+    for(const vertical of [false,true])for(const scheme of [1,0])for(const glass of [true,false]) {
+      await execute(`Services.prefs.setBoolPref('sidebar.verticalTabs',${vertical});Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('liquid-glass',${glass});return true;`);await sleep(200);
+      const pair=await execute(`const p=window.__ggSplitA.splitview,c=getComputedStyle(p);return {name:p.localName,background:c.backgroundColor,image:c.backgroundImage,tabs:p.tabs.length,selected:p.hasAttribute('hasactivetab'),panes:window.gBrowser.activeSplitView?.tabs.length,icon:window.__ggSplitA.querySelector('.tab-icon-image').isConnected};`);
+      assert.equal(pair.name,'tab-split-view-wrapper');assert.equal(pair.background,'rgba(0, 0, 0, 0)');assert.equal(pair.image,'none');
+      assert.equal(pair.tabs,2);assert.equal(pair.panes,2);assert.equal(pair.selected,true);assert.equal(pair.icon,true);
+      console.log('PASS split-view without extra tint:',vertical?'vertical':'horizontal',scheme,glass);
+    }
+    await execute('window.__ggSplitA.splitview.unsplitTabs("menu_separate");Services.prefs.setBoolPref("sidebar.verticalTabs",false);return true;');
+    assert.equal(await execute('return !window.__ggSplitA.splitview&&!window.__ggSplitB.splitview;'),true,'Native split/unsplit commands remain intact');
+    for(const layout of ['focus','cupertino']) {
+      await execute(`window.SafariGoldenGate.write('interface-layout','${layout}');window.gBrowser.selectedBrowser.focus();return true;`);
+      await execute('window.gURLBar.inputField.focus();return true;');await sleep(100);
+      assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-spotlight");'),false,'Programmatic URL focus restoration is not a Spotlight request');
+      await execute('window.gBrowser.selectedBrowser.focus();window.__ggURLFocusEvents=[];window.__ggTrackURLFocus=e=>window.__ggURLFocusEvents.push({id:e.target.id,tag:e.target.localName});window.gURLBar.addEventListener("focusin",window.__ggTrackURLFocus);window.BrowserCommands.addTabSplitView();return true;');
+      await waitFor('return !!window.gBrowser.activeSplitView;','native Split View command');await sleep(250);
+      const entry=await execute('return {open:document.documentElement.hasAttribute("data-golden-gate-spotlight"),events:window.__ggURLFocusEvents,focused:document.activeElement?.id};');
+      console.log('Split View focus on entry:',layout,entry);
+      assert.equal(entry.open,false,'Entering Split View must not open Spotlight');
+      await execute('document.getElementById("split-view-button").focus();return true;');await sleep(100);
+      assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-spotlight");'),false,'Focusing the native split-view action is not a search request');
+      await execute('window.gBrowser.activeSplitView.unsplitTabs("icon_separate");return true;');await sleep(250);
+      assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-spotlight");'),false,'Leaving Split View must not open Spotlight');
+      await execute('window.gURLBar.removeEventListener("focusin",window.__ggTrackURLFocus);return true;');
+      await open();await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      if(layout==='focus') {
+        await keys([['keyDown','\uE009'],['keyDown','l'],['keyUp','l'],['keyUp','\uE009']]);
+        await waitFor('return document.documentElement.hasAttribute("data-golden-gate-spotlight");','native address command still reveals Focus');
+        await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+        await execute('window.gURLBar.handoff("native handoff QA");return true;');
+        await waitFor('return document.documentElement.hasAttribute("data-golden-gate-spotlight");','native new-tab search handoff remains visible');
+        await keys([['keyDown','\uE00C'],['keyUp','\uE00C']]);
+      }
+    }
+    console.log('PASS native URL navigation, default-engine search, no command/input replacement, saved selection and reversible Horizon layout.');
+  } else if (process.argv.includes('--controls-only')) {
+    assert.equal(await execute('return window.SafariGoldenGate.read("controls-27");'),'macos');
+    await execute('Services.prefs.setBoolPref("safari-golden-gate.controls.golden-gate-27",false);return true;');
+    assert.equal(await execute('return window.SafariGoldenGate.read("controls-27");'),'windows','Keep legacy Windows selection');
+    await execute('Services.prefs.setBoolPref("safari-golden-gate.controls.golden-gate-27",true);window.SafariGoldenGate.open(window);return true;');
+    for(let i=0;i<40;i++){
+      if(await execute('return !!window.gBrowser.selectedBrowser.contentDocument?.getElementById("setting-controls-27");'))break;
+      await sleep(100);
+    }
+    assert.deepEqual(await execute(`return [...window.gBrowser.selectedBrowser.contentDocument.getElementById('setting-controls-27').options].map(o=>[o.value,o.textContent]);`),[['macos','macOS'],['windows','Windows'],['jr-ligths','jr ligths']]);
+    const select=async value=>{
+      await execute(`const d=window.gBrowser.selectedBrowser.contentDocument,b=d.getElementById('setting-controls-27');b.value=${JSON.stringify(value)};b.dispatchEvent(new d.defaultView.Event('change',{bubbles:true}));return true;`);
+      await sleep(150);
+      assert.equal(await execute('return window.SafariGoldenGate.read("controls-27");'),value);
+      assert.equal(await execute('return Services.prefs.getStringPref("safari-golden-gate.controls.style");'),value);
+    };
+    const snapshot=()=>execute(`
+      const r=el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height};};
+      return [...document.querySelectorAll('#TabsToolbar .titlebar-button')].map(b=>{
+        const i=b.querySelector('.toolbarbutton-icon'),s=getComputedStyle(i);
+        return {className:b.className,target:r(b),icon:r(i),width:s.width,height:s.height,image:s.backgroundImage,
+          color:s.backgroundColor,command:b.getAttribute('oncommand'),symbol:getComputedStyle(b).getPropertyValue('--gg-control-symbol')};
+      }).filter(b=>b.target.width>0&&b.target.height>0);
+    `);
+    for(const scheme of [1,0])for(const maximized of [false,true]) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.${maximized?'maximize':'restore'}();return true;`);
+      await sleep(150);
+      await select('macos');const original=await snapshot();
+      await select('jr-ligths');const jr=await snapshot();
+      assert.equal(jr.length,3,'Three native controls remain visible');
+      assert.deepEqual(jr.map(({target,icon,command})=>({target,icon,command})),original.map(({target,icon,command})=>({target,icon,command})),'jr ligths changes only colors, not native layout or commands');
+      for(const b of jr){assert.equal(b.width,'14px');assert.equal(b.height,'14px');assert.equal(b.icon.width,14);assert.equal(b.icon.height,14);}
+      const sorted=jr.toSorted((a,b)=>a.icon.x-b.icon.x);
+      for(let i=1;i<sorted.length;i++)assert.ok(Math.abs(sorted[i].icon.x-sorted[i-1].icon.x-22)<.1,'14px icons with an 8px visual gap');
+      assert.equal(jr.find(b=>b.className.includes('titlebar-close')).color,'rgb(255, 95, 87)');
+      assert.equal(jr.find(b=>b.className.includes('titlebar-min')).color,'rgb(255, 204, 0)');
+      assert.equal(jr.find(b=>/titlebar-max|titlebar-restore/.test(b.className)).color,'rgb(0, 207, 12)');
+      const box=await execute(`const b=document.querySelector('#TabsToolbar .titlebar-buttonbox').getBoundingClientRect();return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)};`);
+      await command('WebDriver:PerformActions',{actions:[{type:'pointer',id:'mouse',parameters:{pointerType:'mouse'},actions:[{type:'pointerMove',origin:'viewport',duration:0,...box}]}]});
+      await execute(`InspectorUtils.addPseudoClassLock(document.querySelector('#TabsToolbar .titlebar-buttonbox'),':hover');return true;`);
+      const hover=await snapshot();
+      assert.deepEqual(hover.map(b=>[b.target,b.icon]),jr.map(b=>[b.target,b.icon]),'Hover must not shift or enlarge controls');
+      assert.ok(hover.every(b=>b.image.includes('data:image/svg+xml')),'Original macOS hover symbols remain available');
+      await execute(`InspectorUtils.removePseudoClassLock(document.querySelector('#TabsToolbar .titlebar-buttonbox'),':hover');return true;`);
+      await select('windows');assert.equal(await execute('return document.documentElement.getAttribute("data-golden-gate-controls");'),'windows');
+      console.log('PASS jr ligths:',scheme===1?'light':'dark',maximized?'maximized':'normal','three native 14px controls, 8px gaps, hover stability, original macOS and Windows choices.');
+    }
+    await select('jr-ligths');
+    await execute('Services.prefs.setBoolPref("safari-golden-gate.controls.golden-gate-27",false);return true;');
+    assert.equal(await execute('return window.SafariGoldenGate.read("controls-27");'),'jr-ligths','A new selection takes precedence over the legacy boolean');
+    assert.equal(await execute('try{window.SafariGoldenGate.write("controls-27","invalid");return false;}catch{return window.SafariGoldenGate.read("controls-27")==="jr-ligths";}'),true,'Reject invalid style without changing the saved choice');
+    // Switch the real native tab orientation in this disposable profile. The
+    // navigation bar owns a different set of window controls in vertical mode.
+    await execute('Services.prefs.setBoolPref("sidebar.verticalTabs",true);return true;');
+    for(let i=0;i<60;i++) {
+      if(await execute('return document.getElementById("tabbrowser-tabs").getAttribute("orient")==="vertical"&&document.getElementById("navigator-toolbox").hasAttribute("tabs-hidden");'))break;
+      await sleep(100);
+    }
+    assert.equal(await execute('return document.getElementById("tabbrowser-tabs").getAttribute("orient");'),'vertical');
+    const verticalControls=()=>execute(`const nav=document.getElementById('nav-bar').getBoundingClientRect();return {nav:{y:nav.y,height:nav.height},buttons:[...document.querySelectorAll('#navigator-toolbox .titlebar-button')].filter(b=>b.getBoundingClientRect().width>0&&b.closest('toolbar').getBoundingClientRect().height>5&&getComputedStyle(b).visibility==='visible').map(b=>{const r=b.getBoundingClientRect(),i=b.querySelector('.toolbarbutton-icon'),ir=i.getBoundingClientRect();return {toolbar:b.closest('toolbar')?.id,x:r.x,y:r.y,width:r.width,height:r.height,iconWidth:ir.width,iconHeight:ir.height,command:b.getAttribute('command'),color:getComputedStyle(i).backgroundColor};})};`);
+    for(const layout of ['horizon','focus','cupertino'])for(const scheme of [1,0])for(const maximized of [false,true])for(const style of ['macos','jr-ligths','windows']) {
+      await execute(`window.SafariGoldenGate.write('interface-layout','${layout}');window.SafariGoldenGate.write('controls-27','${style}');Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.${maximized?'maximize':'restore'}();return true;`);
+      await sleep(100);
+      const state=await verticalControls();
+      assert.equal(state.buttons.length,3,'Exactly three native controls in vertical mode: '+JSON.stringify({layout,scheme,maximized,style,state}));
+      assert.ok(state.buttons.every(b=>b.toolbar==='nav-bar'),'Controls belong to the native navigation toolbar');
+      assert.deepEqual(state.buttons.map(b=>b.command).sort(),['cmd_closeWindow','cmd_minimizeWindow',maximized?'cmd_restoreWindow':'cmd_maximizeWindow'].sort(),'Original native window commands are preserved');
+      for(const b of state.buttons) {
+        assert.equal(b.width,style==='windows'?46:22);
+        assert.ok(Math.abs(b.y+b.height/2-(state.nav.y+state.nav.height/2))<1,'Signals stay vertically centered');
+        if(style!=='windows'){assert.equal(b.iconWidth,14);assert.equal(b.iconHeight,14);}
+      }
+      if(style!=='windows') {
+        const sorted=state.buttons.toSorted((a,b)=>a.x-b.x);
+        assert.ok(sorted.slice(1).every((b,i)=>Math.abs(b.x-sorted[i].x-22)<.1),'Vertical macOS signals retain the 8px visual gap');
+      }
+      assert.equal(await execute(`return [...document.querySelectorAll('#nav-bar .titlebar-button')].filter(b=>b.getBoundingClientRect().width>0).every(b=>{const r=b.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('.titlebar-button')===b;});`),true,'Every visible signal has a reachable native hit target');
+      console.log('PASS vertical signals:',layout,scheme,maximized,style);
+    }
+    await execute('Services.prefs.setBoolPref("sidebar.verticalTabs",false);window.SafariGoldenGate.write("interface-layout","horizon");window.SafariGoldenGate.write("controls-27","macos");return true;');
+    await sleep(200);
+    assert.equal((await snapshot()).length,3,'Returning to horizontal tabs restores the original native signals');
+  } else if (process.argv.includes('--menu-glass-only')) {
+    assert.equal(await execute('return window.SafariGoldenGate.read("liquid-glass-menus");'),true,'Preserve the previous appearance by default');
+    fixtureServer=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Disposable menu glass QA</title>');});
+    await new Promise(resolve=>fixtureServer.listen(0,'127.0.0.1',resolve));
+    await command('Marionette:SetContext',{value:'content'});
+    await command('WebDriver:Navigate',{url:'http://127.0.0.1:'+fixtureServer.address().port+'/'});
+    await command('Marionette:SetContext',{value:'chrome'});
+    await command('WebDriver:ExecuteAsyncScript',{script:'const done=arguments[arguments.length-1];window.StarUI._autoCloseTimeout=60000;window.PlacesCommandHook.bookmarkPage().then(()=>done(true),e=>done({error:String(e)}));',args:[],newSandbox:true});
+    await sleep(100);
+    await execute('document.getElementById("editBookmarkPanelRemoveButton").click();return true;');
+    await execute(`
+      window.FullPageTranslationsPanel.elements.panel;window.SelectTranslationsPanel.elements.panel;window.DownloadsPanel.initialize();
+      for(const id of ['editBookmarkPanelTemplate','template-identity-popup','template-permission-popup','template-protections-popup','unified-extensions-panel-template']) {
+        const t=document.getElementById(id);if(t)t.replaceWith(t.content);
+      }
+      window.__ggMenuPanels=['editBookmarkPanel','full-page-translations-panel','select-translations-panel','downloadsPanel',
+        'unified-extensions-panel','identity-popup','permission-popup','protections-popup'];
+      for(const id of window.__ggMenuPanels){const p=document.getElementById(id);p.hidden=false;p.openPopupAtScreen(120,160,false);p.hidePopup();}
+      window.PanelUI.show();return true;
+    `);
+    await sleep(600);
+    await execute('window.PanelUI.hide();window.SafariGoldenGate.open(window);return true;');
+    for(let i=0;i<40;i++){
+      if(await execute('return !!window.gBrowser.selectedBrowser.contentDocument?.getElementById("setting-liquid-glass-menus");'))break;
+      await sleep(100);
+    }
+    const ui=await execute(`const d=window.gBrowser.selectedBrowser.contentDocument,b=d.getElementById('setting-liquid-glass-menus');
+      d.getElementById('nav-context').click();return {checked:b.checked,disabled:b.disabled,role:b.getAttribute('role'),
+        label:d.getElementById(b.getAttribute('aria-labelledby')).textContent,
+        previous:b.closest('.setting-row').previousElementSibling.querySelector('input')?.id};`);
+    assert.equal(ui.checked,true);assert.equal(ui.disabled,false);assert.equal(ui.role,'switch');
+    assert.equal(ui.previous,'setting-liquid-glass-context-menu','New switch is immediately below right-click glass');
+    assert.match(ui.label,/menus e pop-ups/);
+    const clickMenuSwitch=()=>execute(`const d=window.gBrowser.selectedBrowser.contentDocument;d.getElementById('setting-liquid-glass-menus').click();return window.SafariGoldenGate.read('liquid-glass-menus');`);
+    assert.equal(await clickMenuSwitch(),false,'The real settings checkbox saves its preference');
+    assert.equal(await execute('return Services.prefs.getBoolPref("safari-golden-gate.appearance.liquid-glass.menus");'),false);
+    assert.equal(await clickMenuSwitch(),true);
+    for(const scheme of [1,0])for(const menus of [false,true])for(const context of [false,true]) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('liquid-glass-menus',${menus});window.SafariGoldenGate.write('liquid-glass-context-menu',${context});return true;`);
+      await sleep(80);
+      const paint=await execute(`
+        const root=document.documentElement;
+        const readSurface=p=>{const slot=p.shadowRoot?.querySelector('[part~="content"]');if(!slot)return {id:p.id,missing:true,shadow:p.shadowRoot?.innerHTML.slice(0,400)};const s=getComputedStyle(slot);return {id:p.id,background:s.backgroundColor,filter:s.backdropFilter};};
+        const panels=window.__ggMenuPanels.map(id=>readSurface(document.getElementById(id)));
+        const app=readSurface(document.getElementById('appMenu-popup'));
+        const history=document.getElementById('backForwardMenu'),tab=document.getElementById('tabContextMenu');
+        const menu=p=>{const c=getComputedStyle(p);return {background:c.getPropertyValue('--gg-context-surface').trim(),filter:c.getPropertyValue('--gg-context-filter').trim(),kind:p.getAttribute('data-gg-menu-surface')};};
+        return {panels,app,history:menu(history),tab:menu(tab),context:getComputedStyle(root).getPropertyValue('--gg-context-filter').trim(),
+          menus:root.hasAttribute('data-golden-gate-glass-menus'),url:root.hasAttribute('data-golden-gate-glass-url'),
+          fields:getComputedStyle(document.getElementById('editBMPanel_namePicker')).backdropFilter};
+      `);
+      const surface=scheme===1?(menus?'rgba(255, 255, 255, 0.88)':'rgb(255, 255, 255)'):(menus?'rgba(40, 40, 40, 0.92)':'rgb(40, 40, 40)');
+      assert.equal(paint.menus,menus);assert.equal(paint.url,true,'Toolbar glass is independent');
+      for(const panel of [...paint.panels,paint.app]){assert.ok(!panel.missing,JSON.stringify(panel));assert.equal(panel.background,surface,panel.id+' obeys menu glass');}
+      assert.equal(paint.app.filter,menus?'blur(12px) saturate(1.5)':'none');
+      assert.equal(paint.fields==='none',!menus,'Dialog input glass follows menu glass');
+      assert.equal(paint.context,context?'blur(12px) saturate(1.5)':'none','Page right-click glass is independent');
+      assert.equal(paint.tab.filter,context?'blur(12px) saturate(1.5)':'none','Tab right-click glass is independent');
+      assert.equal(paint.history.kind,'true');assert.equal(paint.history.filter,menus?'blur(12px) saturate(1.5)':'none','History dropdown uses menu glass');
+      console.log('PASS menu glass:',scheme===1?'light':'dark','menus='+menus,'right-click='+context,'9 native panels, inputs and separate context/dropdown settings.');
+    }
+    await execute('window.SafariGoldenGate.write("context-macos",false);return true;');
+    assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("setting-liquid-glass-menus").disabled;'),false,'Traditional right-click does not disable menu glass');
+    await execute('window.SafariGoldenGate.write("liquid-glass-menus",false);window.SafariGoldenGate.write("liquid-glass",false);return true;');
+    assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("setting-liquid-glass-menus").disabled;'),true,'Master glass disables subordinate switch');
+    assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-glass-menus");'),false);
+    await execute('window.SafariGoldenGate.write("liquid-glass",true);return true;');
+    assert.equal(await execute('return window.SafariGoldenGate.read("liquid-glass-menus");'),false,'Master switch preserves saved customization');
+    assert.equal(await execute('return document.documentElement.hasAttribute("data-golden-gate-glass-menus");'),false);
+    await execute('window.SafariGoldenGate.write("context-macos",true);window.SafariGoldenGate.write("liquid-glass-menus",true);return true;');
+    console.log('PASS live accessible settings, saved preference, independent right-click and master switch behavior.');
+  } else if (process.argv.includes('--buttons-only')) {
+    // Instantiate real Firefox UI templates, without running their actions.
+    // The extra test buttons below have only a local counter handler.
+    await execute(`
+      window.FullPageTranslationsPanel.elements.panel;
+      window.SelectTranslationsPanel.elements.panel;
+      window.DownloadsPanel.initialize();
+      window.PanelMultiView.getViewNode(document,'appMenu-mainView');
+      for(const id of ['editBookmarkPanelTemplate','template-identity-popup','template-permission-popup','template-protections-popup','unified-extensions-panel-template','PictureInPicturePanelTemplate']) {
+        const t=document.getElementById(id);if(t)t.replaceWith(t.content);
+      }
+      const panel=document.createXULElement('vbox');panel.id='gg-button-qa';
+      const row=document.createElementNS('http://www.w3.org/1999/xhtml','div');
+      row.style.cssText='display:flex;gap:8px;padding:16px;align-items:center';
+      for(const type of ['default','primary','destructive','split']) {
+        const b=document.createElementNS('http://www.w3.org/1999/xhtml','moz-button');
+        b.id='gg-button-'+type;b.type=type;b.label={default:'Cancelar',primary:'Salvar',destructive:'Remover',split:'Opções'}[type];
+        b.addEventListener('click',()=>{window.__ggButtonClicks=(window.__ggButtonClicks||0)+1;});
+        row.append(b);
+      }
+      panel.append(row);document.getElementById('navigator-toolbox').append(panel);return true;
+    `);
+    await sleep(150);
+    for(const scheme of [1,0]) for(const glass of [true,false]) {
+      await execute(`Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',${scheme});window.SafariGoldenGate.write('liquid-glass',${glass});return true;`);
+      await sleep(150);
+      const inventory=await execute(`
+        const nodes=[...document.querySelectorAll('moz-button'),...(window.PanelMultiView.getViewNode(document,'appMenu-mainView')?.querySelectorAll('moz-button')||[])];
+        return [...new Set(nodes)].filter(b=>b.isConnected&&b.shadowRoot&&getComputedStyle(b).display&&!String(b.type||'default').split(' ').some(t=>['ghost','icon','toolbar','menu','muted'].includes(t))).map(b=>{
+          const p=b.shadowRoot?.querySelector('[part~="button"]'),s=getComputedStyle(b),v=p&&getComputedStyle(p);
+          return {id:b.id||b.className,type:b.type,disabled:b.disabled||b.parentDisabled,host:s.backgroundColor,border:s.borderWidth,padding:s.padding,
+            background:v?.backgroundColor,color:v?.color,radius:v?.borderRadius,fill:s.getPropertyValue('--gg-button-fill').trim()};
+        });
+      `);
+      assert.ok(inventory.length>=30,'Audit real migrated native actions, not only a fixture');
+      for(const button of inventory) {
+        assert.equal(button.host,'rgba(0, 0, 0, 0)',button.id+' host must not paint a second button');
+        assert.equal(button.border,'0px',button.id+' has no outer border');
+        assert.equal(button.padding,'0px',button.id+' has no duplicated padding');
+        assert.ok(button.background,button.id+' has a native painted part');
+        if(button.type!=='split')assert.equal(button.radius,'999px',button.id+' keeps capsule corners');
+        if(button.type==='primary'&&!button.disabled)assert.equal(button.background,'rgb(0, 122, 255)',button.id+' primary accent');
+      }
+      const probe=async(type,state='normal')=>{
+        if(state==='hover'){
+          const point=await execute(`const r=document.getElementById('gg-button-${type}').getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};`);
+          await command('WebDriver:PerformActions',{actions:[{type:'pointer',id:'mouse',parameters:{pointerType:'mouse'},actions:[{type:'pointerMove',duration:0,origin:'viewport',...point}]}]});
+        }
+        return execute(`
+        return (async()=>{
+        const b=document.getElementById('gg-button-${type}'),part=b.shadowRoot.querySelector('[part~="button"]'),inner=b.buttonEl;
+        for(const pseudo of [':hover',':active',':focus-visible'])for(const node of [b,inner])InspectorUtils.removePseudoClassLock(node,pseudo);
+        b.disabled=${state==='disabled'};
+        if(${JSON.stringify(state)}==='hover')for(const node of [b,inner])InspectorUtils.addPseudoClassLock(node,':hover');
+        if(${JSON.stringify(state)}==='active')for(const node of [b,inner]){InspectorUtils.addPseudoClassLock(node,':hover');InspectorUtils.addPseudoClassLock(node,':active');}
+        if(${JSON.stringify(state)}==='focus')InspectorUtils.addPseudoClassLock(inner,':focus-visible');
+        await b.updateComplete;await new Promise(resolve=>window.setTimeout(resolve,180));
+        const c=getComputedStyle(part),s=getComputedStyle(inner),r=b.getBoundingClientRect(),p=part.getBoundingClientRect();
+        const chevron=b.shadowRoot.querySelector('[part~="chevron-button"]');
+        return {background:c.backgroundColor,color:c.color,radius:c.borderRadius,height:r.height,partHeight:p.height,
+          innerBackground:s.backgroundColor,innerBorder:s.borderWidth,focus:c.outlineWidth,opacity:getComputedStyle(b).opacity,
+          hovered:b.matches(':hover'),innerHovered:inner.matches(':hover'),fill:getComputedStyle(b).getPropertyValue('--gg-button-fill'),
+          chevron:chevron?getComputedStyle(chevron).borderRadius:null};
+        })();
+      `);};
+      for(const type of ['default','primary','destructive','split']) {
+        const normal=await probe(type),hover=await probe(type,'hover'),active=await probe(type,'active'),disabled=await probe(type,'disabled');
+        assert.equal(normal.height,32);assert.equal(normal.partHeight,32);
+        assert.equal(normal.innerBackground,'rgba(0, 0, 0, 0)','Native inner button is transparent');
+        assert.equal(normal.innerBorder,'0px');
+        assert.notEqual(normal.background,hover.background,type+' hover feedback');
+        assert.notEqual(hover.background,active.background,type+' pressed feedback');
+        assert.equal(disabled.background,scheme===1?'rgb(226, 226, 226)':'rgb(41, 41, 43)');
+        assert.equal(disabled.opacity,'0.45');
+        assert.equal((await probe(type,'focus')).focus,'2px','Keyboard focus remains visible');
+        await probe(type);
+        const clicks=await execute(`const b=document.getElementById('gg-button-${type}');window.__ggButtonClicks=0;b.click();b.disabled=true;b.click();b.disabled=false;return window.__ggButtonClicks;`);
+        assert.equal(clicks,1,'Native enabled click and disabled protection are preserved');
+      }
+      if(process.argv.includes('--keep-qa')) {
+        const png=await execute(`const r=document.getElementById('gg-button-qa').getBoundingClientRect(),c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=470;c.height=Math.ceil(r.height);c.getContext('2d').drawWindow(window,r.x,r.y,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];`);
+        fs.writeFileSync(path.join(qa,'buttons-'+scheme+'-'+glass+'.png'),Buffer.from(png,'base64'));
+      }
+      console.log('PASS buttons:',scheme===1?'light':'dark','glass='+glass,inventory.length,'native actions; single surface, geometry, hover, pressed, focus and disabled commands.');
+    }
+    await execute('document.getElementById("gg-button-qa").remove();return true;');
   } else if (process.argv.includes('--close-dialog-only')) {
     // Use the native prompt service with Firefox's translated close labels,
     // but never call the actual browser/window closing commands.
@@ -1038,7 +1725,7 @@ try {
       const p=document.getElementById(${JSON.stringify(id)}),slot=p.shadowRoot.querySelector('[part~="content"]'),s=getComputedStyle(slot),h=getComputedStyle(p);
       const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,cx:r.x+r.width/2,cy:r.y+r.height/2};};
       const visible=el=>{const r=el.getBoundingClientRect();return !el.hidden&&r.width>0&&r.height>0;};
-      const controls={};for(const el of p.querySelectorAll('button,menulist,textarea,.translations-panel-settings-gear-icon'))if(visible(el)){const c=getComputedStyle(el);controls[el.id||el.localName]={...rect(el),radius:c.borderRadius,background:c.backgroundColor,color:c.color,shadow:c.boxShadow,filter:c.backdropFilter,effect:c.filter,scale:c.scale};}
+      const controls={};for(const el of p.querySelectorAll('button,moz-button,menulist,textarea,.translations-panel-settings-gear-icon'))if(visible(el)){const part=el.shadowRoot?.querySelector('[part~="button"]'),c=getComputedStyle(part||el);controls[el.id||el.localName]={...rect(el),radius:c.borderRadius,background:c.backgroundColor,color:c.color,shadow:c.boxShadow,filter:c.backdropFilter,effect:c.filter,scale:c.scale};}
       const gear=p.querySelector('.translations-panel-settings-gear-icon'),glyph=gear.querySelector('image'),header=gear.closest('.panel-header');
       const nativeView=p.matches('.translations-panel-view')?p:p.querySelector('.translations-panel-view');
       return {state:p.state,radius:s.borderRadius,nativeRadius:h.getPropertyValue('--panel-border-radius').trim(),host:h.backgroundColor,hostBorder:h.borderWidth,shadow:s.boxShadow,border:s.borderWidth,background:s.backgroundColor,filter:s.backdropFilter,color:s.color,controls,gear:rect(gear),glyph:rect(glyph),header:rect(header),view:rect(nativeView),viewFont:parseFloat(getComputedStyle(nativeView).fontSize)};
@@ -1102,7 +1789,7 @@ try {
       const p=document.getElementById('editBookmarkPanel'),s=getComputedStyle(p.shadowRoot.querySelector('[part~="content"]'));
       const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,cx:r.x+r.width/2,cy:r.y+r.height/2};};
       const fields={};for(const id of ['editBMPanel_namePicker','editBMPanel_folderMenuList','editBMPanel_foldersExpander','editBookmarkPanelDoneButton','editBookmarkPanelRemoveButton','editBookmarkPanel_showForNewBookmarks']){
-        const el=document.getElementById(id),c=getComputedStyle(el);fields[id]={...rect(el),radius:c.borderRadius,background:c.backgroundColor,filter:c.backdropFilter,effect:c.filter,shadow:c.boxShadow,scale:c.scale,color:c.color,border:c.borderWidth,html:el.outerHTML.slice(0,220)};
+        const el=document.getElementById(id),part=el.shadowRoot?.querySelector('[part~="button"]'),c=getComputedStyle(part||el),h=getComputedStyle(el);fields[id]={...rect(el),radius:c.borderRadius,background:c.backgroundColor,filter:c.backdropFilter,effect:c.filter,shadow:c.boxShadow,scale:c.scale,color:c.color,border:c.borderWidth,host:part?h.backgroundColor:null,hostBorder:part?h.borderWidth:null,html:el.outerHTML.slice(0,220)};
       }
       const checkbox=document.querySelector('#editBookmarkPanel_showForNewBookmarks .checkbox-check');
       const arrow=document.querySelector('#editBMPanel_foldersExpander .button-icon');
@@ -1129,6 +1816,7 @@ try {
       for(const id of ['editBMPanel_namePicker','editBMPanel_folderMenuList','editBMPanel_foldersExpander','editBookmarkPanelDoneButton','editBookmarkPanelRemoveButton']) {
         assert.equal(fields[id].height,32,id+' has the shared control height');
         assert.equal(fields[id].shadow,'none',id+' has no layered glow');
+        if(fields[id].host!==null){assert.equal(fields[id].host,'rgba(0, 0, 0, 0)');assert.equal(fields[id].hostBorder,'0px');}
       }
       for(const id of ['editBMPanel_namePicker','editBMPanel_folderMenuList']) assert.match(fields[id].filter,/blur\(3px\)/,id+' retains optional field glass');
       for(const id of ['editBMPanel_foldersExpander','editBookmarkPanelDoneButton','editBookmarkPanelRemoveButton']) {assert.equal(fields[id].filter,'none');assert.equal(fields[id].effect,'none');assert.equal(fields[id].scale,'none');}
@@ -1490,6 +2178,10 @@ try {
   fixtureServer?.closeAllConnections(); fixtureServer?.close();
   if (!owned) child.kill();
   for (const waiter of pending.values()) clearTimeout(waiter.timer);
+  for (let attempt=0;attempt<40&&!exited;attempt++) await sleep(100);
   child.unref();
-  console.log("QA files retained at:", qa);
+  const resolvedQA=fs.realpathSync(qa),tempRoot=fs.realpathSync(os.tmpdir());
+  if(path.dirname(resolvedQA).toLowerCase()!==tempRoot.toLowerCase()||!path.basename(resolvedQA).startsWith('golden-gate-toolbar-glass-qa-'))throw new Error('Unsafe QA cleanup path');
+  if(exited&&!process.argv.includes('--keep-qa'))fs.rmSync(resolvedQA,{recursive:true,force:true,maxRetries:5,retryDelay:200});
+  else console.log("QA files retained at:",qa);
 }

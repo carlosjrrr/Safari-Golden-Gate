@@ -25,6 +25,32 @@
   // Every optional feature belongs here and is rendered by the same settings UI.
   const features = Object.freeze([
     Object.freeze({
+      id: "adaptive-colors",
+      preference: PREFIX + "appearance.adaptive-colors",
+      category: "appearance",
+      type: "toggle",
+      title: "Cores adaptativas (ATBC)",
+      description: "Permite que a Adaptive Tab Bar Colour pinte a barra, as abas e os controles, mantendo o Liquid Glass.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
+      id: "interface-layout",
+      preference: PREFIX + "interface.layout",
+      category: "interface",
+      type: "choice",
+      control: "interface-cards",
+      title: "Estilo da interface",
+      description: "Escolha entre uma barra compacta ou a disposição tradicional do Safari.",
+      defaultValue: "horizon",
+      options: Object.freeze([
+        Object.freeze({ value: "horizon", label: "Horizon", description: "Compacta: controles, endereço e guias na mesma linha." }),
+        Object.freeze({ value: "focus", label: "Focus", description: "Compacta sem URL fixa. Pesquise pelo Spotlight com Ctrl+K." }),
+        Object.freeze({ value: "cupertino", label: "Cupertino", description: "Safari tradicional: controles e URL em cima, guias embaixo. Spotlight pelos atalhos." }),
+      ]),
+      restartRequired: false,
+    }),
+    Object.freeze({
       id: "home-layout",
       preference: PREFIX + "home.layout",
       category: "home",
@@ -168,6 +194,16 @@
       restartRequired: false,
     }),
     Object.freeze({
+      id: "liquid-glass-menus",
+      preference: PREFIX + "appearance.liquid-glass.menus",
+      category: "context",
+      type: "toggle",
+      title: "Liquid Glass nos menus e pop-ups",
+      description: "Vidro nos menus e painéis do tema. Desative para usar fundos opacos, sem mudar o clique direito.",
+      defaultValue: true,
+      restartRequired: false,
+    }),
+    Object.freeze({
       id: "context-macos",
       preference: PREFIX + "context.macos",
       category: "context",
@@ -249,12 +285,19 @@
     }),
     Object.freeze({
       id: "controls-27",
-      preference: PREFIX + "controls.golden-gate-27",
+      preference: PREFIX + "controls.style",
+      legacyBooleanPreference: PREFIX + "controls.golden-gate-27",
       category: "appearance",
-      type: "toggle",
+      type: "choice",
+      control: "select",
       title: "Botões de sinais",
-      description: "Escolha o visual macOS ou os botões padrão do Windows para minimizar, maximizar e fechar.",
-      defaultValue: true,
+      description: "Escolha macOS, Windows ou jr ligths para minimizar, maximizar e fechar.",
+      defaultValue: "macos",
+      options: Object.freeze([
+        Object.freeze({ value: "macos", label: "macOS" }),
+        Object.freeze({ value: "windows", label: "Windows" }),
+        Object.freeze({ value: "jr-ligths", label: "jr ligths" }),
+      ]),
       restartRequired: false,
     }),
     Object.freeze({
@@ -368,6 +411,10 @@
     if (!feature) throw new Error("Unknown Golden Gate feature: " + id);
     if (feature.type === "choice") {
       try {
+        // Preserve the old two-way selection until a new style is chosen.
+        if (feature.legacyBooleanPreference && !Services.prefs.prefHasUserValue(feature.preference)) {
+          return Services.prefs.getBoolPref(feature.legacyBooleanPreference, true) ? "macos" : "windows";
+        }
         const value = Services.prefs.getStringPref(feature.preference, feature.defaultValue);
         return feature.options.some(option => option.value === value) ? value : feature.defaultValue;
       } catch (_) { return feature.defaultValue; }
@@ -392,6 +439,9 @@
     else if (feature.type === "choice") {
       if (typeof value !== "string" || !feature.options.some(option => option.value === value))
         throw new Error("Invalid Golden Gate choice");
+      // Firefox may discard an explicit value equal to the default. Keep the
+      // legacy fallback consistent so selecting macOS cannot revert to Windows.
+      if (feature.legacyBooleanPreference) Services.prefs.setBoolPref(feature.legacyBooleanPreference, value !== "windows");
       Services.prefs.setStringPref(feature.preference, value);
     }
     else {
@@ -498,10 +548,12 @@
     if (!window || window.closed || !window.document?.documentElement) return;
     const root = window.document.documentElement;
     if (!root.style) return; // Non-UI XML documents can also notify window load.
+    root.setAttribute("data-golden-gate-interface", read("interface-layout"));
+    root.toggleAttribute("data-golden-gate-adaptive-colors", read("adaptive-colors"));
     root.style.setProperty("--personal-compact-urlbar-width", read("urlbar-width") + "px");
     if (read("liquid-glass")) root.setAttribute("data-golden-gate-liquid-glass", "true");
     else root.removeAttribute("data-golden-gate-liquid-glass");
-    for (const area of ["url", "buttons", "tabs", "context-menu"]) {
+    for (const area of ["url", "buttons", "tabs", "context-menu", "menus"]) {
       const attribute = "data-golden-gate-glass-" + area;
       if (read("liquid-glass") && read("liquid-glass-" + area) && (area !== "context-menu" || read("context-macos"))) root.setAttribute(attribute, "true");
       else root.removeAttribute(attribute);
@@ -512,7 +564,9 @@
     else root.removeAttribute("data-golden-gate-font");
     if (read("sf-sidebar")) root.setAttribute("data-golden-gate-sidebar", "sf-symbols");
     else root.removeAttribute("data-golden-gate-sidebar");
-    root.setAttribute("data-golden-gate-controls", read("controls-27") ? "27" : "windows");
+    const controlStyle = read("controls-27");
+    root.setAttribute("data-golden-gate-controls", controlStyle === "windows" ? "windows" : "27");
+    root.setAttribute("data-golden-gate-controls-variant", controlStyle);
     if (read("navigation-pill")) root.setAttribute("data-golden-gate-navigation", "pill");
     else root.removeAttribute("data-golden-gate-navigation");
     if (read("round-toolbar-buttons")) root.setAttribute("data-golden-gate-round-buttons", "true");
@@ -833,6 +887,12 @@
       const motionScope = {};
       Services.scriptloader.loadSubScript("chrome://golden-gate/content/menu-motion.js", motionScope, "UTF-8");
       motionScope.GoldenGateMenuMotion.setup(window, read);
+      const vpnScope = {};
+      Services.scriptloader.loadSubScript("chrome://golden-gate/content/vpn-menu.js", vpnScope, "UTF-8");
+      vpnScope.GoldenGateVPNMenu.setup(window);
+      const interfaceScope = {};
+      Services.scriptloader.loadSubScript("chrome://golden-gate/content/interface.js", interfaceScope, "UTF-8");
+      interfaceScope.GoldenGateInterface.setup(window, read);
       setupTranslationDragging(window);
       setupCompactTabGroups(window);
       setupIdleDownloads(window).catch(error => Components.utils.reportError(error));
@@ -850,9 +910,33 @@
             const url = document.getElementById("urlbar-container");
             const toolbar = document.getElementById("TabsToolbar");
             const tabs = document.getElementById("tabbrowser-tabs");
+            if (read("interface-layout") === "cupertino" && !root.hasAttribute("customizing")) {
+              const target = document.getElementById("nav-bar-customization-target");
+              const gap = 6;
+              const rects = ids => ids.map(id => document.getElementById(id)?.getBoundingClientRect()).filter(r => r?.width > 0);
+              const left = Math.max(box.left + gap, ...rects(["sidebar-button", "back-button", "forward-button", "stop-reload-button"]).map(r => r.right + gap));
+              const right = Math.min(box.right - gap, ...rects(["new-tab-button", "downloads-button", "fxa-toolbar-menu-button", "unified-extensions-button", "PanelUI-menu-button", "nav-bar-overflow-button"]).map(r => r.left - gap));
+              const available = Math.max(0, right - left);
+              const center = box.left + box.width / 2;
+              const symmetric = Math.max(0, 2 * Math.min(center - left, right - center));
+              const width = Math.min(680, available, Math.max(Math.min(112, available), symmetric));
+              const x = Math.max(left, Math.min(center - width / 2, right - width));
+              root.style.setProperty("--gg-cupertino-url-left", (x - target.getBoundingClientRect().left) + "px");
+              root.style.setProperty("--gg-cupertino-url-width", width + "px");
+            } else {
+              root.style.removeProperty("--gg-cupertino-url-left");
+              root.style.removeProperty("--gg-cupertino-url-width");
+            }
             if (toolbox && url && toolbar && tabs &&
-                !root.hasAttribute("customizing") && tabs.getAttribute("orient") !== "vertical") {
-              const urlBox = url.getBoundingClientRect();
+                !root.hasAttribute("customizing") && tabs.getAttribute("orient") !== "vertical" && read("interface-layout") !== "cupertino") {
+              const focusLayout = read("interface-layout") === "focus";
+              const urlBox = focusLayout ? {
+                width: 1,
+                right: Math.max(box.left, ...["sidebar-button", "back-button", "forward-button", "stop-reload-button"].map(id => {
+                  const rect = document.getElementById(id)?.getBoundingClientRect();
+                  return rect?.width > 0 ? rect.right : box.left;
+                })),
+              } : url.getBoundingClientRect();
               if (urlBox.width > 0) {
                 const toolbarBox = toolbar.getBoundingClientRect();
                 // Account for the first tab's own margin, not just the toolbar box.

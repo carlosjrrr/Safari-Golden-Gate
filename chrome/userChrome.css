@@ -28,3 +28,8 @@
 @import "golden-gate-translation-dialogs.css";
 @import "golden-gate-native-panels.css";
 @import "golden-gate-close-dialog.css";
+@import "golden-gate-button-compat.css";
+@import "golden-gate-interface.css";
+@import "golden-gate-adaptive-colors.css";
+@import "golden-gate-split-tabs.css";
+@import "golden-gate-private.css";

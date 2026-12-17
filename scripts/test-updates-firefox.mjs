@@ -76,7 +76,7 @@ try {
     if (await execute('return !!window.gBrowser.selectedBrowser.contentDocument?.getElementById("setting-update-notifications");')) break;
     await sleep(250);
   }
-  assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.querySelectorAll(".setting-row").length;'),17);
+  assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("setting-update-notifications").checked;'),true,'The update-notification control reflects the enabled default');
   assert.equal(await execute('return window.gBrowser.selectedBrowser.contentDocument.getElementById("check-updates").textContent;'),"Verificar atualizações");
   await execute('window.gBrowser.selectedBrowser.contentDocument.getElementById("nav-updates").click();return true;');
   if (offlineFixture) await execute(`
@@ -85,7 +85,7 @@ try {
       constructor(options) { window.__goldenGateRequestOptions = options; this.channel = { loadFlags: 0 }; }
       open(method,url) { this.responseURL = url; }
       setRequestHeader() {}
-      send() { window.setTimeout(() => { this.status = 200; this.responseText = JSON.stringify({tag_name:"v2.0.0",draft:false,prerelease:false}); this.onload(); },0); }
+      send() { window.setTimeout(() => { this.status = 200; this.responseText = JSON.stringify({tag_name:"v"+window.SafariGoldenGate.updates.config.version,draft:false,prerelease:false}); this.onload(); },0); }
     };
     return true;
   `);

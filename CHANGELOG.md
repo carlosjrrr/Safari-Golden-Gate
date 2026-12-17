@@ -2,6 +2,19 @@
 
 All notable changes to Safari Golden Gate are documented in this file.
 
+## 2.1.0 — 2026-12-17
+
+- Three interface arrangements: Horizon keeps the compact URL-and-tabs row; Focus hides the fixed URL bar; Cupertino places the URL and controls above a traditional tab row.
+- Native Spotlight search in Focus and Cupertino. Ctrl+K matches Ctrl+L, selects the current page address, and keeps the search-engine picker above the open search panel.
+- Compatibility with Adaptive Tab Bar Color: native extension palettes colour the toolbar, tabs and controls while preserving glass and appropriate contrast. Includes an independent opt-out.
+- Added jr ligths alongside macOS and Windows window controls; restored title-bar controls with vertical tabs.
+- Split View tabs share one capsule with a persistent divider; long tab titles clip cleanly without ellipses. Entering or leaving Split View no longer opens Spotlight unexpectedly.
+- Private windows now have coherent light/dark colours across the toolbar, tabs, menus, native private start page and Spotlight, without changing standard windows.
+- Firefox 162 updates: the VPN entry is placed above History in the main menu; native buttons and saved-password confirmations use the theme's visual treatment.
+- Added an independent Liquid Glass switch for menus and pop-ups, alongside the existing right-click glass control.
+- New presentation with the author's glass wordmark, a 20-second motion, original light/dark interface comparisons and an installer-first guide.
+- The EXE and manual ZIP are built from the same 2.1.0 runtime, with matching SHA-256 checksums. Existing theme choices remain preserved when updating.
+
 ## 2.0.0 — 2026-12-04
 
 - New installation defaults: Lock Screen with small bold serif time, profile and one shortcut row; SF Pro, Firefox appearance matching, macOS controls and menus, all Liquid Glass options, and update notifications enabled. The URL bar remains 218 px.

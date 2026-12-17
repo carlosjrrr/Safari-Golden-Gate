@@ -1,4 +1,15 @@
 /* Registered only while Golden Gate dark mode is enabled. Never style web URLs. */
+@-moz-document url("about:privatebrowsing") {
+  :root.private {
+    --gg-private-page-canvas: #211b2b !important;
+    --gg-private-page-ink: #f5f5f7 !important;
+    --gg-private-page-muted: #d5cbdf !important;
+    --gg-private-page-card: #3b3248 !important;
+    --gg-private-page-edge: #716180 !important;
+    --gg-private-page-link: #d0acff !important;
+    --gg-private-page-scheme: dark !important;
+  }
+}
 /* Library chrome must be dark before its load handler applies theme attributes.
  * This pre-registered sheet matches from the first style calculation. */
 @-moz-document url-prefix("chrome://browser/content/places/") {

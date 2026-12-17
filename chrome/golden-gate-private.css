@@ -1,0 +1,143 @@
+/* Firefox forces a dark native scheme in private windows. Keep Golden Gate's
+ * chosen light/dark palette coherent instead of combining white native text,
+ * dark legacy purple toolbars and light glass. Paint/colour only; never change
+ * private-browsing preferences, storage, history, widgets or browser commands.
+ */
+@media (forced-colors: none) {
+  :root[privatebrowsingmode="temporary"]:not(#gg-private):not(#gg-private-palette):not(#gg-private-surface):not(#gg-private-contrast):not(#gg-private-priority) {
+    --gg-private-frame: #f1ecf6;
+    --gg-private-ink: #1c1c1e;
+    --gg-private-control: #fff;
+    --gg-private-inactive: #e4deeb;
+    --gg-private-hover: #eee8f4;
+    --gg-private-field: #faf7ff;
+    --gg-private-edge: #d4cbdc;
+    --gg-private-icon-filter: brightness(0);
+    color-scheme: light !important;
+    &[data-golden-gate-color-scheme="dark"] {
+      --gg-private-frame: #211b2b;
+      --gg-private-ink: #f5f5f7;
+      --gg-private-control: #3b3248;
+      --gg-private-inactive: #2d2637;
+      --gg-private-hover: #473c55;
+      --gg-private-field: #302838;
+      --gg-private-edge: #5e506d;
+      --gg-private-icon-filter: brightness(0) invert(1);
+      color-scheme: dark !important;
+    }
+    --personal-navigation-background: var(--gg-private-frame) !important;
+    --personal-control-background: var(--gg-private-control) !important;
+    --personal-inactive-tab-background: var(--gg-private-inactive) !important;
+    --personal-inactive-tab-background-hover: var(--gg-private-hover) !important;
+    --personal-control-background-hover: var(--gg-private-hover) !important;
+    --personal-control-background-active: var(--gg-private-inactive) !important;
+    --personal-control-border: var(--gg-private-edge) !important;
+    --personal-toolbar-icon-color: var(--gg-private-ink) !important;
+    --gnome-toolbar-background: var(--gg-private-frame) !important;
+    --gnome-headerbar-background: var(--gg-private-frame) !important;
+    --gnome-inactive-toolbar-background: var(--gg-private-frame) !important;
+    --gnome-inactive-headerbar-background: var(--gg-private-frame) !important;
+    --gnome-tabstoolbar-background: var(--gg-private-frame) !important;
+    --gnome-toolbar-color: var(--gg-private-ink) !important;
+    --gnome-inactive-toolbar-color: var(--gg-private-ink) !important;
+    --gnome-tabbar-tab-color: var(--gg-private-ink) !important;
+    --gnome-tabbar-tab-active-color: var(--gg-private-ink) !important;
+    --gnome-tabbar-tab-hover-color: var(--gg-private-ink) !important;
+    --gnome-sidebar-background: var(--gg-private-frame) !important;
+    --gnome-sidebar-color: var(--gg-private-ink) !important;
+    --gnome-findbar-background: var(--gg-private-frame) !important;
+    --gnome-popover-background: var(--gg-dialog-surface) !important;
+    --gnome-menu-background: var(--gg-dialog-surface) !important;
+    --gnome-popover-border-color: var(--gg-dialog-edge) !important;
+    --gnome-popover-button-hover-background: var(--gg-dialog-hover) !important;
+    --gnome-popover-button-active-background: var(--gg-dialog-hover) !important;
+    --gnome-popover-separator-color: var(--gg-dialog-edge) !important;
+    --gnome-urlbar-background: var(--gg-private-field) !important;
+    --gnome-urlbar-color: var(--gg-private-ink) !important;
+    --gnome-inactive-urlbar-color: var(--gg-private-ink) !important;
+    --lwt-text-color: var(--gg-private-ink) !important;
+    --toolbar-text-color: var(--gg-private-ink) !important;
+    --toolbar-field-text-color: var(--gg-private-ink) !important;
+    --toolbar-field-text-color-focus: var(--gg-private-ink) !important;
+    --toolbar-field-background-color: var(--gg-private-field) !important;
+    --toolbar-field-background-color-focus: var(--gg-private-field) !important;
+    --tab-text-color: var(--gg-private-ink) !important;
+    --tab-text-color-selected: var(--gg-private-ink) !important;
+    --tab-text-color-hover: var(--gg-private-ink) !important;
+    --sidebar-text-color: var(--gg-private-ink) !important;
+    --sidebar-background-color: var(--gg-private-frame) !important;
+    --urlbarview-text-color-selected: var(--gg-private-ink) !important;
+    --urlbarview-text-color: var(--gg-private-ink) !important;
+    --urlbarview-secondary-text-color: var(--gg-dialog-muted) !important;
+
+    & :is(#navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #toolbar-menubar, #sidebar-main, #sidebar-box) {
+      background: var(--gg-private-frame) !important;
+      color: var(--gg-private-ink) !important;
+    }
+    & findbar { background: var(--gg-private-frame) !important; color: var(--gg-private-ink) !important; }
+    & :is(.findbar-textbox, #nav-bar #searchbar) {
+      background: var(--gg-private-field) !important;
+      color: var(--gg-private-ink) !important;
+      border-color: var(--gg-private-edge) !important;
+    }
+    & .tabbrowser-tab .tab-label,
+    & #nav-bar :is(.toolbarbutton-icon, #fxa-avatar-image, .toolbarbutton-text) {
+      color: var(--gg-private-ink) !important;
+      fill: var(--gg-private-ink) !important;
+    }
+    /* Recolour monochrome artwork only, never favicons or actual profile photos. */
+    & #navigator-toolbox :is(#back-button, #forward-button, #reload-button, #stop-button, #sidebar-button, #new-tab-button, #tabs-newtab-button, #PanelUI-menu-button) .toolbarbutton-icon {
+      filter: var(--gg-private-icon-filter) !important;
+    }
+    & #nav-bar toolbarspring:first-of-type::before {
+      filter: var(--gg-private-icon-filter) !important;
+    }
+    & #navigator-toolbox .titlebar-button .toolbarbutton-icon {
+      filter: none !important;
+    }
+    /* Firefox 162's new private-info button is not the old labeled indicator.
+     * Remove the legacy square paint, retaining its purple badge and action. */
+    & .private-browsing-indicator-button,
+    & .private-browsing-indicator-button .toolbarbutton-icon {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-color: transparent !important;
+      filter: none !important;
+    }
+    & .private-browsing-indicator-button .toolbarbutton-icon {
+      fill: #7338e2 !important;
+    }
+    & #private-browsing-info-panel {
+      --panel-background-color: var(--gg-dialog-surface) !important;
+      --panel-text-color: var(--gg-dialog-ink) !important;
+      --panel-border-color: var(--gg-dialog-edge) !important;
+      color: var(--gg-dialog-ink) !important;
+    }
+    & .tabbrowser-tab .tab-close-button {
+      -moz-context-properties: fill, fill-opacity !important;
+      list-style-image: url("chrome://global/skin/icons/close.svg") !important;
+      fill: var(--gg-private-ink) !important;
+      color: var(--gg-private-ink) !important;
+      filter: none !important;
+    }
+    & #urlbar :is(#urlbar-input, .urlbar-input-box, .urlbar-icon, #identity-icon, #tracking-protection-icon) {
+      color: var(--gg-private-ink) !important;
+      fill: var(--gg-private-ink) !important;
+    }
+    & #urlbar :is(#star-button, #identity-icon, #tracking-protection-icon) {
+      filter: var(--gg-private-icon-filter) !important;
+    }
+    &:not([data-golden-gate-glass-url="true"]):not([data-golden-gate-interface="focus"]):not([data-golden-gate-spotlight="open"]) #urlbar .urlbar-input-container {
+      background: var(--gg-private-field) !important;
+    }
+    &:not([data-golden-gate-glass-buttons="true"]) {
+      & #nav-bar :is(#sidebar-button, #reload-button, #stop-button, #PanelUI-menu-button)::before,
+      & #nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button::before,
+      & #nav-bar-customization-target::after,
+      & #navigator-toolbox :is(#new-tab-button, #tabs-newtab-button) {
+        background: var(--gg-private-control) !important;
+        border-color: var(--gg-private-edge) !important;
+      }
+    }
+  }
+}

@@ -9,9 +9,9 @@ $releaseDist = Join-Path $releaseRoot 'dist'
 $setup = Join-Path $releaseDist 'Safari-Golden-Gate-Setup.exe'
 $zipPath = Join-Path $releaseDist ('Safari-Golden-Gate-v' + $releaseVersion + '-chrome.zip')
 $checksumPath = Join-Path $releaseDist 'SHA256SUMS.txt'
-foreach ($existing in @($zipPath, $checksumPath)) {
-    if (Test-Path -LiteralPath $existing) { throw "Release output already exists; preserve it before packaging again: $existing" }
-}
+if (Test-Path -LiteralPath $zipPath) { throw "Release ZIP already exists: $zipPath" }
+# The checksum manifest describes the current build; regenerate it alongside
+# the new version instead of requiring an automatic copy of the old manifest.
 if (!(Test-Path -LiteralPath $setup)) { throw 'Build and test the installer first.' }
 if ([Diagnostics.FileVersionInfo]::GetVersionInfo($setup).FileVersion -ne ($releaseVersion + '.0')) { throw 'Installer version does not match the theme.' }
 Add-Type -AssemblyName System.IO.Compression

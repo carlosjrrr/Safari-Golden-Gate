@@ -68,6 +68,9 @@ else visited.add(manifest);
 
 function walk(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    // Generated packages and the independent video-authoring project are not
+    // Firefox runtime sources. The motion project has its own lint/type checks.
+    if (directory === root && entry.isDirectory() && [".git", "dist", "safox-motion"].includes(entry.name)) return [];
     const file = path.join(directory, entry.name);
     return entry.isDirectory() ? walk(file) : [file];
   });
@@ -102,7 +105,8 @@ else {
   const windowsManifest = fs.readFileSync(path.join(root, "installer/app.manifest"), "utf8");
   if (!installer.includes(`AssemblyVersion("${version}.0")`)) problems.add("Installer assembly version differs from theme");
   if (!windowsManifest.includes(`assemblyIdentity version="${version}.0"`)) problems.add("Windows manifest version differs from theme");
-  if (!fs.readFileSync(path.join(root, "installer/MANUAL-INSTALL.md"), "utf8").startsWith(`# Safari Golden Gate ${version}`)) problems.add("Manual package version differs from theme");
+  const manualVersion = /^# (?:Safari|Safox) Golden Gate (\d+\.\d+\.\d+)/.exec(fs.readFileSync(path.join(root, "installer/MANUAL-INSTALL.md"), "utf8"))?.[1];
+  if (manualVersion !== version) problems.add("Manual package version differs from theme");
 }
 
 console.log(`Checked ${visited.size} reachable files (${chromeFiles.length} chrome files).`);

@@ -1,0 +1,51 @@
+/* This page only. Never load a normal home layout or normal-profile data into
+ * Private Browsing, and never style websites or about:privatebrowsing's normal
+ * (non-private) warning. All native content, links and actions are retained. */
+@-moz-document url("about:privatebrowsing") {
+  @media (forced-colors: none) {
+    :root.private:not(#gg-private-page) {
+      --gg-private-page-canvas: #f5f1fa;
+      --gg-private-page-ink: #1c1c1e;
+      --gg-private-page-muted: #51495d;
+      --gg-private-page-card: #fff;
+      --gg-private-page-edge: #d4c6e4;
+      --gg-private-page-link: #7133bb;
+      --gg-private-page-scheme: light;
+      color-scheme: var(--gg-private-page-scheme) !important;
+      background: var(--gg-private-page-canvas) !important;
+      color: var(--gg-private-page-ink) !important;
+      --background-color-canvas: var(--gg-private-page-canvas) !important;
+      --background-color-box: var(--gg-private-page-card) !important;
+      --text-color: var(--gg-private-page-ink) !important;
+      --text-color-deemphasized: var(--gg-private-page-muted) !important;
+      --link-color: var(--gg-private-page-link) !important;
+      --link-color-hover: var(--gg-private-page-link) !important;
+      --link-color-active: var(--gg-private-page-link) !important;
+      --link-color-visited: var(--gg-private-page-link) !important;
+      & body { background: transparent !important; color: inherit !important; }
+      & body::before { opacity: .055; }
+      & :is(.nova-tagline, .nova-subheader, .info) { color: var(--gg-private-page-ink) !important; }
+      & :is(.info p, #info-body) { color: var(--gg-private-page-muted) !important; }
+      & a { color: var(--gg-private-page-link) !important; }
+      & content-search-handoff-ui {
+        --content-search-handoff-ui-background-color: var(--gg-private-page-card) !important;
+        --content-search-handoff-ui-color: var(--gg-private-page-ink) !important;
+        --content-search-handoff-ui-fill: var(--gg-private-page-ink) !important;
+        --content-search-handoff-ui-caret-color: var(--gg-private-page-link) !important;
+        --content-search-handoff-ui-unfocused-border-color: var(--gg-private-page-edge) !important;
+        --content-search-handoff-ui-fakefocus-border-color: var(--gg-private-page-link) !important;
+        --content-search-handoff-ui-fakefocus-box-shadow-inner: var(--gg-private-page-link) !important;
+        --content-search-handoff-ui-fakefocus-box-shadow-outer: color-mix(in srgb, var(--gg-private-page-link) 25%, transparent) !important;
+      }
+      & :is(.promo, #nova-promo) {
+        --text-color: var(--gg-private-page-ink) !important;
+        --background-color-canvas: var(--gg-private-page-card) !important;
+        --background-color-box: var(--gg-private-page-card) !important;
+        color: var(--gg-private-page-ink) !important;
+      }
+      & .promo { background-color: var(--gg-private-page-card) !important; }
+      /* The native promo shadow card owns its rounded fill, not its host. */
+      & #nova-promo { background: transparent !important; }
+    }
+  }
+}

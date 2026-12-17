@@ -1,0 +1,264 @@
+/* Native interface layouts: no widget moves, duplicate URL inputs or command
+ * replacements. Horizon is compact, Focus hides the URL, Cupertino has rows. */
+#golden-gate-spotlight-scrim { display: none !important; }
+#golden-gate-cupertino-address { display: none !important; }
+/* Remove Firefox's accent overlay. The shared card in split-tabs.css owns
+ * the only painted layer. Keep grouping/drag cues and high contrast native. */
+@media (forced-colors: none) {
+  #tabbrowser-tabs tab-split-view-wrapper:not([dragover-groupTarget]) {
+    background: transparent !important;
+  }
+}
+/* Keep the native top-level popup above Spotlight. Only its rounded content
+ * paints a surface; the wrapper/list must not add a second opaque card. */
+@media (forced-colors: none) {
+  :root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"]):not([customizing]):not(#gg-focus):not(#gg-focus-layout):not(#gg-focus-surface):not(#gg-focus-priority) #urlbar .searchmode-switcher-panel {
+    --panel-background-color: var(--gg-spotlight-surface) !important;
+    --panel-text-color: var(--gg-dialog-ink) !important;
+    --panel-border-color: transparent !important;
+    --panel-border-radius: 22px !important;
+    --panel-padding: 0px !important;
+    /* The shared shadow-slot rule consumes this token inside native panels. */
+    --gg-dialog-frost: var(--gg-spotlight-engine-frost);
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--gg-dialog-ink) !important;
+    &::part(content) {
+      background: var(--gg-spotlight-surface) !important;
+      backdrop-filter: var(--gg-spotlight-engine-frost) !important;
+      border: 0 !important;
+      border-radius: 22px !important;
+      box-shadow: inset 0 0 0 1px var(--gg-dialog-edge), 0 16px 48px rgb(0 0 0 / .25) !important;
+      padding: 0 !important;
+      color: inherit !important;
+    }
+    & .searchmode-switcher-panel-list {
+      padding: 6px !important;
+      background: transparent !important;
+      color: inherit !important;
+      font-family: inherit !important;
+    }
+    & panel-item::part(button) {
+      border-radius: 14px !important;
+      min-height: 32px !important;
+      color: inherit !important;
+      box-shadow: none !important;
+    }
+    & panel-item:is(:hover, :focus-within)::part(button) {
+      background-color: var(--gg-dialog-hover) !important;
+    }
+  }
+}
+:root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"]):not([customizing]) {
+  --personal-compact-tabs-left-base: 126px;
+  --gg-spotlight-surface: #fff;
+  --gg-spotlight-frost: none;
+  --gg-spotlight-engine-frost: none;
+}
+:root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"])[data-golden-gate-color-scheme="dark"] {
+  --gg-spotlight-surface: #282828;
+}
+@media (forced-colors: none) {
+  :root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"])[data-golden-gate-glass-url="true"] {
+    --gg-spotlight-surface: var(--gg-toolbar-glass);
+    --gg-spotlight-frost: var(--gg-toolbar-glass-filter);
+    --gg-spotlight-engine-frost: blur(18px) saturate(1.65);
+  }
+}
+:root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"][data-golden-gate-spotlight="open"]):not([customizing]):not(#gg-focus):not(#gg-focus-layout):not(#gg-focus-surface):not(#gg-focus-priority) {
+  & #urlbar-container {
+    position: fixed !important;
+    inset: min(20vh, 180px) auto auto 50% !important;
+    transform: translateX(-50%) !important;
+    flex: none !important;
+    width: min(680px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(680px, calc(100vw - 40px)) !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 10002 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  & #urlbar {
+    box-sizing: border-box !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 58px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    background: var(--gg-spotlight-surface, Canvas) !important;
+    backdrop-filter: var(--gg-spotlight-frost, none) !important;
+    color: var(--gg-dialog-ink, CanvasText) !important;
+    border: 1px solid var(--gg-dialog-edge, ButtonBorder) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 20px 70px rgb(0 0 0 / .22) !important;
+    overflow: visible !important;
+  }
+  & #urlbar .urlbar-input-container {
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+    padding: 0 16px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 22px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  & #urlbar .urlbar-input-container::after { display: none !important; }
+  & #urlbar #urlbar-input { font-size: 20px !important; }
+  & #urlbar .urlbarView {
+    width: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 0 22px 22px !important;
+    background: transparent !important;
+    color: inherit !important;
+    clip-path: none !important;
+    max-height: min(420px, 55vh) !important;
+    overflow-y: auto !important;
+  }
+  /* Firefox 162 puts suggestions in the native popover top layer. Its
+   * toolbar anchor coordinates do not follow our detached, centered field. */
+  & #urlbar .urlbarView:popover-open {
+    position: fixed !important;
+    position-anchor: auto !important;
+    position-area: none !important;
+    inset: calc(min(20vh, 180px) + 59px) auto auto max(20px, calc((100vw - 680px) / 2)) !important;
+    width: min(680px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: min(680px, calc(100vw - 40px)) !important;
+    box-sizing: border-box !important;
+    background: var(--gg-spotlight-surface, Canvas) !important;
+    backdrop-filter: var(--gg-spotlight-frost, none) !important;
+    border: 1px solid var(--gg-dialog-edge, ButtonBorder) !important;
+    border-top: 0 !important;
+    box-shadow: 0 24px 40px rgb(0 0 0 / .16) !important;
+  }
+  & #urlbar .urlbarView-background { display: none !important; }
+  & #urlbar[open], & #urlbar[open] .urlbar-input-container {
+    border-end-start-radius: 0 !important;
+    border-end-end-radius: 0 !important;
+  }
+  &[data-golden-gate-spotlight="open"] {
+    & #urlbar-container { opacity: 1 !important; pointer-events: auto !important; }
+    & #navigator-toolbox { z-index: 10001 !important; }
+    & #golden-gate-spotlight-scrim {
+      display: block !important;
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: rgb(0 0 0 / .2) !important;
+      z-index: 10000 !important;
+      cursor: default !important;
+    }
+  }
+}
+/* Cupertino reserves a full row for the native tab strip, below navigation
+ * and above bookmarks. Fixed window/action buttons remain on the top row. */
+:root[data-golden-gate-interface="cupertino"]:not([customizing]):not(#gg-focus):not(#gg-focus-layout):not(#gg-focus-surface):not(#gg-focus-priority):not(#gg-cupertino) {
+  & #navigator-toolbox, & #navigator-toolbox > #TabsToolbar {
+    /* An opaque neutral foundation prevents Firefox's underlying header/theme
+     * image from bleeding purple through translucent tabs or the scrim. */
+    background: var(--personal-navigation-background) !important;
+  }
+  & #nav-bar { order: 0 !important; }
+  & #navigator-toolbox > #TabsToolbar {
+    position: relative !important;
+    inset: auto !important;
+    order: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 3px 8px !important;
+    overflow: visible !important;
+  }
+  & #PersonalToolbar { order: 2 !important; }
+  & #toolbar-menubar { order: -1 !important; }
+  & #nav-bar-customization-target {
+    position: relative !important;
+    padding-inline-end: calc(var(--personal-compact-tabs-right) + 6px) !important;
+  }
+  & #urlbar-container {
+    position: absolute !important;
+    inset: calc(50% - 18px) auto auto var(--gg-cupertino-url-left, 160px) !important;
+    transform: none !important;
+    flex: none !important;
+    width: var(--gg-cupertino-url-width, min(680px, calc(100vw - 360px))) !important;
+    min-width: 0 !important;
+    max-width: 680px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  /* Keep the address visible while the single real input floats in Spotlight.
+   * This inert label is not another editable or accessible address bar. */
+  &[data-golden-gate-spotlight="open"] #golden-gate-cupertino-address {
+    display: block !important;
+    position: absolute !important;
+    inset: 3px !important;
+    box-sizing: border-box !important;
+    height: 30px !important;
+    padding: 6px 12px !important;
+    border: 1px solid var(--personal-control-border) !important;
+    border-radius: 8px !important;
+    background: var(--personal-control-background) !important;
+    color: var(--gnome-toolbar-color, CanvasText) !important;
+    font: inherit !important;
+    font-size: 13px !important;
+    font-weight: 300 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    pointer-events: none !important;
+  }
+  &[data-golden-gate-glass-url="true"][data-golden-gate-spotlight="open"] #golden-gate-cupertino-address {
+    background: var(--gg-spotlight-surface) !important;
+    backdrop-filter: var(--gg-spotlight-frost) !important;
+  }
+  &[data-golden-gate-spotlight="open"] #urlbar {
+    position: fixed !important;
+    inset: min(20vh, 180px) auto auto 50% !important;
+    transform: translateX(-50%) !important;
+    width: min(680px, calc(100vw - 40px)) !important;
+    max-width: min(680px, calc(100vw - 40px)) !important;
+    z-index: 10002 !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"]) #urlbar .searchmode-switcher-panel {
+    --gg-spotlight-engine-frost: none !important;
+  }
+  :root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"]) {
+    --gg-spotlight-surface: #fff !important;
+    --gg-spotlight-frost: none !important;
+  }
+  :root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"])[data-golden-gate-color-scheme="dark"] {
+    --gg-spotlight-surface: #282828 !important;
+  }
+}
+@media (forced-colors: active) {
+  :root:is([data-golden-gate-interface="focus"], [data-golden-gate-interface="cupertino"]) {
+    --gg-spotlight-surface: Canvas !important;
+    --gg-spotlight-frost: none !important;
+  }
+}

@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   const controls = new Map();
   // Keep the approved theme features running, but expose only these choices.
-  const visibleFeatures = ["home-layout", "lock-clock-size", "lock-clock-style", "lock-show-profile", "lock-profile-shortcuts", "sf-pro", "follow-firefox-appearance", "controls-27", "urlbar-width", "liquid-glass", "liquid-glass-url", "liquid-glass-buttons", "liquid-glass-tabs", "context-macos", "liquid-glass-context-menu", "menu-animation", "context-pill", "context-hide-accessibility", "context-selection", "update-notifications"]
+  const visibleFeatures = ["interface-layout", "home-layout", "lock-clock-size", "lock-clock-style", "lock-show-profile", "lock-profile-shortcuts", "sf-pro", "follow-firefox-appearance", "controls-27", "urlbar-width", "adaptive-colors", "liquid-glass", "liquid-glass-url", "liquid-glass-buttons", "liquid-glass-tabs", "context-macos", "liquid-glass-context-menu", "liquid-glass-menus", "menu-animation", "context-pill", "context-hide-accessibility", "context-selection", "update-notifications"]
     .map(id => controller.features.find(feature => feature.id === id))
     .filter(Boolean);
   const html = "http://www.w3.org/1999/xhtml";
@@ -57,7 +57,8 @@ document.addEventListener("DOMContentLoaded", function () {
     for (const feature of visibleFeatures) {
       if (feature.type === "choice") {
         const value = controller.read(feature.id);
-        for (const input of controls.get(feature.id).inputs) input.checked = input.value === value;
+        if (feature.control === "select") controls.get(feature.id).input.value = value;
+        else for (const input of controls.get(feature.id).inputs) input.checked = input.value === value;
         continue;
       }
       const { input } = controls.get(feature.id);
@@ -68,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const { output, reset } = controls.get(feature.id);
         output.value = value + " px";
         reset.disabled = value === feature.defaultValue;
-      } else if (feature.id === "controls-27" || feature.id === "context-macos") input.value = controller.read(feature.id) ? "macos" : (feature.id === "controls-27" ? "windows" : "traditional");
+      } else if (feature.id === "context-macos") input.value = controller.read(feature.id) ? "macos" : "traditional";
       else input.checked = controller.read(feature.id);
       if (feature.id === "lock-profile-shortcuts") {
         input.disabled = !controller.read("lock-show-profile");
@@ -87,6 +88,65 @@ document.addEventListener("DOMContentLoaded", function () {
     else document.documentElement.removeAttribute("data-golden-gate-color-scheme");
   }
   for (const feature of visibleFeatures) {
+    if (feature.control === "interface-cards") {
+      const group = element("fieldset", "interface-layouts");
+      group.id = "setting-" + feature.id;
+      group.append(element("legend", "visually-hidden", feature.title));
+      const inputs = [];
+      for (const option of feature.options) {
+        const card = element("label", "interface-card");
+        const preview = element("span", "interface-preview");
+        preview.dataset.layout = option.value;
+        preview.setAttribute("aria-hidden", "true");
+        const bar = element("span", "interface-preview-bar");
+        const navigation = element("span", "interface-preview-navigation");
+        navigation.append(element("span", "interface-preview-back", "‹ ›"), element("span", "interface-preview-reload", "↻"));
+        const address = element("span", "interface-preview-address", "safox.com");
+        const pages = element("span", "interface-preview-tabs");
+        pages.append(element("span", "interface-preview-tab selected", "Safox"), element("span", "interface-preview-tab", "Explorar"));
+        const actions = element("span", "interface-preview-actions", "+  ···");
+        const lights = element("span", "interface-preview-lights");
+        for (const color of ["red", "yellow", "green"]) lights.append(element("span", color));
+        bar.append(navigation);
+        if (option.value !== "focus") bar.append(address);
+        if (option.value !== "cupertino") bar.append(pages);
+        bar.append(actions, lights);
+        preview.append(bar);
+        if (option.value === "cupertino") preview.append(pages);
+        const caption = element("span", "interface-caption");
+        const copy = element("span", "setting-copy");
+        const title = element("span", "setting-title", option.label);
+        const description = element("span", "setting-description", option.description);
+        const input = element("input", "interface-radio");
+        input.type = "radio";
+        input.name = feature.id;
+        input.value = option.value;
+        input.id = "setting-" + feature.id + "-" + option.value;
+        title.id = input.id + "-title";
+        description.id = input.id + "-description";
+        input.setAttribute("aria-labelledby", title.id);
+        input.setAttribute("aria-describedby", description.id);
+        input.addEventListener("change", () => {
+          if (!input.checked) return;
+          try {
+            controller.write(feature.id, input.value);
+            status.textContent = "Interface aplicada: " + option.label + ".";
+          } catch (error) {
+            refresh();
+            status.textContent = "Não foi possível salvar a interface.";
+            console.error(error);
+          }
+        });
+        copy.append(title, description);
+        caption.append(copy, input);
+        card.append(preview, caption);
+        group.append(card);
+        inputs.push(input);
+      }
+      document.getElementById("interface-settings").append(group);
+      controls.set(feature.id, { inputs });
+      continue;
+    }
     if (feature.id === "lock-clock-size" || feature.id === "lock-clock-style") {
       const fontChoice = feature.id === "lock-clock-style";
       const group = element("fieldset", "lock-size-options" + (fontChoice ? " lock-font-options" : ""));
@@ -124,7 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
       controls.set(feature.id, { inputs });
       continue;
     }
-    if (feature.type === "choice") {
+    if (feature.type === "choice" && feature.control !== "select") {
       const group = element("fieldset", "home-layouts");
       const legend = element("legend", "visually-hidden", feature.title);
       group.append(legend);
@@ -218,7 +278,7 @@ document.addEventListener("DOMContentLoaded", function () {
       controls.set(feature.id, { input, row, output, reset });
       continue;
     }
-    if (feature.type !== "toggle") continue;
+    if (feature.type !== "toggle" && feature.control !== "select") continue;
     const row = element("label", "setting-row");
     if (feature.id.startsWith("liquid-glass-") && feature.category === "glass") row.classList.add("glass-detail");
     const copy = element("span", "setting-copy");
@@ -228,10 +288,11 @@ document.addEventListener("DOMContentLoaded", function () {
     description.id = feature.id + "-description";
     copy.append(title, description);
     const toggle = element("span", "toggle");
-    const isWindowStyle = feature.id === "controls-27" || feature.id === "context-macos";
+    const isWindowStyle = feature.control === "select" || feature.id === "context-macos";
     const input = element(isWindowStyle ? "select" : "input", isWindowStyle ? "setting-select" : "");
     if (isWindowStyle) {
-      for (const [value, label] of [["macos", "macOS"], feature.id === "controls-27" ? ["windows", "Windows"] : ["traditional", "Tradicional"]]) {
+      const options = feature.control === "select" ? feature.options : [{ value: "macos", label: "macOS" }, { value: "traditional", label: "Tradicional" }];
+      for (const { value, label } of options) {
         const option = element("option", "", label);
         option.value = value;
         input.append(option);
@@ -245,7 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
     input.setAttribute("aria-describedby", description.id);
     input.addEventListener("change", () => {
       try {
-        controller.write(feature.id, isWindowStyle ? input.value === "macos" : input.checked);
+        controller.write(feature.id, feature.control === "select" ? input.value : isWindowStyle ? input.value === "macos" : input.checked);
         status.textContent = feature.restartRequired
           ? "Escolha salva. Reinicie o Firefox para aplicar."
           : "Escolha salva e aplicada. Não é necessário reiniciar.";

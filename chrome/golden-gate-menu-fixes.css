@@ -1,3 +1,16 @@
+/* The native VPN widget stays registered, preserving connection state. Its
+ * command is exposed in the application menu instead of the compact toolbar.
+ * Restore the original widget while customizing so Firefox's tools still work. */
+:root[data-golden-gate-vpn-menu]:not([customizing]) :is(#nav-bar, #widget-overflow) #ipprotection-button {
+	display: none !important;
+}
+#golden-gate-vpn-button {
+	list-style-image: none !important;
+}
+#golden-gate-vpn-button > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+	display: none !important;
+}
+
 /* Paint only the rounded native content slot, never the rectangular popup host.
  * Keep its transparent shadow margin and the native popup positioning intact. */
 :root:not(#gg-popup-host):not(#gg-popup-priority):not(#gg-popup-surface)

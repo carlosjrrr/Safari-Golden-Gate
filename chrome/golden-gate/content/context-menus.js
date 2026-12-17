@@ -13,6 +13,8 @@ var GoldenGateContextMenus = Object.freeze({
       "sidebar-bookmarks-context-menu", "sidebar-synced-tabs-context-menu", "SyncedTabsSidebarContext",
       "SyncedTabsSidebarTabsFilterContext", "split-view-menu", "pictureInPictureToggleContextMenu", "fill-login-popup"]);
     const surfaces = new Set();
+    const menuSurfaceIds = new Set(["sidebarMenu-popup", "backForwardMenu", "sidebar-history-menu",
+      "sidebar-opentabs-menu", "split-view-menu", "fill-login-popup"]);
     function markSurface(node) {
       if (node?.localName !== "menupopup") return;
       let owner = node;
@@ -21,6 +23,8 @@ var GoldenGateContextMenus = Object.freeze({
       const historyClone = node.parentElement?.matches("#back-button, #forward-button");
       const menubar = node.closest("#main-menubar");
       if (!owner && !historyClone && !menubar && !node.classList.contains("textbox-contextmenu")) return;
+      if (historyClone || menubar || menuSurfaceIds.has(owner?.id)) node.setAttribute("data-gg-menu-surface", "true");
+      else node.removeAttribute("data-gg-menu-surface");
       surfaces.add(node);
       if (read("context-macos")) node.setAttribute("data-gg-context-surface", "macos");
       else node.removeAttribute("data-gg-context-surface");
@@ -167,7 +171,10 @@ var GoldenGateContextMenus = Object.freeze({
       restore(); doc.removeEventListener("popupshowing", before, true);
       doc.removeEventListener("popupshowing", after); doc.removeEventListener("popuphidden", closed);
       window.removeEventListener("golden-gate-appearance-changed", changed);
-      for (const node of surfaces) node.removeAttribute("data-gg-context-surface");
+      for (const node of surfaces) {
+        node.removeAttribute("data-gg-context-surface");
+        node.removeAttribute("data-gg-menu-surface");
+      }
       surfaces.clear();
     }, { once: true });
   },

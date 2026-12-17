@@ -98,10 +98,8 @@
 	--theme-primary-color: #007aff !important;
 	--theme-primary-color-hover: #1687ff !important;
 	--theme-alt-color: #fff !important;
-	--lwt-text-color: #f5f5f7 !important;
 	--toolbar-color: #f5f5f7 !important;
 	--toolbar-bgcolor: #1c1c1e !important;
-	--toolbar-field-background-color: #29292b !important;
 	--toolbar-field-color: #f5f5f7 !important;
 	--toolbar-field-focus-color: #fff !important;
 	--toolbar-field-focus-background-color: #29292b !important;
@@ -126,6 +124,13 @@
 	--safari-safe-color: #34c759 !important;
 	background-color: #1c1c1e !important;
 	color: #f5f5f7 !important;
+}
+
+/* Native ATBC colours must reach the consumer without our neutral fallback.
+ * Keep the original palette when integration is off or the extension is absent. */
+:root[data-golden-gate-color-scheme="dark"]:not([data-golden-gate-adaptive-colors][lwtheme][theme-effective-id="ATBC@EasonWong"]):not(#gg-dark-override):not(#gg-dark-priority) {
+	--lwt-text-color: #f5f5f7 !important;
+	--toolbar-field-background-color: #29292b !important;
 }
 
 /* Dark application menu: same Glisse-inspired card family as the page menu.

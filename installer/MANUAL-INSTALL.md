@@ -1,4 +1,4 @@
-# Safari Golden Gate 2.0.0 — manual installation
+# Safox Golden Gate 2.1.0 — manual installation
 
 This package contains the theme's `chrome` folder, required loader configuration, and project license. It does not include profiles, passwords, wallpapers, or SF Pro font files.
 
@@ -17,6 +17,6 @@ For a custom desktop Firefox installation, append `-FirefoxRoot "D:\Apps\Mozilla
 
 To remove the theme, close Firefox, remove its `chrome` folder and restore your previous `chrome` and `user.js` backups. Never delete the entire profile. The AutoConfig loader is shared: keep it while another profile still uses Golden Gate.
 
-Target: Firefox 161+, desktop Firefox on Windows 10/11. Current local testing: Firefox 161 on Windows 11. Other releases require verification. The Microsoft Store Firefox installer is not supported by the automatic EXE.
+Target: Firefox 161+, desktop Firefox on Windows 10/11. Release verification uses Firefox 162.0.1 on Windows 11. Other releases require verification. The Microsoft Store Firefox installer is not supported by the automatic EXE.
 
 Project and support: https://github.com/carlosjrrr/Safari-Golden-Gate

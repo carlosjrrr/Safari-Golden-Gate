@@ -75,6 +75,19 @@ public static class InstallerTests {
             Check(Engine.SafeEntryPath(root,"chrome/userChrome.css").StartsWith(root), "Valid archive entry failed");
             var fresh = new Fixture(false); string freshBackup = fresh.Install(); fresh.Sentinels();
             Check(File.Exists(Path.Combine(fresh.Profile,"chrome","golden-gate","content","bootstrap.js")), "Theme controller missing");
+            string currentBootstrap = File.ReadAllText(Path.Combine(fresh.Profile,"chrome","golden-gate","content","bootstrap.js"));
+            foreach (string feature in new[] { "interface-layout", "adaptive-colors", "liquid-glass-menus" })
+                Check(currentBootstrap.Contains("id: \"" + feature + "\""), "Latest settings missing: " + feature);
+            string currentChrome = File.ReadAllText(Path.Combine(fresh.Profile,"chrome","userChrome.css"));
+            foreach (string sheet in new[] { "golden-gate-interface.css", "golden-gate-adaptive-colors.css", "golden-gate-split-tabs.css", "golden-gate-private.css" }) {
+                Check(File.Exists(Path.Combine(fresh.Profile,"chrome",sheet)), "Latest theme sheet missing: " + sheet);
+                Check(currentChrome.Contains("@import \"" + sheet + "\";"), "Latest theme sheet is not enabled: " + sheet);
+            }
+            Check(File.Exists(Path.Combine(fresh.Profile,"chrome","golden-gate-private-content.css")), "Private page palette missing");
+            Check(File.ReadAllText(Path.Combine(fresh.Profile,"chrome","userContent.css")).Contains("golden-gate-private-content.css"), "Private page palette is not enabled");
+            Check(File.Exists(Path.Combine(fresh.Profile,"chrome","golden-gate","content","interface.js")), "Native Spotlight controller missing");
+            Check(File.ReadAllText(Path.Combine(fresh.Profile,"chrome","customChrome.css")).Contains("text-overflow: clip !important;"), "Latest tab-title clipping missing");
+            Check(!Directory.Exists(Path.Combine(fresh.Profile,"assets")) && !File.Exists(Path.Combine(fresh.Profile,"READTEST.md")), "Presentation draft was packaged as runtime");
             Check(File.Exists(Path.Combine(fresh.Profile,"chrome","golden-gate","content","updates.js")), "Update checker missing from installer");
             Check(File.ReadAllText(Path.Combine(fresh.Profile,"chrome","golden-gate","content","release.js")).Contains("carlosjrrr/Safari-Golden-Gate"), "Release repository metadata missing");
             Check(File.Exists(Path.Combine(fresh.Profile,"chrome","GoldenGate.LICENSE")), "License missing");

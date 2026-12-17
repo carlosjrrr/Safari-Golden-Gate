@@ -1,0 +1,147 @@
+/* Adaptive Tab Bar Colour uses Firefox's native theme API. Consume those
+ * per-window variables directly: no page sampling, timer, extension rewrite,
+ * root-style observer or extra permission. Firefox removes this palette on
+ * theme.reset()/disable. Built-in themes and unrelated themes remain untouched.
+ * https://github.com/atbc-org/Adaptive-Tab-Bar-Colour/wiki/Customisation-Guide
+ */
+@media (forced-colors: none) {
+  :root[data-golden-gate-adaptive-colors][lwtheme][theme-effective-id="ATBC@EasonWong"]:not(#gg-adaptive):not(#gg-adaptive-palette):not(#gg-adaptive-material):not(#gg-adaptive-priority) {
+    --gg-adaptive-frame: var(--lwt-accent-color);
+    --gg-adaptive-ink: var(--toolbar-text-color, var(--lwt-text-color));
+    --gg-adaptive-control: var(--toolbar-background-color, var(--gg-adaptive-frame));
+    --gg-adaptive-selected: var(--tab-background-color-selected, var(--gg-adaptive-control));
+    --gg-adaptive-hover: color-mix(in srgb, var(--gg-adaptive-control), var(--gg-adaptive-ink) 9%);
+    --gg-adaptive-edge: color-mix(in srgb, var(--gg-adaptive-ink) 18%, transparent);
+    --gg-adaptive-icon-filter: brightness(0);
+    --gg-adaptive-field-icon-filter: brightness(0);
+    --personal-navigation-background: var(--gg-adaptive-frame) !important;
+    --personal-control-background: var(--gg-adaptive-selected) !important;
+    --personal-inactive-tab-background: var(--gg-adaptive-control) !important;
+    --personal-inactive-tab-background-hover: var(--gg-adaptive-hover) !important;
+    --personal-control-background-hover: var(--gg-adaptive-hover) !important;
+    --personal-control-background-active: var(--gg-adaptive-selected) !important;
+    --personal-control-border: var(--gg-adaptive-edge) !important;
+    --personal-toolbar-icon-color: var(--gg-adaptive-ink) !important;
+    --gnome-toolbar-background: var(--gg-adaptive-frame) !important;
+    --gnome-tabstoolbar-background: var(--gg-adaptive-frame) !important;
+    --gnome-headerbar-background: var(--gg-adaptive-frame) !important;
+    --gnome-inactive-headerbar-background: var(--lwt-accent-color-inactive, var(--gg-adaptive-frame)) !important;
+    --gnome-inactive-toolbar-background: var(--lwt-accent-color-inactive, var(--gg-adaptive-frame)) !important;
+    --gnome-toolbar-color: var(--gg-adaptive-ink) !important;
+    --gnome-inactive-toolbar-color: var(--gg-adaptive-ink) !important;
+    --gnome-sidebar-background: var(--sidebar-background-color, var(--gg-adaptive-frame)) !important;
+    --gnome-sidebar-color: var(--sidebar-text-color, var(--gg-adaptive-ink)) !important;
+    --gnome-tabbar-tab-background: var(--gg-adaptive-control) !important;
+    --gnome-tabbar-tab-active-background: var(--gg-adaptive-selected) !important;
+    --gnome-tabbar-tab-hover-background: var(--gg-adaptive-hover) !important;
+    --gnome-tabbar-tab-color: var(--lwt-text-color) !important;
+    --gnome-tabbar-tab-active-color: var(--tab-text-color-selected, var(--lwt-text-color)) !important;
+    --gnome-urlbar-background: var(--toolbar-field-background-color) !important;
+    --gnome-urlbar-color: var(--toolbar-field-text-color) !important;
+    --gnome-inactive-urlbar-color: var(--toolbar-field-text-color) !important;
+    --gnome-urlbar-border-color: var(--toolbar-field-border-color) !important;
+    --gg-pill-background: var(--gg-adaptive-control) !important;
+    --gg-pill-border: var(--gg-adaptive-edge) !important;
+    /* Spotlight and its engine picker keep their own neutral dialog palette;
+     * they must not inherit dark text on dark glass (or two painted cards). */
+    --gg-spotlight-surface: var(--gg-dialog-surface) !important;
+    --gg-toolbar-glass-rim: linear-gradient(to bottom, rgb(255 255 255 / .35), transparent 7px, transparent calc(100% - 2px), rgb(255 255 255 / .1)) !important;
+
+    /* Tint the existing glass, retaining its approved reflections and blur.
+     * Text/icon contrast follows ATBC, independently of Firefox's global mode. */
+    --gg-toolbar-glass: var(--gg-toolbar-glass-rim, linear-gradient(transparent, transparent)) color-mix(in srgb, var(--gg-adaptive-control) 68%, transparent) !important;
+    --gg-toolbar-glass-hover: var(--gg-toolbar-glass-rim, linear-gradient(transparent, transparent)) color-mix(in srgb, var(--gg-adaptive-hover) 82%, transparent) !important;
+    --gg-toolbar-glass-pressed: var(--gg-toolbar-glass-hover) !important;
+    --gg-toolbar-glass-tab-inactive: var(--gg-toolbar-glass) !important;
+    --gg-toolbar-glass-tab-hover: var(--gg-toolbar-glass-hover) !important;
+    --gg-toolbar-glass-tab-selected: var(--gg-toolbar-glass-rim, linear-gradient(transparent, transparent)) color-mix(in srgb, var(--gg-adaptive-selected) 90%, transparent) !important;
+    &[lwt-toolbar="dark"] {
+      --gg-adaptive-icon-filter: brightness(0) invert(1);
+      --gg-toolbar-glass-rim: radial-gradient(ellipse at 18% 0%, rgb(255 255 255 / .14), transparent 68%), radial-gradient(ellipse at 100% 100%, rgb(215 225 245 / .045), transparent 64%) !important;
+    }
+    &[lwt-toolbar-field="dark"] {
+      --gg-adaptive-field-icon-filter: brightness(0) invert(1);
+    }
+
+    & #navigator-toolbox {
+      background: var(--gg-adaptive-frame) !important;
+      color: var(--gg-adaptive-ink) !important;
+    }
+    & #nav-bar {
+      background: var(--gg-adaptive-frame) !important;
+    }
+    & #TabsToolbar {
+      background: var(--gg-adaptive-frame) !important;
+      color: var(--lwt-text-color) !important;
+    }
+    & #navigator-toolbox:-moz-window-inactive,
+    &:-moz-window-inactive :is(#nav-bar, #TabsToolbar) {
+      background: var(--lwt-accent-color-inactive, var(--gg-adaptive-frame)) !important;
+    }
+    & #nav-bar .toolbarbutton-icon:not(.tab-icon-image),
+    & #nav-bar #fxa-avatar-image,
+    & #nav-bar .toolbarbutton-text {
+      color: var(--gg-adaptive-ink) !important;
+      fill: var(--gg-adaptive-ink) !important;
+    }
+    /* Legacy navigation SVGs have baked-in ink. Filter ONLY these monochrome
+     * glyphs, never profile photos, extension artwork, favicons or tab icons. */
+    & #navigator-toolbox :is(#back-button, #forward-button, #sidebar-button, #reload-button, #stop-button, #PanelUI-menu-button, #new-tab-button, #tabs-newtab-button) .toolbarbutton-icon {
+      filter: var(--gg-adaptive-icon-filter) !important;
+    }
+    & .tabbrowser-tab {
+      color: var(--lwt-text-color) !important;
+      & .tab-label { color: inherit !important; }
+      &:is([selected], [visuallyselected]) {
+        color: var(--tab-text-color-selected, var(--lwt-text-color)) !important;
+      }
+      & .tab-close-button {
+        color: inherit !important;
+        fill: currentColor !important;
+        -moz-context-properties: fill, fill-opacity !important;
+        list-style-image: url("chrome://global/skin/icons/close.svg") !important;
+      }
+    }
+    &:not([data-golden-gate-interface="focus"]):not([data-golden-gate-spotlight="open"]) #urlbar:not([breakout-extend]) .urlbar-input-container,
+    & #searchbar {
+      background: var(--toolbar-field-background-color) !important;
+      color: var(--toolbar-field-text-color) !important;
+      border-color: var(--toolbar-field-border-color) !important;
+    }
+    &:not([data-golden-gate-interface="focus"]):not([data-golden-gate-spotlight="open"]) #urlbar:not([breakout-extend]) :is(.urlbar-input, .urlbar-icon, #identity-icon, #tracking-protection-icon, .identity-box-button, .urlbar-input-container .toolbarbutton-icon) {
+      color: var(--toolbar-field-text-color) !important;
+      fill: var(--toolbar-field-text-color) !important;
+    }
+    &:not([data-golden-gate-interface="focus"]):not([data-golden-gate-spotlight="open"]) #urlbar:not([breakout-extend]) :is(#star-button, #identity-icon, #tracking-protection-icon) {
+      filter: var(--gg-adaptive-field-icon-filter) !important;
+    }
+    & #golden-gate-cupertino-address {
+      background: var(--toolbar-field-background-color) !important;
+      color: var(--toolbar-field-text-color) !important;
+    }
+    &:is([data-golden-gate-interface="focus"], [data-golden-gate-spotlight="open"]) #urlbar {
+      --toolbar-field-text-color: var(--gg-dialog-ink) !important;
+      --toolbar-field-text-color-focus: var(--gg-dialog-ink) !important;
+      --gnome-urlbar-color: var(--gg-dialog-ink) !important;
+      & :is(#urlbar-input, .urlbar-input-box, .urlbar-icon, .toolbarbutton-icon) {
+        color: var(--gg-dialog-ink) !important;
+        fill: var(--gg-dialog-ink) !important;
+      }
+    }
+    &:not([data-golden-gate-glass-buttons="true"]) {
+      & #nav-bar :is(#sidebar-button, #reload-button, #stop-button, #PanelUI-menu-button)::before,
+      & #nav-bar-customization-target:has(> #back-button + #forward-button) > #back-button::before,
+      & #nav-bar-customization-target::after,
+      & #navigator-toolbox :is(#new-tab-button, #tabs-newtab-button) {
+        background: var(--gg-adaptive-control) !important;
+        border-color: var(--gg-adaptive-edge) !important;
+      }
+    }
+    &[data-golden-gate-glass-buttons="true"] {
+      --gg-pill-background: var(--gg-toolbar-glass) !important;
+    }
+    &[data-golden-gate-glass-url="true"]:not([data-golden-gate-interface="focus"]):not([data-golden-gate-spotlight="open"]) #urlbar:not([breakout-extend]) .urlbar-input-container {
+      background: var(--gg-toolbar-glass-rim, linear-gradient(transparent, transparent)) color-mix(in srgb, var(--toolbar-field-background-color) 85%, transparent) !important;
+    }
+  }
+}

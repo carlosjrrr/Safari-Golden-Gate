@@ -255,6 +255,10 @@
 #tabbrowser-tabs .tabbrowser-tab .tab-label {
 	font-weight: 300 !important;
 	font-synthesis: none !important;
+	/* Keep the complete page title, but clip its overflow without dots. */
+	text-overflow: clip !important;
+	overflow: hidden !important;
+	white-space: nowrap !important;
 }
 
 /* The navigation target owns the configurable right-side action group. */

@@ -97,8 +97,8 @@ try {
     }
     New-Item -ItemType Directory -Path $dist -Force | Out-Null
     $destination = Join-Path $dist 'Safari-Golden-Gate-Setup.exe'
-    # Preserve a prior build in the external build scratch area before replacement.
-    if (Test-Path -LiteralPath $destination) { Copy-Item -LiteralPath $destination -Destination (Join-Path $scratch 'previous-setup.exe') }
+    # Replace only after the new build and isolated tests succeed. The owner
+    # requested no automatic backup copies of the previous executable.
     Copy-Item -LiteralPath $pendingExe -Destination $destination
     Write-Output "Executable: $destination"
     Write-Output ('Size: {0:N0} bytes' -f (Get-Item -LiteralPath $destination).Length)

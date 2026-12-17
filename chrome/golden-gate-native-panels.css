@@ -7,7 +7,7 @@
   :is(#downloadsPanel, #unified-extensions-panel, .tab-group-editor-panel,
       #identity-popup, #permission-popup, #protections-popup, #notification-popup,
       #PopupAutoComplete, #PopupSearchAutoComplete, #PictureInPicturePanel,
-      #sidebar-tools-overflow, #tabgroup-preview-panel):not(#gg-native):not(#gg-native-priority):not(#gg-native-dark):not(#gg-native-surface) {
+      #sidebar-tools-overflow, #tabgroup-preview-panel, #confirmation-hint):not(#gg-native):not(#gg-native-priority):not(#gg-native-dark):not(#gg-native-surface) {
     --panel-background-color: var(--gg-dialog-surface) !important;
     --panel-text-color: var(--gg-dialog-ink) !important;
     --panel-border-radius: revert !important;
@@ -18,6 +18,16 @@
     color: var(--gg-dialog-ink) !important;
     border: 0 !important;
     box-shadow: none !important;
+
+    /* ConfirmationHint still uses native localized XUL labels. ThemeCore's
+     * old white-on-blue hint text becomes invisible on our light panel. */
+    &#confirmation-hint :is(#confirmation-hint-message, #confirmation-hint-description) {
+      color: var(--gg-dialog-ink) !important;
+    }
+    &#confirmation-hint #confirmation-hint-checkmark-image {
+      -moz-context-properties: fill !important;
+      fill: var(--gg-dialog-ink) !important;
+    }
 
     /* Only the native rounded content slot paints the outer surface. Never
      * resize the popup, device preview, extension artwork or permission text. */
@@ -303,6 +313,11 @@
 
   /* Native Library/legacy sidebar windows are separate chrome documents.
    * Their menu nodes do not pass through the main browser's context controller. */
+  :is(#organizeButtonPopup, #viewMenuPopup, #maintenanceButtonPopup,
+      #organizeButtonPopup menupopup, #viewMenuPopup menupopup, #maintenanceButtonPopup menupopup) {
+    --gg-context-surface: var(--gg-dialog-surface);
+    --gg-context-filter: var(--gg-menu-filter);
+  }
   :is(#places, #history-panel, #bookmarksPanel)[data-golden-gate-context-style="macos"]:not(#gg-native-menu):not(#gg-native-menu-priority):not(#gg-native-menu-dark) menupopup {
     --panel-background-color: var(--gg-context-surface) !important;
     --panel-text-color: var(--gg-context-ink) !important;

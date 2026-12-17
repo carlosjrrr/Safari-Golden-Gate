@@ -2,6 +2,9 @@
 CUSTOMIZATION_PROGRESS.md
 .golden-gate-session.json
 dist/
+safox-motion/node_modules/
+safox-motion/out/
+safox-motion/build/
 
 # Local design source archives are not runtime theme assets.
 design-resources/

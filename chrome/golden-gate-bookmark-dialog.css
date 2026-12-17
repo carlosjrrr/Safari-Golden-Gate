@@ -16,6 +16,7 @@
     --gg-dialog-accent: #007aff;
     --gg-dialog-danger: #ff3b30;
     --gg-dialog-field-frost: none;
+    --gg-menu-filter: none;
   }
   :root[data-golden-gate-color-scheme="dark"] {
     --gg-dialog-surface: #282828;
@@ -27,12 +28,13 @@
     --gg-dialog-hover: rgb(235 235 245 / .13);
     --gg-dialog-check: rgb(255 255 255 / .1);
   }
-  :root[data-golden-gate-liquid-glass="true"] {
+  :root[data-golden-gate-glass-menus="true"] {
     --gg-dialog-surface: rgb(255 255 255 / .88);
     --gg-dialog-field: rgb(252 252 252 / .5);
     --gg-dialog-field-frost: blur(3px) brightness(1) saturate(1.95);
+    --gg-menu-filter: blur(12px) saturate(1.5);
   }
-  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-color-scheme="dark"] {
+  :root[data-golden-gate-glass-menus="true"][data-golden-gate-color-scheme="dark"] {
     --gg-dialog-surface: rgb(40 40 40 / .92);
     --gg-dialog-field: rgb(110 110 110 / .35);
     --gg-dialog-field-frost: blur(3px) brightness(1.1) saturate(1.7);
@@ -291,12 +293,13 @@ slot[part="content"] {
   backdrop-filter: var(--gg-dialog-frost, var(--gg-app-menu-frost, none)) !important;
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :root[data-golden-gate-liquid-glass="true"] {
+  :root[data-golden-gate-glass-menus="true"] {
     --gg-dialog-surface: #fff;
     --gg-dialog-field: #f2f2f7;
     --gg-dialog-field-frost: none;
+    --gg-menu-filter: none;
   }
-  :root[data-golden-gate-liquid-glass="true"][data-golden-gate-color-scheme="dark"] {
+  :root[data-golden-gate-glass-menus="true"][data-golden-gate-color-scheme="dark"] {
     --gg-dialog-surface: #282828;
     --gg-dialog-field: #3a3a3c;
   }
